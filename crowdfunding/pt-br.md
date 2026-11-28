@@ -54,7 +54,7 @@ Um **exoesqueleto de assistência em malha fechada**, com dois níveis:
   *blanking* para não cegar a medição, e parada reflexa por hardware.
 - **« O Pensador »** — o nível alto, fora da pessoa: gêmeo digital 3D (MuJoCo,
   Isaac Sim conforme a GPU), registro e reexecução de sessão. Ligado ao posto de
-  campo por um túnel privado **Tailscale**, sem abrir nenhuma porta.
+  campo por uma **rede privada cifrada**, sem abrir nenhuma porta.
 
 **O Pensador nunca comanda um motor.** É a regra que torna o sistema seguro: se a
 rede cair, a pessoa continua num estado controlado.
@@ -72,10 +72,10 @@ A infraestrutura pesada **já existe e já funciona**:
 
 | Já em serviço | Para que serve |
 |---|---|
-| Estação de cálculo IA Linux **i9 + RTX 4080** | simulação do gêmeo digital, cálculo pesado |
+| Estação de cálculo IA Linux (CPU + GPU de 16 GB) | simulação do gêmeo digital, cálculo pesado |
 | **MacBook Pro de campo** com Linux Mint | posto de trabalho nômade |
 | **MacBook Air** de aquisição | registro, diário de sessão, backup de campo |
-| Rede privada em malha **Tailscale** | ligação cifrada campo ↔ estação, sem abrir porta |
+| Rede privada cifrada | ligação cifrada campo ↔ estação, sem abrir porta |
 | **8 TB** de armazenamento próprio | arquivo das medidas e dos desenhos, fora da nuvem |
 
 O que falta são **quatro elos biométricos**: o capacete EEG, os sensores

@@ -43,9 +43,9 @@ moteur par bus CAN, stimulation électrique fonctionnelle avec fenêtre de blank
 arrêt réflexe matériel.
 
 **« Le Penseur »** — le haut niveau, hors de la personne. Jumeau numérique 3D pour
-régler l'assistance sans usiner une pièce par essai. Ma station fixe en Bretagne
-(i9 + RTX 4080) et mon poste nomade de terrain (MacBook sous Linux Mint, triple
-écran via dock Thunderbolt 3) reliés par un tunnel privé Tailscale, sans ouvrir un
+régler l'assistance sans usiner une pièce par essai. Ma station fixe
+et mon poste nomade de terrain (MacBook sous Linux Mint, triple
+écran via dock Thunderbolt 3) reliés par un réseau privé chiffré, sans ouvrir un
 seul port.
 
 **Le Penseur ne commande jamais un moteur.** Si le réseau tombe, la personne reste

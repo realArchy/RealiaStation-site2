@@ -7,8 +7,10 @@ vient d'écrire, alors qu'on regarde celle d'il y a deux heures, barre « tiroir
 suivant » comprise. Ce serveur dit au navigateur, à chaque réponse, de ne rien
 garder.
 
-    python scripts/servir.py            # port 8123, dossier web/
-    python scripts/servir.py 9000       # autre port
+    python scripts/servir.py                    # 127.0.0.1:8123, dossier web/
+    python scripts/servir.py 9000               # autre port
+    python scripts/servir.py 8123 --hote 0.0.0.0  # exposer sur le réseau local
+                                                  # (développement seulement)
 """
 
 import functools
@@ -18,7 +20,10 @@ import socketserver
 import sys
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent / "web"
-PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8123
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else 8123
+HOTE = "127.0.0.1"                       # jamais ouvert au réseau par défaut
+if "--hote" in sys.argv:
+    HOTE = sys.argv[sys.argv.index("--hote") + 1]
 
 
 class SansCache(http.server.SimpleHTTPRequestHandler):
@@ -34,6 +39,6 @@ class SansCache(http.server.SimpleHTTPRequestHandler):
 
 hote = functools.partial(SansCache, directory=str(RACINE))
 socketserver.TCPServer.allow_reuse_address = True
-with socketserver.TCPServer(("0.0.0.0", PORT), hote) as srv:
-    print(f"  site servi depuis {RACINE} — http://127.0.0.1:{PORT}/index.html (sans cache)")
+with socketserver.TCPServer((HOTE, PORT), hote) as srv:
+    print(f"  site servi depuis {RACINE} — http://{HOTE}:{PORT}/index.html (sans cache)")
     srv.serve_forever()

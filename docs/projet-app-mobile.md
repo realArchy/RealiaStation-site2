@@ -66,7 +66,7 @@ et un **JSON** pour le partage par fichier ou lien.
 URI :
 
 ```
-neuroexo://pair?v=1&k=devkit&n=RealiaStation&u=https%3A%2F%2Fbox.local%3A8095&a=openai&m=qwen3.6-35b&t=TOKEN&x=1767225600&s=SIGNATURE
+neuroexo://pair?v=1&k=devkit&n=RealiaStation&u=https%3A%2F%2Fstation.exemple&a=openai&m=modele-local&t=TOKEN&x=1767225600&s=SIGNATURE
 ```
 
 JSON :
@@ -77,9 +77,9 @@ JSON :
   "type": "neuroexo.node",
   "kind": "devkit",
   "name": "RealiaStation",
-  "base_url": "https://box.local:8095",
+  "base_url": "https://station.exemple",
   "api": "openai",
-  "model": "qwen3.6-35b",
+  "model": "modele-local",
   "token": "…",
   "expires": 1767225600,
   "sig": "ed25519:…"

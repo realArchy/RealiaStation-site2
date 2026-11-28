@@ -60,8 +60,8 @@ coupure du réseau ou du PC haut niveau doit laisser le Système 1 dans un état
 ### L'infrastructure distribuée
 
 Le poste nomade de terrain (MacBook sous Linux Mint, triple écran via dock
-Thunderbolt 3) et la station fixe en Bretagne (i9, RTX 4080) sont reliés par un
-**tunnel Tailscale** — réseau privé chiffré, aucun port ouvert. Le terrain filme,
+Thunderbolt 3) et la station fixe sont reliés par un
+**réseau privé chiffré** — aucun port ouvert. Le terrain filme,
 mesure et teste ; la station calcule les simulations lourdes.
 
 ### Matériel — Phase 1
@@ -159,8 +159,7 @@ leave System 1 in a safe state.
 ### Distributed setup
 
 Field laptop (Linux Mint, triple screen over a Thunderbolt 3 dock) and the home
-workstation (i9, RTX 4080) are joined by a **Tailscale** tunnel — encrypted
-private network, no open ports. The field records and measures; the workstation
+workstation are joined by a **private encrypted network** — no open ports. The field records and measures; the workstation
 runs the heavy simulation.
 
 ### Not in this repository

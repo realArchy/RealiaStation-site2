@@ -52,7 +52,7 @@ Un **exosquelette d'assistance en boucle fermée**, en deux étages :
   *blanking* pour ne pas aveugler la mesure, et arrêt réflexe matériel.
 - **« Le Penseur »** — le haut niveau, hors de la personne : jumeau numérique 3D
   (MuJoCo, Isaac Sim selon le GPU), journalisation, rejeu de séance. Relié au
-  poste de terrain par un tunnel privé **Tailscale**, sans ouvrir aucun port.
+  poste de terrain par un **réseau privé chiffré**, sans ouvrir aucun port.
 
 **Le Penseur ne commande jamais un moteur.** C'est la règle qui rend le système
 sûr : si le réseau tombe, la personne reste dans un état maîtrisé.
@@ -71,10 +71,10 @@ franchement : **l'infrastructure lourde est déjà là, et elle tourne.**
 
 | Déjà en service | Ce qu'elle fait |
 |---|---|
-| Station de calcul IA Linux **i9 + RTX 4080** | simulation du jumeau numérique, calcul lourd, entraînement |
+| Station de calcul IA Linux (CPU + GPU 16 Go) | simulation du jumeau numérique, calcul lourd, entraînement |
 | **MacBook Pro de terrain** sous Linux Mint | poste de travail nomade, compatible avec la chaîne de mesure |
 | **MacBook Air** d'acquisition | enregistrement, journal de séance, sauvegarde de terrain |
-| Réseau privé maillé **Tailscale** | liaison chiffrée terrain ↔ station, sans ouvrir un port |
+| Réseau privé chiffré | liaison chiffrée terrain ↔ station, sans ouvrir un port |
 | **8 To** de stockage souverain | archivage des mesures et des plans, hors cloud |
 
 Vous ne financez donc ni serveur, ni GPU, ni infrastructure réseau. Vous financez

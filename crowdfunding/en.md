@@ -52,7 +52,7 @@ A **closed-loop assistive exoskeleton**, in two tiers:
   measurement isn't blinded, and hardware reflex stop.
 - **"The Thinker"** — the high level, off-body: 3D digital twin (MuJoCo, Isaac Sim
   depending on the GPU), session logging and replay. Connected to the field laptop
-  through a private **Tailscale** tunnel, with no open ports.
+  through a **private encrypted network**, with no open ports.
 
 **The Thinker never commands a motor.** That is the rule that makes the system
 safe: if the network drops, the person stays in a controlled state.
@@ -70,10 +70,10 @@ The heavy infrastructure **already exists and runs every day**:
 
 | Already in service | What it does |
 |---|---|
-| Linux AI workstation **i9 + RTX 4080** | digital twin simulation, heavy compute |
+| Linux AI workstation (CPU + 16 GB GPU) | digital twin simulation, heavy compute |
 | **Field MacBook Pro** on Linux Mint | mobile workstation |
 | **Acquisition MacBook Air** | recording, session log, field backup |
-| **Tailscale** private mesh | encrypted field ↔ workstation link, no open ports |
+| Private encrypted network | encrypted field ↔ workstation link, no open ports |
 | **8 TB** of sovereign storage | archive of measurements and drawings, off-cloud |
 
 What's missing are the **four biometric links**: the EEG headset, the muscle
