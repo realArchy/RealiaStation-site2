@@ -28,7 +28,7 @@ est un défaut de conception, pas une optimisation.
 
 | Topic | Type | Fréquence | QoS | Notes |
 |---|---|---|---|---|
-| `/neuro_exo/sense/emg_raw` | `sensor_msgs/msg/Image` (réutilisé : matrice canaux × échantillons) **ou** `neuro_exo_msgs/EmgFrame` | 1 000–2 000 Hz | `BEST_EFFORT`, depth 5 | brut, non filtré, pour rejeu |
+| `/neuro_exo/sense/emg_raw` | `neuro_exo_msgs/EmgFrame` | 1 000–2 000 Hz | `BEST_EFFORT`, depth 5 | brut, non filtré, pour rejeu |
 | `/neuro_exo/sense/emg_envelope` | `neuro_exo_msgs/EmgEnvelope` | 100 Hz | `RELIABLE`, depth 3 | enveloppe par canal, avec `valid` par échantillon |
 | `/neuro_exo/sense/emg_blanking` | `std_msgs/msg/Bool` | sur événement | `RELIABLE` | vrai pendant la fenêtre aveugle FES |
 | `/neuro_exo/sense/imu_thorax` | `sensor_msgs/msg/Imu` | 100 Hz | `BEST_EFFORT`, depth 5 | BNO085, T4 |
@@ -37,6 +37,31 @@ est un défaut de conception, pas une optimisation.
 | `/neuro_exo/sense/radar_presence` | `neuro_exo_msgs/Presence` | 10 Hz | `RELIABLE` | RD-03D : présence, vitesse radiale |
 | `/neuro_exo/sense/load_cell` | `std_msgs/msg/Float32` | 50 Hz | `RELIABLE` | force de délestage (N) |
 | `/neuro_exo/sense/eeg_raw` | `neuro_exo_msgs/EegFrame` | 250–500 Hz | `BEST_EFFORT` | OpenBCI / ADS1299, **branché plus tard** |
+
+### `EmgFrame` — décision prise (le 28/11)
+
+Réutiliser `sensor_msgs/Image` pour une matrice de tensions était une facilité :
+le message ne porte ni unité, ni horodatage propre, ni validité, et un
+`encoding: 32FC1` ne dit pas qu'il s'agit de microvolts. On tranche donc pour un
+message dédié, défini ici et implémenté avec le premier capteur réel :
+
+```
+std_msgs/Header header          # stamp = instant du PREMIER échantillon du paquet
+uint8           channels        # nombre de canaux
+uint16          samples         # échantillons par canal dans ce paquet
+float32[]       data            # canaux × échantillons, canal-major (ch0 s0..sN, ch1 s0..)
+string          unit            # "uV" — jamais implicite
+bool[]          valid           # même longueur que data ; faux = échantillon non mesuré
+```
+
+Trois règles qui vont avec :
+
+- **unités explicites** : `unit` vaut `"uV"`. Un facteur d'échelle se documente,
+  il ne se devine pas ;
+- **horodatage du premier échantillon**, pas de la fin du paquet : sinon la
+  latence dépend de la taille du paquet ;
+- **`valid` par échantillon**, pas par paquet : une salve FES peut couper la fin
+  d'un paquet sans invalider son début.
 
 ### `EmgEnvelope` — structure proposée
 
@@ -50,6 +75,13 @@ bool[]          valid           # faux pendant le blanking ou saturation
 
 Le champ `valid` est le point important : **un trou n'est pas un zéro**. Un modèle
 qui reçoit `0.0` sans le drapeau croira à un silence musculaire.
+
+**État de l'implémentation (28/11).** Le paquet `neuro_exo_msgs` n'existe pas
+encore : `semg_reader` publie donc `std_msgs/msg/Float32MultiArray` sur
+`emg_envelope` — avec des **NaN** pour les échantillons invalides, pas des zéros
+— et un second `Float32MultiArray` (0/1) sur `/neuro_exo/sense/emg_valid`. Le
+contrat ci-dessus reste la cible ; le passage à `EmgEnvelope` se fera avec la
+création du paquet, sans changer les règles de fond.
 
 ---
 
@@ -93,8 +125,19 @@ fenêtre stable à la microseconde.
 | Topic | Type | Fréquence | Notes |
 |---|---|---|---|
 | `/neuro_exo/safety/state` | `neuro_exo_msgs/SafetyState` | 50 Hz | état consolidé, lisible par tous |
-| `/neuro_exo/safety/estop` | `std_msgs/msg/Bool` | sur événement | **image** de l'entrée matérielle, jamais une commande |
+| `/neuro_exo/safety/estop_state` | `std_msgs/msg/Bool` | 50 Hz | **image** de l'entrée matérielle, jamais une commande |
+| `/neuro_exo/safety/reset` | `std_msgs/msg/Bool` | sur événement | remise en service **par un opérateur** ; seul moyen de lever le verrou |
 | `/neuro_exo/safety/limits` | `neuro_exo_msgs/SafetyLimits` | 1 Hz | limites actives (couple, vitesse, course) |
+
+**Un `ARRETE` ne se lève pas tout seul.** Le moniteur tient un verrou : dès qu'une
+règle demande la coupure, l'état reste `ARRETE` — même si la mesure redevient
+bonne — jusqu'à un `true` sur `/safety/reset`, geste d'opérateur. Sans ce verrou,
+une mesure redevenue bonne relançait le harnais au cycle suivant.
+
+Chaque mesure porte son âge (`age_inclinaison_s`, `age_obstacle_s`). Au-delà de
+`age_capteur_max_s` (50 ms), la valeur est **ignorée** et l'état passe en
+`DEGRADE` avec un motif `imu_muet_…` ou `obstacle_muet_…` : un capteur muet n'est
+pas un capteur au repos.
 
 ```
 # SafetyState

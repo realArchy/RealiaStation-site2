@@ -1,0 +1,85 @@
+name: CI
+
+# Trois portes avant tout déploiement : le code, les données, le site.
+# Le déploiement lui-même n'est jamais automatique : il demande une validation
+# manuelle dans l'environnement « production ».
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  code:
+    name: Code — ruff + pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet ruff pytest pyyaml
+      - name: Style
+        run: ruff check src tests tools
+      - name: Tests
+        run: pytest -q
+
+  donnees:
+    name: Données du site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validation JSON et cohérence commerciale
+        run: python tools/valider_donnees.py
+
+  site:
+    name: Site — pages, liens, captures
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Pages, liens internes, noindex, débordement
+        run: python tools/verifier_site.py --langues fr,en,pt,zh
+
+  secrets:
+    name: Secrets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  deploiement:
+    name: Déploiement (manuel, après validation)
+    # jamais automatique : geste humain, et seulement si tout est vert
+    if: github.event_name == 'workflow_dispatch'
+    needs: [code, donnees, site, secrets]
+    runs-on: ubuntu-latest
+    environment: production          # protection : approbation obligatoire
+    steps:
+      - name: Rappel de la porte
+        run: |
+          echo "Tout est vert. Le déploiement reste MANUEL :"
+          echo "  1. INDEXATION = True dans web/_source/generer.py"
+          echo "  2. python web/_source/generer.py"
+          echo "  3. robots.txt rouvert"
+          echo "  4. push sur main -> Cloudflare déploie"
+          echo "Aucune de ces quatre étapes n'est faite par cette CI."

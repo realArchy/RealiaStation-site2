@@ -1,6 +1,13 @@
 # Seuils de securite — valeurs de depart, a ajuster APRES mesure.
 # Regle : aucune valeur de securite en dur dans le code des noeuds.
 neuro_exo_nodes:
+  semg_reader:
+    ros__parameters:
+      canaux: 4
+      frequence_hz: 1000.0     # frequence reelle du capteur
+      cadence_hz: 100.0        # frequence de publication
+      fenetre_ms: 20.0         # plafond : la latence du modele en aval
+      simulation: true         # false = NotImplementedError, jamais un faux reel
   harness_safety_monitor:
     ros__parameters:
       inclinaison_max_deg: 25.0
