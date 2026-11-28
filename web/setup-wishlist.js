@@ -12,7 +12,7 @@
 (() => {
   'use strict';
 
-  const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
+  let LANG = (document.documentElement.lang || 'fr').slice(0, 2);
   const CLE_PAYS = 'rexoia.boutique.pays';   // la même clé que la boutique
 
   const MOTS = {
@@ -36,7 +36,7 @@
           soutien: 'Apoiar o equipamento do laboratório', voirRef: 'Ver a referência',
           role: 'No projeto', tout: 'Tudo', aucun: 'Nada para mostrar neste filtro.',
           produto: 'item', produtos: 'itens', rien: 'nenhum euro arrecadado até hoje', bientot: 'breve',
-          horsPerimetre: 'fora do perímetro neuro-exo', contaACriar: 'conta a criar' },
+          horsPerimetre: 'fora do perímetro neuro-exo', compteACreer: 'conta a criar' },
     zh: { des: '起', urgent: '紧急度', debloque: '它能解锁什么',
           offrir: '赠送 / 查看产品', participer: '参与（Ko-fi / Tipeee）',
           nonfini: '链接待补', objectif: '目标', collecte: '已筹',
@@ -45,7 +45,18 @@
           produit: '件', produits: '件', rien: '至今尚未筹集任何资金', bientot: '即将上线',
           horsPerimetre: '不在神经外骨骼范围', compteACreer: '账号待创建' },
   };
-  const M = MOTS[LANG] || MOTS.fr;
+  let M = MOTS[LANG] || MOTS.fr;
+
+  /* i18n.js pose la langue sur <html> APRÈS le chargement de ce fichier : lire
+     LANG une fois pour toutes laissait toute l'interface en français. On la
+     relit au démarrage et à chaque changement de langue. */
+  function rafraichirLangue() {
+    LANG = (document.documentElement.lang || 'fr').slice(0, 2);
+    M = MOTS[LANG] || MOTS.fr;
+  }
+
+  //: les notes du JSON sont écrites en français ; les autres langues sont fournies à côté
+  const noteDe = (l) => (l && l.note_i18n && l.note_i18n[LANG]) || (l && l.note) || '';
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -152,9 +163,9 @@
       const dispo = lienUtile(l.url);
       return dispo
         ? `<a class="lien-soutien" href="${esc(l.url)}" target="_blank" rel="noopener">
-             <strong>${esc(l.label)}</strong><span>${esc(l.note)}</span></a>`
+             <strong>${esc(l.label)}</strong><span>${esc(noteDe(l))}</span></a>`
         : `<span class="lien-soutien inactif">
-             <strong>${esc(l.label)}</strong><span>${esc(l.note)} · ${esc(l.a_faire || M.bientot)}</span></span>`;
+             <strong>${esc(l.label)}</strong><span>${esc(noteDe(l))} · ${esc(l.estFauxLien ? M.compteACreer : (l.a_faire || M.bientot))}</span></span>`;
     }).join('');
   }
 
@@ -202,6 +213,7 @@
 
   /* ---- démarrage -------------------------------------------------------- */
   async function demarrer() {
+    rafraichirLangue();
     let donnees;
     try {
       const r = await fetch('data/setup.json', { cache: 'no-cache' });
@@ -225,6 +237,15 @@
     const compte = $('#compte-besoins');
     if (compte) compte.textContent = `${(donnees.wishlist_devices || []).length} ${M.produits}`;
   }
+
+  document.addEventListener('langue-change', () => {
+    rafraichirLangue();
+    if (ETAT.data) {
+      rendreSoutien(ETAT.data.support_links);
+      rendreBesoin(ETAT.data.wishlist_devices || []);
+      rendreSetup();
+    }
+  });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
   else demarrer();

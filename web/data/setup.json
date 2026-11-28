@@ -25,7 +25,12 @@
    "url": "[LIEN_KOFI]",
    "note": "contribution libre, sans contrepartie",
    "estFauxLien": true,
-   "a_faire": "compte à créer"
+   "a_faire": "compte à créer",
+   "note_i18n": {
+    "en": "free contribution, no reward",
+    "pt": "contribuição livre, sem contrapartida",
+    "zh": "自由捐赠，无回报"
+   }
   },
   {
    "id": "tipeee",
@@ -33,7 +38,12 @@
    "url": "[LIEN_TIPEEE]",
    "note": "soutien récurrent",
    "estFauxLien": true,
-   "a_faire": "compte à créer"
+   "a_faire": "compte à créer",
+   "note_i18n": {
+    "en": "recurring support",
+    "pt": "apoio recorrente",
+    "zh": "定期支持"
+   }
   },
   {
    "id": "github",
@@ -41,7 +51,12 @@
    "url": "[LIEN_GITHUB_SPONSORS]",
    "note": "pour les développeurs",
    "estFauxLien": true,
-   "a_faire": "compte à créer"
+   "a_faire": "compte à créer",
+   "note_i18n": {
+    "en": "for developers",
+    "pt": "para programadores",
+    "zh": "面向开发者"
+   }
   },
   {
    "id": "amazon-wishlist",
@@ -49,7 +64,12 @@
    "url": "[LIEN_LISTE_AMAZON]",
    "note": "acheter directement l'objet",
    "estFauxLien": true,
-   "a_faire": "compte à créer"
+   "a_faire": "compte à créer",
+   "note_i18n": {
+    "en": "buy the item directly",
+    "pt": "comprar o item directamente",
+    "zh": "直接购买该物品"
+   }
   }
  ],
  "current_setup": [
