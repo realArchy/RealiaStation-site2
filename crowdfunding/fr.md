@@ -1,3 +1,4 @@
+<!-- À VALIDER ANTON : chronologie unifiée sur 2006 (ce fichier disait 2016). Proposition de la station, à confirmer lundi. -->
 # Campagne de financement participatif — Français
 
 *Dossier prêt à copier-coller sur Ulule / KissKissBankBank. Les montants sont des
@@ -25,7 +26,7 @@ Variantes :
 
 ### Ce que je sens encore
 
-En 2016, un accident de voiture. Lésion médullaire **C6-C7 incomplète**.
+En 2006, un accident de voiture. Lésion médullaire **C6-C7 incomplète**.
 Le diagnostic décrit ce qui ne fonctionne plus. Il ne décrit pas ce que je sens
 tous les jours : **l'ordre de bouger part encore**, et il descend. Il n'atteint
 pas toujours le muscle. Mais il existe, et il est mesurable.

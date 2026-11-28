@@ -1,3 +1,4 @@
+<!-- À VALIDER ANTON : chronologie unifiée sur 2006 (ce fichier disait 2016). Proposition de la station, à confirmer lundi. -->
 # Campanha de financiamento coletivo — Português (Brasil)
 
 *Pronto para Catarse. Os valores estão em euros porque o material é comprado na
@@ -26,7 +27,7 @@ Alternativas:
 
 ### O que eu ainda sinto
 
-Em 2016, um acidente de carro. Lesão medular **C6-C7 incompleta**.
+Em 2006, um acidente de carro. Lesão medular **C6-C7 incompleta**.
 O laudo descreve o que não funciona mais. Não descreve o que eu sinto todos os
 dias: **a ordem de mover ainda parte**, e desce. Nem sempre chega ao músculo. Mas
 existe, e é mensurável.

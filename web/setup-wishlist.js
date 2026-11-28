@@ -22,25 +22,28 @@
           soutien: 'Soutenir l\u2019équipement du labo', voirRef: 'Voir la référence',
           role: 'Dans le projet', tout: 'Tout', aucun: 'Rien à afficher pour ce filtre.',
           produit: 'produit', produits: 'produits', rien: 'aucun euro collecté à ce jour',
-          bientot: 'bientôt' },
+          bientot: 'bientôt', horsPerimetre: 'hors périmètre neuro-exo', compteACreer: 'compte à créer' },
     en: { des: 'from', urgent: 'urgency', debloque: 'What it unlocks',
           offrir: 'Gift / View product', participer: 'Contribute (Ko-fi / Tipeee)',
           nonfini: 'link pending', objectif: 'target', collecte: 'raised',
           soutien: 'Support the lab\u2019s equipment', voirRef: 'See the reference',
           role: 'In the project', tout: 'All', aucun: 'Nothing to show for this filter.',
-          produit: 'item', produits: 'items', rien: 'nothing raised so far', bientot: 'soon' },
+          produit: 'item', produits: 'items', rien: 'nothing raised so far', bientot: 'soon',
+          horsPerimetre: 'outside the neuro-exo scope', compteACreer: 'account to create' },
     pt: { des: 'desde', urgent: 'urgência', debloque: 'O que desbloqueia',
           offrir: 'Oferecer / Ver produto', participer: 'Participar (Ko-fi / Tipeee)',
           nonfini: 'link em breve', objectif: 'objetivo', collecte: 'arrecadado',
           soutien: 'Apoiar o equipamento do laboratório', voirRef: 'Ver a referência',
           role: 'No projeto', tout: 'Tudo', aucun: 'Nada para mostrar neste filtro.',
-          produto: 'item', produtos: 'itens', rien: 'nenhum euro arrecadado até hoje', bientot: 'breve' },
+          produto: 'item', produtos: 'itens', rien: 'nenhum euro arrecadado até hoje', bientot: 'breve',
+          horsPerimetre: 'fora do perímetro neuro-exo', contaACriar: 'conta a criar' },
     zh: { des: '起', urgent: '紧急度', debloque: '它能解锁什么',
           offrir: '赠送 / 查看产品', participer: '参与（Ko-fi / Tipeee）',
           nonfini: '链接待补', objectif: '目标', collecte: '已筹',
           soutien: '支持实验室设备', voirRef: '查看参考',
           role: '在项目中', tout: '全部', aucun: '此筛选暂无内容。',
-          produit: '件', produits: '件', rien: '至今尚未筹集任何资金', bientot: '即将上线' },
+          produit: '件', produits: '件', rien: '至今尚未筹集任何资金', bientot: '即将上线',
+          horsPerimetre: '不在神经外骨骼范围', compteACreer: '账号待创建' },
   };
   const M = MOTS[LANG] || MOTS.fr;
 
@@ -110,6 +113,7 @@
           <p class="niveau"><span class="point"></span>${esc(it.urgency_level)}</p>
           <h3>${esc(it.name)}</h3>
           <p class="cat">${esc(it.category)}</p>
+          ${it.hors_perimetre_neuro_exo ? `<p class="hors-perimetre">${M.horsPerimetre}</p>` : ''}
           <p class="pourquoi"><strong>${M.debloque} :</strong> ${esc(it.why_needed)}</p>
           ${prog ? `
           <div class="jauge" role="img" aria-label="${pct} %">
@@ -150,7 +154,7 @@
         ? `<a class="lien-soutien" href="${esc(l.url)}" target="_blank" rel="noopener">
              <strong>${esc(l.label)}</strong><span>${esc(l.note)}</span></a>`
         : `<span class="lien-soutien inactif">
-             <strong>${esc(l.label)}</strong><span>${esc(l.note)} · ${M.bientot}</span></span>`;
+             <strong>${esc(l.label)}</strong><span>${esc(l.note)} · ${esc(l.a_faire || M.bientot)}</span></span>`;
     }).join('');
   }
 

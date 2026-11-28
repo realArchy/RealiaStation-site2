@@ -118,10 +118,12 @@ Ce projet touche au corps humain. Trois règles, non négociables :
 3. **Aucun essai sur une personne** sans analyse de risques écrite, validation
    électrique, supervision clinique et avis d'éthique.
 
-### Licence
+#L'application mobile (iOS + Android) est visée pour **janvier 2027**.
+
+## Licence
 
 - Logiciel : **Apache-2.0**
-- Matériel (plans, schémas, CAO) : **CERN-OHL-S-2.0**
+- Matériel : **aucun plan publié à ce jour** — la licence du matériel sera choisie et annoncée à la publication des premiers plans.
 - Textes et images : **CC BY-SA 4.0**
 
 ---
@@ -188,7 +190,7 @@ Le site est **statique** : aucun build n'est nécessaire, mais les pages sont
 sorties : on modifie `web/_source/*.py`, jamais les pages.
 
 ```
-racine du dépôt        /                (ce README, docs/, hardware/, src/)
+racine du dépôt        /                (ce README, docs/, src/, tests/)
 site à publier         web/             ← index.html est ici
 données du site        web/data/*.json  ← boutique et wishlist les lisent
 régénérer les pages    python web/_source/generer.py

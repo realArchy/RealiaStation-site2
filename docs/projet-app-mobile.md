@@ -144,3 +144,9 @@ Aucun identifiant, aucune recommandation serveur, aucun historique envoyé.
 4. Messagerie SimpleX et canal « L'Architecte ».
 5. Boutique, dons, liens d'affiliation.
 6. V2 vidéo.
+
+## Calendrier
+
+Objectif : **janvier 2027**, iOS et Android le même jour — une seule sortie,
+pas une moitié d'application. Date tenue par le propriétaire ; à réévaluer si
+l'acquisition du matériel glisse.

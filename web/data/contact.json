@@ -1,6 +1,7 @@
 {
-  "note": "Coordonnées publiques. Laisser whatsapp vide masque le bouton flottant : aucun numéro n'est inventé.",
-  "whatsapp": "",
-  "email": "",
-  "libelle": "Écrire sur WhatsApp"
+ "note": "Coordonnées publiques. Laisser whatsapp vide masque le bouton flottant : aucun numéro n'est inventé.",
+ "whatsapp": "",
+ "email": "",
+ "libelle": "Écrire sur WhatsApp",
+ "a_faire": "numéro WhatsApp et adresse e-mail à fournir par Anton avant la mise en ligne"
 }

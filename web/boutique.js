@@ -26,7 +26,8 @@
           voir: 'Voir chez', prix: 'Prix', marchand: 'Marchand', avantage: 'Avantage',
           caracteristique: 'Caractéristique', placeholder: 'Votre commerce ici',
           placeholderTxt: 'Boutique, atelier, producteur : nous créons la fiche et le lien de suivi.',
-          contact: 'Nous écrire', resultats: 'produit(s)' },
+          contact: 'Nous écrire', resultats: 'produit(s)',
+          demo: 'Catalogue de démonstration : prix indicatifs, liens non contractuels.' },
     en: { des: 'from', offres: 'See offers', comparer: 'Compare', devis: 'On request',
           choix: 'offers', local: 'Local shop', aucun: 'No result for this search.',
           aucunPart: 'No retailer in this country yet.',
@@ -34,7 +35,8 @@
           voir: 'View at', prix: 'Price', marchand: 'Retailer', avantage: 'Benefit',
           caracteristique: 'Specification', placeholder: 'Your shop here',
           placeholderTxt: 'Shop, workshop or producer: we build the listing and the tracking link.',
-          contact: 'Contact us', resultats: 'product(s)' },
+          contact: 'Contact us', resultats: 'product(s)',
+          demo: 'Demonstration catalogue: indicative prices, links are not contractual.' },
     pt: { des: 'desde', offres: 'Ver ofertas', comparer: 'Comparar', devis: 'Sob orçamento',
           choix: 'ofertas', local: 'Loja local', aucun: 'Nenhum resultado para esta pesquisa.',
           aucunPart: 'Nenhuma loja neste país por enquanto.',
@@ -42,7 +44,8 @@
           voir: 'Ver em', prix: 'Preço', marchand: 'Loja', avantage: 'Vantagem',
           caracteristique: 'Característica', placeholder: 'A sua loja aqui',
           placeholderTxt: 'Loja, oficina ou produtor: criamos a ficha e o link de acompanhamento.',
-          contact: 'Falar connosco', resultats: 'produto(s)' },
+          contact: 'Falar connosco', resultats: 'produto(s)',
+          demo: 'Catálogo de demonstração: preços indicativos, ligações não contratuais.' },
     zh: { des: '起', offres: '查看报价', comparer: '对比', devis: '面议',
           choix: '个报价', local: '本地商家', aucun: '没有符合条件的结果。',
           aucunPart: '该国家暂无商家。',
@@ -50,9 +53,19 @@
           voir: '前往', prix: '价格', marchand: '商家', avantage: '优势',
           caracteristique: '规格', placeholder: '此处可放您的商店',
           placeholderTxt: '商店、工坊或生产者：我们负责建立页面与跟踪链接。',
-          contact: '联系我们', resultats: '件商品' },
+          contact: '联系我们', resultats: '件商品',
+          demo: '演示目录：价格为参考，链接不具合同效力。' },
   };
   const M = MOTS[LANG] || MOTS.fr;
+
+  /* Un numéro « 0000 » ou trop court n'est pas un numéro : on refuse de bâtir
+     un lien wa.me qui composerait un inconnu. */
+  function numeroDialable(brut) {
+    const chiffres = String(brut || '').replace(/[^0-9]/g, '');
+    if (chiffres.length < 10 || chiffres.length > 15) return '';
+    if (/^0+$/.test(chiffres.slice(-6))) return '';      // …000000
+    return chiffres;
+  }
 
   const $ = (sel, racine = document) => racine.querySelector(sel);
   const $$ = (sel, racine = document) => [...racine.querySelectorAll(sel)];
@@ -237,8 +250,9 @@
         ${offres.map((o) => {
           const pa = partenaire(o.partner_id) || { name: o.partner_id, logo_url: '', type: '' };
           const local = pa.type === 'local_merchant';
-          const lien = local && pa.local_info && pa.local_info.whatsapp
-            ? `https://wa.me/${pa.local_info.whatsapp.replace(/[^0-9]/g, '')}`
+          const numero = local && pa.local_info ? numeroDialable(pa.local_info.whatsapp) : '';
+          const lien = numero
+            ? `https://wa.me/${numero}`
             : (o.url || pa.base_affiliate_url || '#');
           const libelle = local ? M.whatsapp : `${M.voir} ${pa.name}`;
           return `<tr>
@@ -354,6 +368,17 @@
     ETAT.devise = dc.currency_hint || {};
     const note = $('#note-donnees');
     if (note && dc.note) note.textContent = dc.note;
+
+    /* tant que le catalogue est un catalogue de démonstration, le visiteur doit
+       le voir en haut de page, pas dans une note de pied de page */
+    if (dc.note && /d[ée]mo/i.test(dc.note) && !document.getElementById('banniere-demo')) {
+      const banniere = document.createElement('p');
+      banniere.id = 'banniere-demo';
+      banniere.className = 'banniere-demo';
+      banniere.textContent = M.demo;
+      const cible = document.querySelector('#boutique, .boutique, main.enveloppe');
+      if (cible) cible.prepend(banniere);
+    }
   }
 
   function brancherSelecteur() {

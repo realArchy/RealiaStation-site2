@@ -1,3 +1,4 @@
+<!-- À VALIDER ANTON : chronologie unifiée sur 2006 (ce fichier disait 2016). Proposition de la station, à confirmer lundi. -->
 # LinkedIn — post long format
 
 *Storytelling & vision sociale. À publier avec la vidéo ou une photo de terrain.
@@ -9,7 +10,7 @@ Remplacer les balises avant publication.*
 Aujourd'hui, je construis un exosquelette pour capter un signal que personne ne
 mesure.**
 
-En 2016, un accident de voiture. Lésion médullaire C6-C7 incomplète.
+En 2006, un accident de voiture. Lésion médullaire C6-C7 incomplète.
 
 Les comptes rendus médicaux sont précis sur ce qui ne fonctionne plus. Ils ne
 disent rien de ceci : quand je donne l'ordre à mes jambes de bouger, **je sens

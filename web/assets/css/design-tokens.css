@@ -1384,3 +1384,32 @@ html, body { overscroll-behavior-y: contain; }
   .hero-titre h1 > span:nth-child(2) .mot { position: relative; top: .62rem; }
   .hero-titre h1 > span:nth-child(3) .mot { position: relative; top: 1.24rem; }
 }
+
+/* ---- vérité commerciale : catalogue de démonstration annoncé en haut ------- */
+.banniere-demo {
+  margin: 0 0 1.4rem;
+  padding: .7rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(234, 255, 0, .35);
+  background: rgba(234, 255, 0, .07);
+  color: #f4ffa8;
+  font-size: .82rem;
+  letter-spacing: .02em;
+}
+
+/* un objet qui ne concerne pas le neuro-exo le dit sur sa fiche */
+.hors-perimetre {
+  margin: .35rem 0 0;
+  display: inline-block;
+  padding: .18rem .5rem;
+  border-radius: 999px;
+  font-size: .62rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #ffd479;
+  border: 1px solid rgba(212, 175, 55, .4);
+  background: rgba(212, 175, 55, .08);
+}
+
+/* l'encart « hors périmètre » se distingue de la ligne de catégorie */
+.besoin .cat + .hors-perimetre { margin-top: .2rem; }

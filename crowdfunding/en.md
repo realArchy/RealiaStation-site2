@@ -1,3 +1,4 @@
+<!-- À VALIDER ANTON : chronologie unifiée sur 2006 (ce fichier disait 2016). Proposition de la station, à confirmer lundi. -->
 # Crowdfunding campaign — English
 
 *Ready for Kickstarter / Indiegogo. Figures are quote estimates to be confirmed
@@ -25,7 +26,7 @@ Alternatives:
 
 ### What I still feel
 
-In 2016, a car accident. **Incomplete C6-C7** spinal cord injury.
+In 2006, a car accident. **Incomplete C6-C7** spinal cord injury.
 The report describes what no longer works. It does not describe what I feel every
 day: **the command still leaves**, and it travels down. It doesn't always reach
 the muscle. But it exists, and it can be measured.
