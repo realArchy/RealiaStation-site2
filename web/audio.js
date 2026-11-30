@@ -83,6 +83,18 @@
   document.addEventListener('DOMContentLoaded', () => {
     document.body.appendChild(audio);
     document.body.appendChild(boite);
+
+    /* Sur téléphone, le lecteur s'efface pendant le défilement puis revient quand on
+       s'arrête : un bouton fixe posé sur des paragraphes se lit mal (mesuré avant
+       correctif : jusqu'à 3 500 px² de texte recouverts à 360 et 390 px). */
+    if (window.matchMedia('(max-width: 640px)').matches) {
+      let minuterie = null;
+      window.addEventListener('scroll', () => {
+        boite.classList.add('lecteur-cache');
+        clearTimeout(minuterie);
+        minuterie = setTimeout(() => boite.classList.remove('lecteur-cache'), 900);
+      }, { passive: true });
+    }
     etat(false);
   });
 

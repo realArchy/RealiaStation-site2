@@ -502,8 +502,27 @@ a  { color: var(--cyan); }
 .egaliseur i:nth-child(4) { animation-delay: .45s; }
 @keyframes saute { 0%, 100% { height: 4px; } 50% { height: 14px; } }
 @media (max-width: 640px) {
-  .lecteur { right: .6rem; bottom: 3.7rem; max-width: 12rem; padding: .4rem .6rem .4rem .45rem; }
+  /* Le lecteur redevient un simple bouton rond : la pilule (jusqu'à 12 rem de large)
+     recouvrait les paragraphes et les encadrés en bas de page à 360 et 390 px. */
+  .lecteur {
+    right: .7rem;
+    bottom: calc(.7rem + env(safe-area-inset-bottom, 0px));
+    max-width: none;
+    padding: .3rem;
+    gap: 0;
+    border-radius: 999px;
+    background: rgba(5, 2, 10, .72);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
   .lecteur .titre-morceau { display: none; }
+  .lecteur .egaliseur { display: none; }
+  .lecteur button { width: 2.4rem; height: 2.4rem; }
+  .lecteur { transition: opacity .22s ease, transform .22s ease; }
+  .lecteur.lecteur-cache { opacity: 0; transform: translateY(.5rem) scale(.92); pointer-events: none; }
+  /* Dernier bloc de page : on lui laisse la place du bouton pour qu'il ne finisse
+     jamais dessous quand on est au bas du document. */
+  body { padding-bottom: calc(3.2rem + env(safe-area-inset-bottom, 0px)); }
 }
 
 /* ---------------------------------------------------------------------------
