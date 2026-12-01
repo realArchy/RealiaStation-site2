@@ -1183,7 +1183,7 @@ def page_cabinet() -> str:
   </section>
 
   <section class="section" style="text-align:center">
-    <a href="mailto:[EMAIL_PRO]" class="bouton" data-t="cabinet.cta_audit">{t('cabinet.cta_audit')}</a>
+    <a href="mailto:StationRealia@proton.me" class="bouton" data-t="cabinet.cta_audit">{t('cabinet.cta_audit')}</a>
   </section>
 """
 
@@ -1193,8 +1193,8 @@ def page_cabinet() -> str:
     <div class="encart-contact reveler" style="padding:1.9rem; text-align:center">
       <h2 style="font-size:1.4rem; margin-bottom:.7rem" data-t="cabinet.contact_t">{t('cabinet.contact_t')}</h2>
       <p style="margin:0 auto 1.5rem; max-width:52ch" data-t="cabinet.contact">{t('cabinet.contact')}</p>
-      <a href="mailto:[EMAIL_PRO]" class="bouton" data-t="cabinet.cta">{t('cabinet.cta')}</a>
-      <p class="mono faible" style="font-size:.68rem; margin-top:1rem; letter-spacing:.1em">[EMAIL_PRO] · [WHATSAPP_PRO]</p>
+      <a href="mailto:StationRealia@proton.me" class="bouton" data-t="cabinet.cta">{t('cabinet.cta')}</a>
+      <p class="mono faible" style="font-size:.68rem; margin-top:1rem; letter-spacing:.1em">StationRealia@proton.me</p>
     </div>
   </section>
 """
