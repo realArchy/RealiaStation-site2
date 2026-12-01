@@ -1,4 +1,3 @@
-<!-- À VALIDER ANTON : chronologie unifiée sur 2006 (ce fichier disait 2016). Proposition de la station, à confirmer lundi. -->
 # Campanha de financiamento coletivo — Português (Brasil)
 
 *Pronto para Catarse. Os valores estão em euros porque o material é comprado na

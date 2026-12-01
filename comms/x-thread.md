@@ -1,4 +1,3 @@
-<!-- À VALIDER ANTON : chronologie unifiée sur 2006 (ce fichier disait 2016). Proposition de la station, à confirmer lundi. -->
 # X (Twitter) — thread de 7 tweets
 
 *Rythmé, technique, visuel. Chaque tweet tient sous 280 caractères (compté).

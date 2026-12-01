@@ -1,4 +1,3 @@
-<!-- À VALIDER ANTON : chronologie unifiée sur 2006 (ce fichier disait 2016). Proposition de la station, à confirmer lundi. -->
 # Campagne de financement participatif — Français
 
 *Dossier prêt à copier-coller sur Ulule / KissKissBankBank. Les montants sont des

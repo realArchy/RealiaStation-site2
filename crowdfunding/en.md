@@ -1,4 +1,3 @@
-<!-- À VALIDER ANTON : chronologie unifiée sur 2006 (ce fichier disait 2016). Proposition de la station, à confirmer lundi. -->
 # Crowdfunding campaign — English
 
 *Ready for Kickstarter / Indiegogo. Figures are quote estimates to be confirmed

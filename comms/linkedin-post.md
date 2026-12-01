@@ -1,4 +1,3 @@
-<!-- À VALIDER ANTON : chronologie unifiée sur 2006 (ce fichier disait 2016). Proposition de la station, à confirmer lundi. -->
 # LinkedIn — post long format
 
 *Storytelling & vision sociale. À publier avec la vidéo ou une photo de terrain.
