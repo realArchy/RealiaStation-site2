@@ -375,7 +375,7 @@ def page_index() -> str:
     <div class="hero-quoi">
       <p data-t="index.quoi">{t('index.quoi')}</p>
       <p data-t="index.quoi_etat">{t('index.quoi_etat')}</p>
-      <a class="hero-cta" href="avancement.html" data-t="index.cta_avancement">{t('index.cta_avancement')} →</a>
+      <a class="hero-cta" href="avancement.html"><span data-t="index.cta_avancement">{t('index.cta_avancement')}</span> →</a>
     </div>
     </div>
     <div class="hero-indice">Scroll<span></span></div>
