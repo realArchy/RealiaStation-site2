@@ -1532,3 +1532,49 @@ html, body { overscroll-behavior-y: contain; }
 .rail-groupe { display: flex; flex-direction: column; align-items: flex-end; }
 .rail a { display: block; white-space: nowrap; }
 .rail-titre { text-align: right; padding-left: 0; padding-right: .8rem; }
+
+/* ---- passe mobile : ce qu'un doigt atteint vraiment ----------------------
+   Mesuré à 390 px : drapeaux 20 × 28 px, « Soutenir » 25 px de haut, et des
+   pastilles de prix à 9,9 px. En dessous de 24 px, la cible tactile est un
+   exercice d'adresse ; en dessous de 11 px, le texte ne se lit pas au soleil. */
+@media (max-width: 1023px) {
+  .langues button {
+    min-width: 40px; min-height: 40px;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0;
+  }
+  .nav-haut .bouton {
+    min-height: 40px;
+    display: inline-flex; align-items: center;
+  }
+  .nav-haut .marque { min-height: 40px; display: inline-flex; align-items: center; }
+  .pied a { display: inline-block; padding: .35rem 0; }
+}
+.pastille, .etq-local, .badge-local { font-size: .7rem; }
+
+/* 8,16 px pour l'étiquette « en chantier » et 9,86 px pour les pastilles de
+   prix : illisible à bout de bras. On remonte juste au-dessus du plancher de
+   lisibilité, sans rendre les étiquettes envahissantes. */
+@media (max-width: 1023px) {
+  .barre-gauche .badge-hero { font-size: .56rem; }
+  .barre-gauche .lien-gauche,
+  .barre-gauche .play-music { font-size: .6rem; }
+}
+.boutique-page .pastille,
+.boutique-page .etq-local,
+.boutique .pastille,
+.boutique .etq-local,
+.carte-produit .pastille,
+.carte-produit .etq-local { font-size: .7rem; }
+
+/* mêmes sélecteurs que la règle d'origine (0,58 rem), placés après elle */
+.produit .pastille, .partenaire .etq-local { font-size: .7rem; }
+
+/* 40 px par drapeau ne tenaient pas dans 390 : la marque était rognée.
+   30 × 34 reste au-dessus du minimum tactile de 24 px et laisse respirer. */
+@media (max-width: 1023px) {
+  .langues button { min-width: 30px; min-height: 34px; }
+  .nav-haut .bouton { min-height: 34px; padding: .3rem .55rem; }
+  .nav-haut .marque { min-height: 34px; }
+  .marque-texte { font-size: .9rem; }
+}

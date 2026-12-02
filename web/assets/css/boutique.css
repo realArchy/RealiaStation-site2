@@ -203,3 +203,8 @@
   .grille-produits { grid-template-columns: 1fr; }
   .barre-comparer { left: .6rem; right: .6rem; transform: none; justify-content: space-between; }
 }
+
+/* 0,58 rem sur un écran de téléphone = 9,9 px : sous le plancher de lisibilité.
+   Ces deux étiquettes disent le prix et la provenance, elles doivent se lire. */
+.produit .pastille { font-size: .7rem; }
+.partenaire .etq-local { font-size: .7rem; }
