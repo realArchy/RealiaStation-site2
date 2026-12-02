@@ -79,9 +79,25 @@ def nav(page: str) -> str:
     cles = ("accueil", "virtuel", "neuroexo", "devkit", "realia",
             "luna", "app", "social", "blueprint", "archi", "cabinet", "wishlist", "boutique")
     liens = []
-    for i, (cle, (pid, f, _a)) in enumerate(zip(cles, ORDRE)):
-        courant = ' aria-current="page"' if i == idx else ""
-        liens.append(f'      <a href="{f}"{courant}><span>{t("nav." + cle)}</span></a>')
+    # Le rail suivait l'ordre du récit : treize entrées à plat, illisibles
+    # comme navigation. Mêmes trois groupes que le menu mobile.
+    groupes_rail = (
+        ("menu.eco", ("accueil", "virtuel", "neuroexo", "devkit", "realia", "blueprint")),
+        ("menu.univers", ("luna", "app", "social", "archi")),
+        ("menu.services", ("cabinet", "wishlist", "boutique")),
+    )
+    par_cle = {cle: f for cle, (_pid, f, _a) in zip(cles, ORDRE)}
+    rang_par_fichier = {p[1]: k for k, p in enumerate(ORDRE)}
+    liens = []
+    for titre_cle, entrees in groupes_rail:
+      items = []
+      for cle in entrees:
+        f = par_cle[cle]
+        courant = ' aria-current="page"' if rang_par_fichier[f] == idx else ""
+        items.append(f'      <a href="{f}"{courant}><span>{t("nav." + cle)}</span></a>')
+      liens.append('      <div class="rail-groupe">\n'
+                   f'      <p class="rail-titre">{t(titre_cle)}</p>\n'
+                   + "\n".join(items) + '\n      </div>')
     station = "".join(
         ('<span class="lettre lettre-or">%s</span>' % c) if i == 0
         else ('<span class="lettre">%s</span>' % c)

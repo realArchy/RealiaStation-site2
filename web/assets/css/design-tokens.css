@@ -1493,3 +1493,42 @@ html, body { overscroll-behavior-y: contain; }
 @media (max-width: 1023px) {
   .hero-quoi { padding: .7rem .85rem .8rem; background: rgba(4, 2, 9, .72); }
 }
+
+/* ---- rail : trois groupes lisibles plutôt que treize entrées à plat ------
+   Un plan de site n'est pas une navigation. Les intitulés de groupe restent
+   très discrets ; les liens gagnent un cran de contraste, la page courante
+   reste la plus claire. */
+.rail { gap: 0; }
+.rail-groupe { margin: 0 0 .55rem; }
+.rail-groupe:last-child { margin-bottom: 0; }
+.rail-titre {
+  margin: 0 0 .15rem;
+  padding-left: .8rem;
+  font-size: .52rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(212, 175, 55, .62);
+  white-space: nowrap;
+}
+.rail a {
+  font-size: .8rem;
+  line-height: 1.25;
+  padding: .16rem 0 .16rem .8rem;
+  opacity: .86;
+}
+.rail a:hover, .rail a:focus-visible { opacity: 1; transform: scale(1.18); }
+.rail a[aria-current="page"] { opacity: 1; }
+.rail a[aria-current="page"]::before {
+  content: ""; position: absolute; left: 0; top: 50%;
+  width: 2px; height: 1.05em; transform: translateY(-50%);
+  background: currentColor; opacity: .8;
+}
+.rail a { position: relative; }
+
+/* les liens du rail sont des inline-block : dans un groupe, ils partaient à
+   l'horizontale (mesuré : le rail s'étalait sur 700 px de large). Chaque
+   groupe est une colonne, chaque lien une ligne. */
+.rail { align-items: flex-end; }
+.rail-groupe { display: flex; flex-direction: column; align-items: flex-end; }
+.rail a { display: block; white-space: nowrap; }
+.rail-titre { text-align: right; padding-left: 0; padding-right: .8rem; }
