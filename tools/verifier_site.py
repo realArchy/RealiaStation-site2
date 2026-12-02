@@ -15,6 +15,7 @@ français à deux largeurs, et échoue si une seule chose ne va pas :
 """
 
 import argparse
+import sys
 import pathlib
 import socket
 import subprocess
@@ -41,6 +42,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--langues", default="fr")
     ap.add_argument("--tailles", default="1440x900,390x844")
+    # sortie lisible par un poste (rapport structuré, cf. poste « Contrôle »)
+    ap.add_argument("--json", action="store_true", help="rend le rapport en JSON sur stdout")
     a = ap.parse_args()
 
     port = port_libre()
@@ -59,7 +62,14 @@ def main():
     langues = a.langues.split(",")
     tailles = [tuple(int(x) for x in t.split("x")) for t in a.tailles.split(",")]
     defauts = []
+    echecs = []
     liens = set()
+
+    def ajouter(fichier, langue, taille, texte):
+        """une ligne lisible pour l'humain, une entrée structurée pour la machine"""
+        defauts.append("%s %s %s : %s" % (fichier, langue, taille, texte))
+        echecs.append({"page": fichier, "langue": langue, "taille": "%dx%d" % taille,
+                       "defaut": texte})
 
     try:
         with sync_playwright() as p:
@@ -87,13 +97,13 @@ def main():
                         liens.update(infos["liens"])
                         etat = rep.status if rep else 0
                         if etat != 200:
-                            defauts.append("%s %s %s : HTTP %s" % (fichier, langue, taille, etat))
+                            ajouter(fichier, langue, taille, "HTTP %s" % etat)
                         if erreurs:
-                            defauts.append("%s %s %s : %s" % (fichier, langue, taille, erreurs[0]))
+                            ajouter(fichier, langue, taille, erreurs[0])
                         if infos["debord"] > 0:
-                            defauts.append("%s %s %s : débordement %d px" % (fichier, langue, taille, infos["debord"]))
+                            ajouter(fichier, langue, taille, "débordement %d px" % infos["debord"])
                         if "noindex" not in infos["robots"]:
-                            defauts.append("%s %s %s : noindex absent" % (fichier, langue, taille))
+                            ajouter(fichier, langue, taille, "noindex absent")
                     ctx.close()
             nav.close()
 
@@ -102,12 +112,26 @@ def main():
             try:
                 with urllib.request.urlopen(base + h.split("#")[0], timeout=3) as rep:
                     if rep.status != 200:
-                        defauts.append("lien interne %s : HTTP %s" % (h, rep.status))
+                        ajouter("lien-interne", "*", "0x0", "%s : HTTP %s" % (h, rep.status))
             except Exception as e:
-                defauts.append("lien interne %s : %s" % (h, str(e)[:60]))
+                ajouter("lien-interne", "*", "0x0", "%s : %s" % (h, str(e)[:60]))
     finally:
         serveur.terminate()
         serveur.wait(timeout=5)
+
+    if a.json:
+        import json as _json
+        _json.dump({
+            "pages_mesurees": len(PAGES),
+            "langues": langues,
+            "tailles": ["%dx%d" % t for t in tailles],
+            "echecs": echecs,
+            "non_verifie": ["contraste non mesuré", "liens externes non testés"],
+            "tronque": False,
+            "incomplet": False,
+        }, sys.stdout, ensure_ascii=False, indent=1)
+        print()
+        return 0 if not defauts else 1
 
     print("  %d page(s) × %d langue(s) × %d taille(s) · %d lien(s) interne(s)"
           % (len(PAGES), len(langues), len(tailles), len(liens)))
