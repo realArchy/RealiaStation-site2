@@ -27,7 +27,8 @@ from playwright.sync_api import sync_playwright
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ["index.html", "virtuel.html", "rexoia.html", "devkit.html", "realiastation.html",
          "lunagalaxie.html", "app.html", "meta-projet-social.html", "blueprint.html",
-         "architecte.html", "cabinet.html", "setup-wishlist.html", "boutique.html"]
+         "architecte.html", "avancement.html", "cabinet.html", "setup-wishlist.html",
+         "boutique.html"]
 
 
 def port_libre():

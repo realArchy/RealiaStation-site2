@@ -48,6 +48,7 @@ ORDRE = [
     ("social", "meta-projet-social.html", "luna-07-ilot-ong"),
     ("blueprint", "blueprint.html", "luna-11-blueprint"),
     ("archi", "architecte.html", "luna-08-architecte"),
+    ("avanc", "avancement.html", "luna-08-architecte"),
     ("cabinet", "cabinet.html", "luna-12-cabinet"),
     ("wish", "setup-wishlist.html", "luna-09-wishlist"),
     ("boutique", "boutique.html", "luna-10-noel"),
@@ -77,13 +78,14 @@ def e(s: str) -> str:
 def nav(page: str) -> str:
     idx = [p[0] for p in ORDRE].index(page)
     cles = ("accueil", "virtuel", "neuroexo", "devkit", "realia",
-            "luna", "app", "social", "blueprint", "archi", "cabinet", "wishlist", "boutique")
+            "luna", "app", "social", "blueprint", "archi", "avancement", "cabinet",
+            "wishlist", "boutique")
     liens = []
     # Le rail suivait l'ordre du récit : treize entrées à plat, illisibles
     # comme navigation. Mêmes trois groupes que le menu mobile.
     groupes_rail = (
         ("menu.eco", ("accueil", "virtuel", "neuroexo", "devkit", "realia", "blueprint")),
-        ("menu.univers", ("luna", "app", "social", "archi")),
+        ("menu.univers", ("luna", "app", "social", "archi", "avancement")),
         ("menu.services", ("cabinet", "wishlist", "boutique")),
     )
     par_cle = {cle: f for cle, (_pid, f, _a) in zip(cles, ORDRE)}
@@ -109,7 +111,8 @@ def nav(page: str) -> str:
                       ("neuroexo", "rexoia.html"), ("devkit", "devkit.html"),
                       ("realia", "realiastation.html"), ("blueprint", "blueprint.html"))),
         ("menu.univers", (("luna", "lunagalaxie.html"), ("app", "app.html"),
-                          ("social", "meta-projet-social.html"), ("archi", "architecte.html"))),
+                          ("social", "meta-projet-social.html"), ("archi", "architecte.html"),
+                          ("avancement", "avancement.html"))),
         ("menu.services", (("cabinet", "cabinet.html"),
                            ("menu.reexp", "boutique.html#reexpedition"),
                            ("wishlist", "setup-wishlist.html"),
@@ -227,7 +230,7 @@ def enveloppe(page: str, corps: str, titre_page: str, description: str,
     _suiv = ORDRE[_rang + 1][1] if _rang + 1 < len(ORDRE) else ""
     _prec = ORDRE[_rang - 1][1] if _rang > 0 else ""
     classe = "enveloppe interne" if interne else "enveloppe"
-    feuilles = {"boutique": "boutique", "wish": "setup-wishlist"}
+    feuilles = {"boutique": "boutique", "wish": "setup-wishlist", "avanc": "avancement"}
     css_page = (f'\n  <link rel="stylesheet" href="assets/css/{feuilles[page]}.css?v={VERSION}" />'
                 if page in feuilles else "")
     return f"""{tete(titre_page, description, css_page)}
@@ -1059,6 +1062,66 @@ def page_app() -> str:
     return enveloppe("app", corps, t("app.titre"), t("app.lead")[:150])
 
 
+def page_avancement() -> str:
+    """État d'avancement : trois colonnes, un statut par ligne.
+
+    Les compteurs de la bande de synthèse sont calculés à partir des mêmes
+    listes que les colonnes — un chiffre affiché ne peut pas diverger du contenu.
+    """
+    colonnes = (
+        ("realise", ("i1", "i2", "i3", "i4"),
+         ("st.demontre", "st.demontre", "st.demontre", "st.demontre")),
+        ("encours", ("i5", "i6", "i7", "i8"),
+         ("st.prototype", "st.prototype", "st.confirmer", "st.prototype")),
+        ("avenir", ("i9", "i10", "i11", "i12", "i13"),
+         ("st.intention", "st.confirmer", "st.intention", "st.intention", "st.confirmer")),
+    )
+
+    bande = "".join(
+        f'      <div class="b-{cle}"><strong>{len(items)}</strong>'
+        f'<span data-t="avanc.{cle}">{t("avanc." + cle)}</span></div>\n'
+        for cle, items, _badges in colonnes)
+
+    grille = ""
+    for cle, items, badges in colonnes:
+        corps = "".join(
+            f'        <div class="avanc-item">\n'
+            f'          <span class="avanc-badge st-{badge.split(".")[1]}" '
+            f'data-t="avanc.{badge}">{t("avanc." + badge)}</span>\n'
+            f'          <p data-t="avanc.{item}">{t("avanc." + item)}</p>\n'
+            f'        </div>\n'
+            for item, badge in zip(items, badges))
+        grille += (f'      <article class="verre avanc-col avanc-{cle}">\n'
+                   f'        <h2 data-t="avanc.{cle}">{t("avanc." + cle)}</h2>\n'
+                   + corps + '      </article>\n')
+
+    legende = " · ".join(
+        f'<span class="avanc-badge st-{s_}" data-t="avanc.st.{s_}">{t("avanc.st." + s_)}</span>'
+        for s_ in PAGES["avanc"]["statuts"])
+
+    corps = bloc(
+        f"""{badge('avanc')}
+      <h1 style="margin:1.1rem 0 0" data-t="avanc.titre">{t('avanc.titre')}</h1>
+      <p class="lead" style="margin-top:1.2rem" data-t="avanc.intro">{t('avanc.intro')}</p>
+      <div class="avanc-bande">
+{bande}      </div>""", "")
+
+    corps += f"""
+  <section class="section">
+    <div class="avanc-grille">
+{grille}    </div>
+    <p class="mono faible" style="margin-top:1.6rem; font-size:.72rem">
+      <span data-t="avanc.legende">{t('avanc.legende')}</span> {legende}
+    </p>
+    <p class="lead" style="margin-top:1rem; max-width:70ch" data-t="avanc.note">{t('avanc.note')}</p>
+    <p style="margin-top:1.6rem">
+      <a href="rexoia.html" class="bouton" data-t="avanc.cta">{t('avanc.cta')}</a>
+    </p>
+  </section>"""
+
+    return enveloppe("avanc", corps, t("avanc.titre"), t("avanc.intro"))
+
+
 def page_cabinet() -> str:
     p = PAGES["cabinet"]
 
@@ -1635,6 +1698,7 @@ def main() -> None:
         "blueprint": page_blueprint(),
         "archi": page_archi(),
         "app": page_app(),
+        "avanc": page_avancement(),
         "cabinet": page_cabinet(),
         "wish": page_wishlist(),
         "boutique": page_boutique(),

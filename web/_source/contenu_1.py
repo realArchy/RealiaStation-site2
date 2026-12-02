@@ -28,6 +28,7 @@ NAV = {
     "nav.social":   T("Projet social", "Social project", "Projeto social", "社会项目"),
     "nav.blueprint": T("Blueprint", "Blueprint", "Blueprint", "蓝图"),
     "nav.archi":    T("L'Architecte", "The Architect", "O Arquiteto", "建筑师"),
+    "nav.avancement": T("Avancement", "Progress", "Andamento", "进展"),
     "nav.cabinet":  T("Cabinet & Services", "Cabinet & Services", "Gabinete & Serviços", "工作室与服务"),
     "nav.wishlist": T("My Setup & Wishlist", "My Setup & Wishlist", "Meu Setup & Wishlist", "我的装备与心愿单"),
     "nav.reexp":     T("Réexpédition DOM-TOM", "Overseas forwarding", "Reexpedição ultramar", "海外属地转运"),

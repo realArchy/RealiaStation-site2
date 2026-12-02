@@ -3,50 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>État d'avancement — réalisé, en cours, à venir — R'ExoIA</title>
-<meta name="description" content="Ce qui est réalisé et vérifiable, ce qui est en cours, ce qui reste à venir — avec un statut par ligne et la mention « à confirmer » pour tout ce qui n'est pas attesté.">
+<title>Ce qui est fait, ce qui se construit, ce qui reste à faire — R'ExoIA</title>
+<meta name="description" content="Trois colonnes, un statut par ligne. Un élément n'apparaît en « réalisé » que s'il est vérifiable par un artefact public. Une simulation n'est jamais présentée comme une démonstration, ni un prototype comme un produit. Tout ce qui n'est pas attesté porte la mention « à confirmer ».">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Bricolage+Grotesque:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Caveat:wght@600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202611302245">
-  <link rel="stylesheet" href="assets/css/design-tokens.css?v=202611302245">
-<style>
-  /* Styles propres à cette page uniquement (aucune autre page n'est touchée). */
-  .avanc-grille { display: grid; gap: 1.1rem; margin-top: 2rem; grid-template-columns: repeat(3, 1fr); align-items: start; }
-  @media (max-width: 900px) { .avanc-grille { grid-template-columns: 1fr; } }
-  .avanc-col { padding: 1.2rem 1.15rem; }
-  .avanc-col > h2 { font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .18em;
-                    text-transform: uppercase; margin: 0 0 1rem; }
-  .avanc-realise > h2 { color: #34d399; }
-  .avanc-cours > h2 { color: var(--cyan); }
-  .avanc-venir > h2 { color: #f0abfc; }
-  .avanc-item { border-top: 1px solid rgba(255,255,255,.08); padding: .85rem 0 .1rem; }
-  .avanc-item:first-of-type { border-top: 0; padding-top: 0; }
-  .avanc-item p { margin: .45rem 0 0; font-size: .86rem; line-height: 1.55; color: var(--doux); }
-  .avanc-badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: .58rem;
-                 letter-spacing: .13em; text-transform: uppercase; padding: .16rem .48rem;
-                 border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
-  .st-demontre { color: #34d399; }
-  .st-prototype { color: var(--cyan); }
-  .st-simulation { color: #f0abfc; }
-  .st-intention { color: #facc15; }
-  .st-confirmer { color: #9fb0c7; }
-  .avanc-legende { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .9rem; align-items: center; }
-  .avanc-legende span { font-size: .72rem; color: var(--faible); }
-  .avanc-note { margin-top: 1.4rem; font-size: .8rem; line-height: 1.6; color: var(--faible); max-width: 78ch; }
-  /* Téléphone : on resserre l'air entre les blocs pour éviter les grands vides. */
-  @media (max-width: 640px) {
-    main .section { padding: 2.2rem 0; }
-    .avanc-grille { gap: .9rem; margin-top: 1.4rem; }
-    .avanc-col { padding: 1rem .95rem; }
-    .avanc-item p { font-size: .84rem; }
-  }
-</style>
+<link rel="stylesheet" href="style.css?v=202612022025">
+  <!-- banque de couleurs et typographies : chargée après style.css pour
+       que ses variables gagnent -->
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=202612022025">
+  <link rel="stylesheet" href="assets/css/avancement.css?v=202612022025">
 </head>
-<body data-page="avanc">
+<body data-page="avanc" data-audio="assets/audio/luna-08-architecte.mp3" data-suivant="cabinet.html" data-precedent="architecte.html">
 
 <div class="ciel"></div>
+<div class="systeme" data-position="bas-gauche" data-taille="280" data-opacite="0.4"></div>
 
 <header class="entete">
     <nav class="nav">
@@ -66,7 +38,7 @@
           <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文" title="中文"><span class="drapeau">🇨🇳</span></button>
         </div>
       </div>
-      <a href="index.html#financer" class="bouton" data-t="commun.soutenir">Soutenir</a>
+      <a href="index.html#financer" class="bouton">Soutenir</a>
       <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu-mobile"
               aria-label="Ouvrir le menu">
         <span></span><span></span><span></span>
@@ -77,20 +49,29 @@
     </header>
 
 <nav class="rail" aria-label="Pages">
+      <div class="rail-groupe">
+      <p class="rail-titre">L'écosystème R'ExoIA</p>
       <a href="index.html"><span>Accueil</span></a>
-      <a href="avancement.html" aria-current="page"><span>Avancement</span></a>
       <a href="virtuel.html"><span>Labo virtuel</span></a>
       <a href="rexoia.html"><span>R'ExoIA</span></a>
       <a href="devkit.html"><span>RealiaDevKit</span></a>
       <a href="realiastation.html"><span>RealiaStation</span></a>
+      <a href="blueprint.html"><span>Blueprint</span></a>
+      </div>
+      <div class="rail-groupe">
+      <p class="rail-titre">L'univers &amp; l'impact</p>
       <a href="lunagalaxie.html"><span>LunaGalaxie</span></a>
       <a href="app.html"><span>R'Station</span></a>
       <a href="meta-projet-social.html"><span>Projet social</span></a>
-      <a href="blueprint.html"><span>Blueprint</span></a>
       <a href="architecte.html"><span>L'Architecte</span></a>
+      <a href="avancement.html" aria-current="page"><span>Avancement</span></a>
+      </div>
+      <div class="rail-groupe">
+      <p class="rail-titre">Services &amp; boutique</p>
       <a href="cabinet.html"><span>Cabinet &amp; Services</span></a>
       <a href="setup-wishlist.html"><span>My Setup &amp; Wishlist</span></a>
       <a href="boutique.html"><span>Boutique du Collectif</span></a>
+      </div>
 </nav>
 
 <div class="menu-voile" id="menu-voile" hidden></div>
@@ -98,7 +79,6 @@
       <div class="menu-groupe">
         <p class="menu-titre">L'écosystème R'ExoIA</p>
           <a href="index.html">Accueil</a>
-          <a href="avancement.html">Avancement</a>
           <a href="virtuel.html">Labo virtuel</a>
           <a href="rexoia.html">R'ExoIA</a>
           <a href="devkit.html">RealiaDevKit</a>
@@ -111,151 +91,134 @@
           <a href="app.html">R'Station</a>
           <a href="meta-projet-social.html">Projet social</a>
           <a href="architecte.html">L'Architecte</a>
+          <a href="avancement.html">Avancement</a>
       </div>
       <div class="menu-groupe">
         <p class="menu-titre">Services &amp; boutique</p>
           <a href="cabinet.html">Cabinet &amp; Services</a>
+          <a href="boutique.html#reexpedition">Réexpédition DOM-TOM</a>
           <a href="setup-wishlist.html">My Setup &amp; Wishlist</a>
           <a href="boutique.html">Boutique du Collectif</a>
       </div>
-      <div class="menu-groupe">
-        <p class="menu-titre">Contact</p>
-          <a href="cabinet.html#contact">Prendre contact</a>
-          <a href="https://github.com/Realiastation/RealiaDevKit">GitHub</a>
-      </div>
+  <a href="index.html#financer" class="menu-soutenir">Soutenir</a>
 </div>
 
 <main class="enveloppe interne">
+  <section class="split">
+    <div class="split-texte reveler">
+      <span class="chantier prod"><span class="point"></span><span data-t="avanc.badge">FEUILLE DE ROUTE</span></span>
+      <h1 style="margin:1.1rem 0 0" data-t="avanc.titre">Ce qui est fait, ce qui se construit, ce qui reste à faire</h1>
+      <p class="lead" style="margin-top:1.2rem" data-t="avanc.intro">Trois colonnes, un statut par ligne. Un élément n'apparaît en « réalisé » que s'il est vérifiable par un artefact public. Une simulation n'est jamais présentée comme une démonstration, ni un prototype comme un produit. Tout ce qui n'est pas attesté porte la mention « à confirmer ».</p>
+      <div class="avanc-bande">
+      <div class="b-realise"><strong>4</strong><span data-t="avanc.realise">Réalisé</span></div>
+      <div class="b-encours"><strong>4</strong><span data-t="avanc.encours">En cours</span></div>
+      <div class="b-avenir"><strong>5</strong><span data-t="avanc.avenir">À venir</span></div>
+      </div>
+    </div>
+    <div class="split-visuel reveler">
 
-  <section class="section">
-    <p class="mono faible" style="letter-spacing:.2em; text-transform:uppercase; font-size:.68rem" data-t="avanc.eyebrow">État d'avancement · feuille de route</p>
-    <h1 data-t="avanc.titre">Ce qui est fait, ce qui se construit, ce qui reste à faire</h1>
-    <p class="lead" style="max-width:70ch" data-t="avanc.lead">Trois colonnes, un statut par ligne. Un élément n'apparaît en « réalisé » que s'il est vérifiable par un artefact public. Une simulation n'est jamais présentée comme une démonstration, ni un prototype comme un produit. Tout ce qui n'est pas attesté porte la mention « à confirmer ».</p>
+    </div>
   </section>
-
   <section class="section">
     <div class="avanc-grille">
-
       <article class="verre avanc-col avanc-realise">
         <h2 data-t="avanc.realise">Réalisé</h2>
-
         <div class="avanc-item">
           <span class="avanc-badge st-demontre" data-t="avanc.st.demontre">démontré</span>
-          <p data-t="avanc.i1">Site public multilingue : seize pages en français, anglais, portugais et chinois, un dictionnaire unique de 429 clés, aucune clé manquante.</p>
+          <p data-t="avanc.i1">Site public multilingue : quinze pages en français, anglais, portugais et chinois, un dictionnaire unique, aucune clé manquante.</p>
         </div>
-
         <div class="avanc-item">
           <span class="avanc-badge st-demontre" data-t="avanc.st.demontre">démontré</span>
           <p data-t="avanc.i2">Banc de test sEMG rejouable : 0,127 ms de calcul moyen pour une période de 10 ms, zéro cycle en retard sur 2 000. Les données brutes et la méthode sont publiées.</p>
         </div>
-
         <div class="avanc-item">
           <span class="avanc-badge st-demontre" data-t="avanc.st.demontre">démontré</span>
           <p data-t="avanc.i3">Base de code vérifiée : 20 tests automatiques, analyse de secrets sur 112 commits, aucune fuite détectée.</p>
         </div>
-
         <div class="avanc-item">
           <span class="avanc-badge st-demontre" data-t="avanc.st.demontre">démontré</span>
           <p data-t="avanc.i4">RealiaDevKit en service : c'est l'agent qui écrit ce site, sur une seule carte graphique, sans appel à un service extérieur.</p>
         </div>
       </article>
-
-      <article class="verre avanc-col avanc-cours">
+      <article class="verre avanc-col avanc-encours">
         <h2 data-t="avanc.encours">En cours</h2>
-
         <div class="avanc-item">
           <span class="avanc-badge st-prototype" data-t="avanc.st.prototype">prototype</span>
-          <p data-t="avanc.i5">R'ExoIA, architecture de commande et sécurité logicielle : deux horloges, une seule frontière, aucun modèle dans la boucle de commande ; l'arrêt reste verrouillé jusqu'au reset de l'opérateur.</p>
+          <p data-t="avanc.i5">R'ExoIA, architecture de commande et sécurité logicielle : deux horloges, une seule frontière, aucun modèle dans la boucle de commande ; l'arrêt reste matériel.</p>
         </div>
-
         <div class="avanc-item">
           <span class="avanc-badge st-prototype" data-t="avanc.st.prototype">prototype</span>
-          <p data-t="avanc.i6">Protocole d'acquisition écrit : format de séance, horodatage, consentement. La trace d'une séance réelle n'existe pas encore et l'emplacement est laissé vide, marqué comme tel.</p>
+          <p data-t="avanc.i6">Protocole d'acquisition écrit : format de séance, horodatage, consentement. La trace d'une séance réelle n'existe pas encore et l'emplacement est laissé vide.</p>
         </div>
-
         <div class="avanc-item">
           <span class="avanc-badge st-confirmer" data-t="avanc.st.confirmer">à confirmer</span>
-          <p data-t="avanc.i7">Îlot Intégré : une équipe locale et une équipe technique existent. Une personne de l'équipe locale est actuellement en formation à Mahajanga ; cette formation vise à développer progressivement les compétences nécessaires pour prendre davantage de responsabilités. Aucune fonction de responsabilité dans la future structure n'est attribuée à ce jour.</p>
+          <p data-t="avanc.i7">Îlot Intégré : une équipe locale et une équipe technique existent. Une personne de l'équipe locale est en formation à Mahajanga ; aucune fonction ne lui est attribuée à ce stade.</p>
         </div>
-
         <div class="avanc-item">
           <span class="avanc-badge st-prototype" data-t="avanc.st.prototype">prototype</span>
-          <p data-t="avanc.i8">Blueprint économique V2 rédigé : répartition des revenus et échange technologie-contre-participation. Les pourcentages proposés ne sont pas encore adoptés — à confirmer.</p>
+          <p data-t="avanc.i8">Blueprint économique V2 rédigé : répartition des revenus et échange technologie-contre-participation. Les pourcentages proposés ne sont pas encore adoptés.</p>
         </div>
       </article>
-
-      <article class="verre avanc-col avanc-venir">
+      <article class="verre avanc-col avanc-avenir">
         <h2 data-t="avanc.avenir">À venir</h2>
-
         <div class="avanc-item">
           <span class="avanc-badge st-intention" data-t="avanc.st.intention">intention</span>
           <p data-t="avanc.i9">Premier prototype physique complet de l'Exo-Robot. Condition : financement de l'étape dédiée, aucun calendrier annoncé.</p>
         </div>
-
         <div class="avanc-item">
           <span class="avanc-badge st-confirmer" data-t="avanc.st.confirmer">à confirmer</span>
           <p data-t="avanc.i10">Jumeau numérique biomécanique : non commencé, le moteur de simulation n'est pas installé sur la station. Aucune scène ne peut être montrée à ce jour.</p>
         </div>
-
         <div class="avanc-item">
           <span class="avanc-badge st-intention" data-t="avanc.st.intention">intention</span>
-          <p data-t="avanc.i11">Pilote de l'Îlot Intégré à Madagascar. Site principal visé : Mahajanga, environ un hectare, non acquis à ce jour — aucune promesse d'achat n'a été signée. Le critère décisif est la proximité du port, pour l'import-export, la logistique et l'acheminement des équipements. Nosy Be : un terrain mis à disposition de l'association à un coût modéré, envisagé pour une future structure à vocation touristique, complémentaire et non destinée à remplacer le site principal, car éloigné des infrastructures portuaires. Acquisition et calendrier : à confirmer.</p>
+          <p data-t="avanc.i11">Pilote de l'Îlot Intégré à Madagascar. Site principal visé : Mahajanga, environ un hectare, non acquis à ce jour — aucune promesse d'achat n'a été signée.</p>
         </div>
-
         <div class="avanc-item">
           <span class="avanc-badge st-intention" data-t="avanc.st.intention">intention</span>
           <p data-t="avanc.i12">Structuration juridique : l'organisation et la structure de portage ne sont pas encore constituées. C'est un préalable avant toute collecte.</p>
         </div>
-
         <div class="avanc-item">
           <span class="avanc-badge st-confirmer" data-t="avanc.st.confirmer">à confirmer</span>
           <p data-t="avanc.i13">Stimulation électrique fonctionnelle : envisagée dans la boucle, jamais démontrée ici. Conditions techniques et cadre de sécurité à définir.</p>
         </div>
       </article>
-
     </div>
-
-    <div class="avanc-legende">
-      <span data-t="avanc.legende">Légende :</span>
-      <span class="avanc-badge st-demontre" data-t="avanc.st.demontre">démontré</span>
-      <span class="avanc-badge st-prototype" data-t="avanc.st.prototype">prototype</span>
-      <span class="avanc-badge st-simulation" data-t="avanc.st.simulation">simulation</span>
-      <span class="avanc-badge st-intention" data-t="avanc.st.intention">intention</span>
-      <span class="avanc-badge st-confirmer" data-t="avanc.st.confirmer">à confirmer</span>
-    </div>
-
-    <p class="avanc-note" data-t="avanc.note">Aucun chiffre de cette page n'est une estimation. Ceux qui figurent proviennent d'artefacts reproductibles du dépôt ; tout ce qui n'est pas attesté porte la mention « à confirmer » plutôt qu'une valeur inventée. Les compétences de l'équipe, le territoire du pilote et les montants ne sont pas publiés tant qu'ils ne sont pas validés par leurs porteurs.</p>
+    <p class="mono faible" style="margin-top:1.6rem; font-size:.72rem">
+      <span data-t="avanc.legende">Légende :</span> <span class="avanc-badge st-demontre" data-t="avanc.st.demontre">démontré</span> · <span class="avanc-badge st-prototype" data-t="avanc.st.prototype">prototype</span> · <span class="avanc-badge st-confirmer" data-t="avanc.st.confirmer">à confirmer</span> · <span class="avanc-badge st-intention" data-t="avanc.st.intention">intention</span>
+    </p>
+    <p class="lead" style="margin-top:1rem; max-width:70ch" data-t="avanc.note">Aucun chiffre de cette page n'est une estimation. Ceux qui figurent proviennent d'artefacts reproductibles du dépôt ; tout ce qui n'est pas attesté porte la mention « à confirmer ».</p>
+    <p style="margin-top:1.6rem">
+      <a href="rexoia.html" class="bouton" data-t="avanc.cta">Voir le détail technique de R'ExoIA</a>
+    </p>
   </section>
-
-  <section class="section" style="text-align:center">
-    <a href="rexoia.html" class="bouton" data-t="avanc.cta">Voir le détail technique de R'ExoIA</a>
-  </section>
-
 </main>
 
 <footer class="pied">
   <div class="pied-corps">
     <p style="margin:0"><strong style="color:#fff">R'EXOIA</strong> — <span data-t="commun.nonmed">projet open source · prototype de recherche, non dispositif médical</span></p>
     <div style="display:flex; gap:1.1rem; flex-wrap:wrap">
-      <a href="avancement.html" data-t="nav.avancement">Avancement</a>
       <a href="setup-wishlist.html" data-t="nav.wishlist">My Setup &amp; Wishlist</a>
       <a href="boutique.html" data-t="nav.boutique">Boutique du Collectif</a>
       <a href="https://github.com/Realiastation/RealiaDevKit">GitHub</a>
+      <a href="affiliations.html" style="opacity:.55">Affiliations (Bêta)</a>
     </div>
   </div>
+
 </footer>
 
-<script src="traductions.js?v=202612010200" defer></script>
-<script src="i18n.js?v=202611302245" defer></script>
-<script src="revele.js?v=202611302245" defer></script>
-<script src="tiroir.js?v=202611302245" defer></script>
-<script src="menu-mobile.js?v=202611302245" defer></script>
-<script type="module" src="systeme.js?v=202611302245"></script>
-  <script src="vendor/gsap.min.js?v=202611302245"></script>
-  <script src="ambiance.js?v=202611302245" defer></script>
-  <script src="impulsion.js?v=202611302245" defer></script>
-  <script src="lumiere-scroll.js?v=202611302245" defer></script>
-  <script src="vendor/lenis.min.js?v=202611302245" defer></script>
-  <script src="defilement-doux.js?v=202611302245" defer></script>
+<script src="traductions.js?v=202612022025" defer></script>
+<script src="i18n.js?v=202612022025" defer></script>
+<script src="revele.js?v=202612022025" defer></script>
+<script src="tiroir.js?v=202612022025" defer></script>
+<script src="menu-mobile.js?v=202612022025" defer></script>
+<script src="audio.js?v=202612022025" defer></script>
+<script type="module" src="systeme.js?v=202612022025"></script>
+  <script src="vendor/gsap.min.js?v=202612022025"></script>
+  <script src="ambiance.js?v=202612022025" defer></script>
+  <script src="impulsion.js?v=202612022025" defer></script>
+  <script src="devise-neon.js?v=202612022025" defer></script>
+  <script src="lumiere-scroll.js?v=202612022025" defer></script>
+  <script src="vendor/lenis.min.js?v=202612022025" defer></script>
+  <script src="defilement-doux.js?v=202612022025" defer></script>
 </body>
 </html>

@@ -1,0 +1,76 @@
+/* Styles de la page État d'avancement — extraits de la page statique. */
+/* Styles propres à cette page uniquement (aucune autre page n'est touchée). */
+  .avanc-grille { display: grid; gap: 1.1rem; margin-top: 2rem; grid-template-columns: repeat(3, 1fr); align-items: start; }
+  @media (max-width: 900px) { .avanc-grille { grid-template-columns: 1fr; } }
+  .avanc-col { padding: 1.2rem 1.15rem; }
+  .avanc-col > h2 { font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .18em;
+                    text-transform: uppercase; margin: 0 0 1rem; }
+  .avanc-realise > h2 { color: #34d399; }
+  .avanc-cours > h2 { color: var(--cyan); }
+  .avanc-venir > h2 { color: #f0abfc; }
+  .avanc-item { border-top: 1px solid rgba(255,255,255,.08); padding: .85rem 0 .1rem; }
+  .avanc-item:first-of-type { border-top: 0; padding-top: 0; }
+  .avanc-item p { margin: .45rem 0 0; font-size: .86rem; line-height: 1.55; color: var(--doux); }
+  .avanc-badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: .58rem;
+                 letter-spacing: .13em; text-transform: uppercase; padding: .16rem .48rem;
+                 border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+  .st-demontre { color: #34d399; }
+  .st-prototype { color: var(--cyan); }
+  .st-simulation { color: #f0abfc; }
+  .st-intention { color: #facc15; }
+  .st-confirmer { color: #9fb0c7; }
+  .avanc-legende { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .9rem; align-items: center; }
+  .avanc-legende span { font-size: .72rem; color: var(--faible); }
+  .avanc-note { margin-top: 1.4rem; font-size: .8rem; line-height: 1.6; color: var(--faible); max-width: 78ch; }
+  /* Téléphone : on resserre l'air entre les blocs pour éviter les grands vides. */
+  @media (max-width: 640px) {
+    main .section { padding: 2.2rem 0; }
+    .avanc-grille { gap: .9rem; margin-top: 1.4rem; }
+    .avanc-col { padding: 1rem .95rem; }
+    .avanc-item p { font-size: .84rem; }
+  }
+
+/* ---- bande de synthèse : les trois chiffres avant la prose ----------------
+   La page d'état commençait par un titre de quatre lignes et du vide ; un
+   lecteur veut le compte avant l'explication. */
+.avanc-bande {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem; margin: 1.6rem 0 0;
+}
+.avanc-bande div {
+  padding: 1rem .8rem; border-radius: 14px;
+  border: 1px solid rgba(139, 92, 246, .28);
+  background: rgba(10, 6, 20, .55);
+  text-align: center;
+}
+.avanc-bande strong {
+  display: block; font-size: 1.9rem; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.avanc-bande span {
+  display: block; margin-top: .35rem;
+  font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+  color: #c9c9dd;
+}
+.avanc-bande .b-realise strong { color: #9ff3c2; }
+.avanc-bande .b-encours strong { color: #ffd479; }
+.avanc-bande .b-avenir strong { color: #b9a7ff; }
+@media (max-width: 560px) {
+  .avanc-bande strong { font-size: 1.5rem; }
+  .avanc-bande span { font-size: .62rem; letter-spacing: .08em; }
+}
+
+/* Un titre de quatre lignes repoussait la donnée sous la ligne de flottaison :
+   c'est une page d'état, le compte passe avant la phrase. */
+body[data-page="avanc"] .split:first-of-type { padding-top: 1.2rem; }
+body[data-page="avanc"] h1 {
+  font-size: clamp(1.5rem, 2.9vw, 2.2rem);
+  line-height: 1.15;
+  max-width: 34ch;
+}
+body[data-page="avanc"] .lead { max-width: 68ch; font-size: .95rem; }
+body[data-page="avanc"] .avanc-bande { margin-top: 1.2rem; }
+@media (max-width: 1023px) {
+  body[data-page="avanc"] h1 { font-size: clamp(1.35rem, 6.4vw, 1.8rem); }
+  body[data-page="avanc"] .lead { font-size: .88rem; }
+}
