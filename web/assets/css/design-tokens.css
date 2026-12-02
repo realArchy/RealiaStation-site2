@@ -1413,3 +1413,83 @@ html, body { overscroll-behavior-y: contain; }
 
 /* l'encart « hors périmètre » se distingue de la ligne de catégorie */
 .besoin .cat + .hors-perimetre { margin-top: .2rem; }
+
+/* ---- le bloc « ce que c'est », juste sous le sous-titre --------------------
+   Un visiteur qui arrive ne sait pas, en cinq secondes, ce qu'il regarde :
+   trois lignes factuelles et une porte qui s'ouvre. */
+.hero-quoi {
+  display: flex; flex-direction: column; align-items: center;
+  gap: .45rem;
+  margin: 1.1rem auto 0;
+  max-width: 54ch;
+  text-align: center;
+}
+.hero-quoi p {
+  margin: 0;
+  font-size: .95rem;
+  line-height: 1.5;
+  color: #e6e6f2;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .9);
+}
+.hero-quoi p + p { font-size: .84rem; color: #c9c9dd; opacity: .92; }
+.hero-cta {
+  margin-top: .5rem;
+  padding: .55rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 245, 255, .45);
+  background: rgba(5, 2, 10, .55);
+  color: #eafcff;
+  font-size: .82rem;
+  letter-spacing: .04em;
+  text-decoration: none;
+}
+.hero-cta:hover, .hero-cta:focus-visible {
+  border-color: var(--cyan, #00f5ff);
+  background: rgba(0, 245, 255, .12);
+}
+@media (max-width: 1023px) {
+  .hero-quoi { margin-top: .85rem; max-width: 92%; gap: .35rem; }
+  .hero-quoi p { font-size: .82rem; }
+  .hero-quoi p + p { font-size: .74rem; }
+  .hero-cta { font-size: .76rem; padding: .45rem .9rem; }
+}
+
+/* sur grand écran, le hero est une grille avec un titre posé en absolu au
+   milieu : le bloc « ce que c'est » se pose juste sous le titre, sinon il tombe
+   derrière lui (mesuré : texte à cheval sur le titre). */
+@media (min-width: 1024px) {
+  .hero-quoi {
+    position: absolute;
+    top: calc(50% + 4.4rem);
+    left: 50%; transform: translateX(-50%);
+    width: min(56ch, 58vw);
+    margin: 0;
+    z-index: 6;
+  }
+}
+
+/* le bloc « ce que c'est » n'avait pas de rang : en flex, order 0 le plaçait
+   AVANT la ligne d'accueil. Ordre de lecture : accueil, explication, bouton,
+   titre, sous-titre. */
+@media (max-width: 1023px) {
+  .hero .bienvenue { order: 1; }
+  .hero-quoi { order: 2; }
+  .hero-titre { order: 3; }
+  .hero-soustitre { order: 4; }
+  .hero-indice { order: 5; }
+}
+
+/* le bloc tombe sur l'océan clair du globe : sans voile, le texte gris est
+   illisible (vu à la capture). Un fond presque opaque le rend lisible partout. */
+.hero-quoi {
+  background: rgba(4, 2, 9, .66);
+  border: 1px solid rgba(139, 92, 246, .22);
+  border-radius: 14px;
+  padding: .85rem 1.1rem .95rem;
+  color: #f2f2f8;
+}
+.hero-quoi p { color: #f4f4fb; }
+.hero-quoi p + p { color: #d8d8e8; opacity: 1; }
+@media (max-width: 1023px) {
+  .hero-quoi { padding: .7rem .85rem .8rem; background: rgba(4, 2, 9, .72); }
+}
