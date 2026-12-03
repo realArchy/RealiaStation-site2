@@ -219,3 +219,106 @@ html[data-theme="clair"] .lecteur { box-shadow: 0 10px 26px #14121c22; }
 /* les légendes d'images en petit gris clair étaient illisibles sur papier */
 html[data-theme="clair"] .faible,
 html[data-theme="clair"] .mono.faible { color: #5b5468 !important; }
+
+/* ============================ AUDIT DU 5 DÉCEMBRE ==========================
+   Défauts mesurés sur 8 pages, 2 largeurs. Chaque règle correspond à un cas
+   réel relevé par outils/audit_clair.py, pas à une intuition. */
+
+/* 1. Texte blanc sur carte blanche : prix, « ce que ça débloque », journal.
+      C'était le pire cas — ratio 1,00, texte invisible. */
+html[data-theme="clair"] .produit .prix strong,
+html[data-theme="clair"] .besoin .pourquoi strong,
+html[data-theme="clair"] .journal .txt strong,
+html[data-theme="clair"] .pied strong,
+html[data-theme="clair"] .carte strong,
+html[data-theme="clair"] .verre strong { color: #191622 !important; }
+
+/* 2. Pastilles de l'avancement : vert menthe, ambre et violet clairs,
+      pensés pour le noir. Sur papier ils tombent à 1,5 et 1,9. */
+html[data-theme="clair"] .avanc-badge { border-color: currentColor; }
+html[data-theme="clair"] .st-demontre { color: #0f7a4d !important; }
+html[data-theme="clair"] .st-encours,
+html[data-theme="clair"] .st-prototype { color: #6b4bbd !important; }
+html[data-theme="clair"] .st-avenir,
+html[data-theme="clair"] .st-intention { color: #8a6a12 !important; }
+html[data-theme="clair"] .st-aConfirmer { color: #4a4458 !important; }
+html[data-theme="clair"] .avanc-bande .b-realise strong { color: #0f7a4d !important; }
+html[data-theme="clair"] .avanc-bande .b-encours strong { color: #8a6a12 !important; }
+html[data-theme="clair"] .avanc-bande .b-avenir strong { color: #5b34b8 !important; }
+
+/* 3. Pastilles sombres (« Moins cher », « Meilleur prix ») : elles restaient
+      des taches noires au milieu du papier. */
+html[data-theme="clair"] .pastille {
+  background: #efe9fb !important;
+  color: #3d1f86 !important;
+  border: 1px solid #d8cff2 !important;
+}
+
+/* 4. Le bloc d'accroche de la boucle cerveau-muscle gardait un fond noir. */
+html[data-theme="clair"] .boucle-titre,
+html[data-theme="clair"] [class*="boucle"] > span:first-child {
+  background: #efe9fb !important;
+  color: #191622 !important;
+}
+
+/* 5. Prix : trois règles différentes les mettaient en blanc (boutique, tableau
+      d'offres, liste d'envies). Une seule règle les couvre toutes. */
+html[data-theme="clair"] .prix,
+html[data-theme="clair"] .prix strong,
+html[data-theme="clair"] .table-offres .prix,
+html[data-theme="clair"] .ligne-wish .prix { color: #191622 !important; }
+
+/* 6. La bande de synthèse de l'avancement gardait un fond noir translucide. */
+html[data-theme="clair"] .avanc-bande div {
+  background: #ffffff !important;
+  border: 1px solid #e4e0ee !important;
+}
+
+/* 7. Les treize lettres du titre d'en-tête en or clair : 2,1 sur papier. */
+html[data-theme="clair"] .marque-station .lettre,
+html[data-theme="clair"] .marque-texte span {
+  color: #7a5c0e !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+}
+
+/* 8. Barre de recherche : fond noir translucide et texte gris sombre.
+      Mesuré à 2,15 — le compteur « 14 produit(s) » était illisible. */
+html[data-theme="clair"] .barre-recherche {
+  background: #ffffff !important;
+  border: 1px solid #e4e0ee !important;
+}
+html[data-theme="clair"] .barre-recherche input,
+html[data-theme="clair"] .barre-recherche .compte,
+html[data-theme="clair"] .resume { color: #3b3548 !important; }
+
+/* 9. Bande de synthèse : les libellés restaient en gris clair sur le fond
+      devenu blanc. */
+html[data-theme="clair"] .avanc-bande span,
+html[data-theme="clair"] .avanc-bande .mono { color: #3b3548 !important; }
+
+/* 10. Les « écrans » maquettes posés dans un cadre néon (page R'ExoIA)
+       gardaient un fond noir en style en ligne : le texte à l'intérieur
+       disparaissait (2,19 mesuré). */
+html[data-theme="clair"] .cadre-neon > div[style*="background"],
+html[data-theme="clair"] .cadre-neon > div[style*="background"] span,
+html[data-theme="clair"] .cadre-neon > div[style*="background"] p {
+  background: #ffffff !important;
+  color: #3b3548 !important;
+}
+
+/* 11. Derniers cas mesurés après les dix premiers correctifs. */
+html[data-theme="clair"] .st-confirmer { color: #4a4458 !important; }
+html[data-theme="clair"] .st-simulation { color: #8b2f8f !important; }
+html[data-theme="clair"] .st-prototype { color: #0b6d7f !important; }
+
+/* le lecteur audio est une pastille sombre dans les deux thèmes : son texte
+   doit rester clair, sinon il disparaît (2,22 mesuré sur chaque page) */
+html[data-theme="clair"] .lecteur,
+html[data-theme="clair"] .lecteur * { color: #f2f0f7 !important; }
+html[data-theme="clair"] .lecteur .titre-morce,
+html[data-theme="clair"] .lecteur .mono { color: #e8e5f2 !important; }
+
+/* bouton désactivé : 4,39, juste sous le seuil */
+html[data-theme="clair"] .btn-principal.desactive { color: #3b3548 !important; }
