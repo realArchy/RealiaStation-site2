@@ -217,7 +217,6 @@ def scripts(particules: bool = False, page: str = "") -> str:
   <script src="vendor/gsap.min.js?v={VERSION}"></script>
   <script src="ambiance.js?v={VERSION}" defer></script>
   <script src="impulsion.js?v={VERSION}" defer></script>
-  <script src="scene2d.js?v={VERSION}" defer></script>
   <script src="devise-neon.js?v={VERSION}" defer></script>
   <script src="lumiere-scroll.js?v={VERSION}" defer></script>
   <script src="vendor/lenis.min.js?v={VERSION}" defer></script>
@@ -240,6 +239,7 @@ def tete(titre: str, description: str, css_page: str = "") -> str:
 <link rel="stylesheet" href="style.css?v={VERSION}" />
   <!-- banque de couleurs et typographies : chargée après style.css pour
        que ses variables gagnent -->
+  <script type="importmap">{{"imports": {{"three": "./vendor/three.module.js"}}}}</script>
   <link rel="stylesheet" href="assets/css/design-tokens.css?v={VERSION}" />
   <link rel="stylesheet" href="assets/css/theme-clair.css?v={VERSION}" />{css_page}"""
 
@@ -541,14 +541,13 @@ def page_virtuel() -> str:
 
     html = enveloppe("virtuel", corps, t("virtuel.titre"), t("virtuel.lead")[:150])
     return html.replace("</body>", """<script type="module">
-  import { demarrerScene } from './three-scene.js?v={VERSION}';
+  import { demarrerFlux } from './scene-flux.js?v={VERSION}';
   const c = document.getElementById('scene3d');
-  // sous 700 px, c'est scene2d.js qui dessine : lancer les deux empilait deux
-  // toiles dans la même boîte (mesuré), d'où le saut et l'écran noir sur iPhone.
+  // une seule scène, un seul contexte WebGL : la version 2D ne sert plus
+  // que de repli quand WebGL manque (le module le signale par data-fallback).
   if (c) {
-    // sous 700 px, c'est scene2d.js qui dessine : lancer les deux empilait
-    // deux toiles dans la même boîte (mesuré), d'où le saut et l'écran noir.
-    if (window.innerWidth > 700) demarrerScene(c, { legendeId: 'scene-legende' });
+    const api = demarrerFlux(c);
+    if (!api) c.dataset.fallback = 'sans-webgl';
   }
 </script>
 </body>""")
