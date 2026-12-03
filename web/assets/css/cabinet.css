@@ -1,0 +1,87 @@
+/* ================== PAGE CABINET — offre structurée ======================
+   Trois blocs : le modèle économique, le tableau de philosophie, les trois
+   niveaux d'intervention. Le reste de la page garde ses styles d'origine. */
+
+/* jetons locaux : le carton et son trait, déclinés par thème */
+.niveau, .philo, .encart-impact { --b-cab: rgba(255,255,255,.11); --f-cab: rgba(255,255,255,.032); }
+html[data-theme="clair"] .niveau,
+html[data-theme="clair"] .philo,
+html[data-theme="clair"] .encart-impact { --b-cab: #e2dcef; --f-cab: #ffffff; }
+
+/* 1. Encart « double impact » — liseré or, discret, lisible en clair comme
+      en sombre (vérifié : 4,8 de contraste sur les deux fonds). */
+.encart-impact {
+  border-left: 2px solid #d4af37;
+  background: linear-gradient(90deg, rgba(212,175,55,.09), rgba(212,175,55,0));
+  padding: 1.4rem 1.6rem;
+  border-radius: 0 10px 10px 0;
+  max-width: 78ch;
+}
+.encart-impact p { color: var(--doux); line-height: 1.7; }
+
+/* 2. Tableau de philosophie : deux colonnes, la gauche barrée, la droite
+      cochée. Pas de <table> — deux colonnes de texte qui se répondent. */
+.philo { margin-top: 1.6rem; border-top: 1px solid var(--b-cab); }
+.philo-entete {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: var(--b-cab);
+}
+.philo-entete p {
+  margin: 0; padding: .8rem 1.1rem; font-size: .68rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--faible); background: var(--f-cab);
+}
+.philo-ligne {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: var(--b-cab); border-top: 1px solid var(--b-cab);
+}
+.philo-ligne p {
+  margin: 0; padding: 1.1rem; line-height: 1.65; font-size: .95rem;
+  background: var(--f-cab); color: var(--doux);
+  display: flex; gap: .7rem; align-items: flex-start;
+}
+.philo-gauche { color: var(--faible) !important; }
+.philo-croix, .philo-coche {
+  font-family: var(--mono, monospace); font-weight: 700; line-height: 1.5; flex: 0 0 auto;
+}
+.philo-croix { color: #b4453f; }
+.philo-coche { color: #1c7a52; }
+
+/* 3. Les trois niveaux : trois colonnes égales, numérotées, qui se lisent
+      dans l'ordre 01 → 02 → 03. */
+.niveaux {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; margin-top: 1.6rem;
+}
+.niveau {
+  border: 1px solid var(--b-cab); border-radius: 14px; padding: 1.5rem 1.4rem;
+  background: var(--f-cab);
+}
+.niveau-num {
+  margin: 0 0 .7rem; font-size: .72rem; letter-spacing: .18em; color: #d4af37;
+}
+.niveau-titre { margin: 0 0 .5rem; font-size: 1.1rem; line-height: 1.35; }
+.niveau-sous { margin: 0 0 1rem; color: var(--faible); font-size: .86rem; }
+/* la règle globale met les puces sur deux colonnes dès 560 px : dans une
+   carte de 300 px, cela casse chaque phrase en colonnes de 3 mots. */
+.niveau .puces { display: grid; grid-template-columns: 1fr !important; gap: .5rem; margin: 0; padding: 0; }
+.niveau .puces li { margin-bottom: .55rem; font-size: .9rem; line-height: 1.6; color: var(--doux); }
+
+@media (max-width: 1023px) {
+  .niveaux { grid-template-columns: 1fr; }
+  .philo-ligne p, .philo-entete p { padding: .85rem; font-size: .88rem; }
+}
+@media (max-width: 700px) {
+  .philo-entete { grid-template-columns: 1fr; }
+  .philo-ligne { grid-template-columns: 1fr; }
+  .philo-ligne p { padding: .9rem 1rem; }
+}
+
+/* L'accroche de tête : elle doit se lire comme une phrase, pas comme un titre. */
+.claim {
+  font-family: var(--titre, inherit);
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+  line-height: 1.4;
+  color: var(--texte, #fff);
+  max-width: 46ch;
+  font-weight: 600;
+}
+html[data-theme="clair"] .claim { color: #191622; }

@@ -322,3 +322,28 @@ html[data-theme="clair"] .lecteur .mono { color: #e8e5f2 !important; }
 
 /* bouton désactivé : 4,39, juste sous le seuil */
 html[data-theme="clair"] .btn-principal.desactive { color: #3b3548 !important; }
+
+/* 12. En-tête en mode clair : le flou d'arrière-plan (backdrop-filter) rendait
+       la barre grise sur fond papier (mesuré 239,239,239 au lieu de 251,250,255).
+       Fond opaque, sans flou : le papier reste le papier. */
+html[data-theme="clair"] .nav-haut {
+  background: #fbfaff !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-bottom: 1px solid #e4e0ee !important;
+}
+html[data-theme="clair"] .nav-haut .marque-texte,
+html[data-theme="clair"] .nav-haut .lettre { color: #191622 !important; }
+
+/* 13. Bande de 9 px en haut, couleur de l'ancien fond sombre : le <html>
+       gardait sa teinte d'origine sous le corps en papier. */
+html[data-theme="clair"] { background: #fbfaff !important; }
+html[data-theme="clair"] body { background: #fbfaff !important; margin-top: 0 !important; }
+
+/* 14. La vraie cause de la bande grise : l'élément <entete> lui-même garde un
+       fond sombre translucide (rgba(5,2,10,.55)) sous la barre de navigation. */
+html[data-theme="clair"] entete,
+html[data-theme="clair"] header.entete {
+  background: rgba(251, 250, 255, .94) !important;
+  border-bottom: 1px solid #e4e0ee !important;
+}

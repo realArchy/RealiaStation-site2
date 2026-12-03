@@ -253,7 +253,8 @@ def enveloppe(page: str, corps: str, titre_page: str, description: str,
     _suiv = ORDRE[_rang + 1][1] if _rang + 1 < len(ORDRE) else ""
     _prec = ORDRE[_rang - 1][1] if _rang > 0 else ""
     classe = "enveloppe interne" if interne else "enveloppe"
-    feuilles = {"boutique": "boutique", "wish": "setup-wishlist", "avanc": "avancement"}
+    feuilles = {"boutique": "boutique", "wish": "setup-wishlist", "avanc": "avancement",
+                  "cabinet": "cabinet"}
     css_page = (f'\n  <link rel="stylesheet" href="assets/css/{feuilles[page]}.css?v={VERSION}" />'
                 if page in feuilles else "")
     return f"""{tete(titre_page, description, css_page)}
@@ -1176,20 +1177,78 @@ def page_cabinet() -> str:
     corps = bloc(
         f"""<p class="etiq" data-t="cabinet.etiq">{t('cabinet.etiq')}</p>
       <h1 style="margin:.6rem 0 0" data-t="cabinet.titre">{t('cabinet.titre')}</h1>
-        <div class="encart-positionnement" style="margin-top:1.5rem">
-          <h2 data-t="cabinet.pos_t">{t('cabinet.pos_t')}</h2>
-          <p data-t="cabinet.pos_d">{t('cabinet.pos_d')}</p>
-        </div>
-      <p class="lead" style="margin-top:1.4rem" data-t="cabinet.intro">{t('cabinet.intro')}</p>
-        <div class="encart-positionnement" style="margin-top:1.6rem">
-          <h2 style="margin:0 0 .7rem; font-size:clamp(1.15rem,2.1vw,1.5rem)"
-              data-t="cabinet.pos_t">{t('cabinet.pos_t')}</h2>
-          <p style="margin:0" data-t="cabinet.pos_d">{t('cabinet.pos_d')}</p>
-        </div>""",
+      <p class="claim" style="margin:1.5rem 0 0" data-t="cabinet.claim_t">{t('cabinet.claim_t')}</p>
+      <p class="lead" style="margin-top:1.2rem" data-t="cabinet.claim_d">{t('cabinet.claim_d')}</p>""",
         visuel)
+
+    # ── Texte de positionnement fourni par Anton (5 décembre) ────────────────
+    impact = f"""
+<section class="section">
+  <div class="encart-impact reveler">
+    <p class="etiq" style="color:#d4af37; margin-bottom:.6rem">Modèle économique</p>
+    <p style="margin:0" data-t="cabinet.impact">{t('cabinet.impact')}</p>
+  </div>
+</section>"""
+
+    lignes_philo = "".join(f"""
+    <div class="philo-ligne reveler">
+      <p class="philo-gauche"><span class="philo-croix" aria-hidden="true">×</span><span data-t="cabinet.r{i}g">{t(f'cabinet.r{i}g')}</span></p>
+      <p class="philo-droite"><span class="philo-coche" aria-hidden="true">✓</span><span data-t="cabinet.r{i}d">{t(f'cabinet.r{i}d')}</span></p>
+    </div>""" for i in (1, 2, 3, 4))
+
+    philo = f"""
+<section class="section">
+  <div class="section-titre reveler">
+    <p class="etiq" data-t="cabinet.phil_t">{t('cabinet.phil_t')}</p>
+  </div>
+  <div class="philo reveler">
+    <div class="philo-entete">
+      <p class="mono" data-t="cabinet.th1">{t('cabinet.th1')}</p>
+      <p class="mono" data-t="cabinet.th2">{t('cabinet.th2')}</p>
+    </div>{lignes_philo}
+  </div>
+</section>"""
+
+    def puces_niveau(cle):
+        # une clé par puce : le changement de langue doit les traduire aussi
+        return "".join(f'<li data-t="{cle}{i}">{t(f"{cle}{i}")}</li>'
+                       for i in (1, 2, 3) if t(f"{cle}{i}").strip())
+
+    niveaux = f"""
+<section class="section">
+  <div class="section-titre reveler">
+    <p class="etiq" data-t="cabinet.niv_t">{t('cabinet.niv_t')}</p>
+  </div>
+  <div class="niveaux">
+    <article class="niveau reveler">
+      <p class="niveau-num mono">01</p>
+      <h2 class="niveau-titre" data-t="cabinet.n1t">{t('cabinet.n1t')}</h2>
+      <p class="niveau-sous" data-t="cabinet.n1s">{t('cabinet.n1s')}</p>
+      <ul class="puces">{puces_niveau('cabinet.n1p')}</ul>
+    </article>
+    <article class="niveau reveler">
+      <p class="niveau-num mono">02</p>
+      <h2 class="niveau-titre" data-t="cabinet.n2t">{t('cabinet.n2t')}</h2>
+      <p class="niveau-sous" data-t="cabinet.n2s">{t('cabinet.n2s')}</p>
+      <ul class="puces">{puces_niveau('cabinet.n2p')}</ul>
+    </article>
+    <article class="niveau reveler">
+      <p class="niveau-num mono">03</p>
+      <h2 class="niveau-titre" data-t="cabinet.n3t">{t('cabinet.n3t')}</h2>
+      <p class="niveau-sous" data-t="cabinet.n3s">{t('cabinet.n3s')}</p>
+      <ul class="puces">{puces_niveau('cabinet.n3p')}</ul>
+    </article>
+  </div>
+  <p style="text-align:center; margin-top:2.2rem">
+    <a href="mailto:StationRealia@proton.me" class="bouton" data-t="cabinet.cta_diag">{t('cabinet.cta_diag')}</a>
+  </p>
+</section>"""
 
     # Le bloc éthique : encart distinct, bordé d'or.
     corps += f"""
+{impact}
+{philo}
+{niveaux}
   <section class="section">
     <div class="encart-ethique reveler" style="padding:1.9rem">
       <p class="etiq" style="color:#f2c65a" data-t="cabinet.ethique_t">{t('cabinet.ethique_t')}</p>
@@ -1227,7 +1286,8 @@ def page_cabinet() -> str:
 
     corps += f"""
   <section class="section">
-    <p class="etiq" data-t="cabinet.domaine_t">{t('cabinet.domaine_t')}</p>
+    <p class="etiq" data-t="cabinet.autres_t">{t('cabinet.autres_t')}</p>
+    <p class="mono faible" style="font-size:.62rem; letter-spacing:.1em; margin-top:.2rem" data-t="cabinet.domaine_t">{t('cabinet.domaine_t')}</p>
     <div class="quatuor" style="margin-top:1.4rem">
 {cartes}
     </div>

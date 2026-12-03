@@ -539,12 +539,131 @@ PAGES["cabinet"] = {
                "ATIVIDADE INDEPENDENTE", "独立业务"),
     "etiq": T("Activité professionnelle & conseil", "Professional activity & consulting",
               "Atividade profissional e consultoria", "专业活动与咨询"),
-    "titre": T("Le Cabinet d'Études de l'Architecte", "The Architect's Study Cabinet",
-               "O Gabinete de Estudos do Arquiteto", "建筑师的顾问工作室"),
+    "titre": T("Architectures d\u2019agents IA souverains", "Sovereign AI agent architectures",
+                  "Arquiteturas de agentes de IA soberanas", "主权 AI 智能体架构"),
     "intro": T("De la conception de circuits touristiques sur mesure à l'architecture d'agents IA : le métier reste le même. Cartographier les flux, anticiper les besoins humains et orchestrer des systèmes complexes pour effacer les frictions du quotidien.",
                "From designing tailor-made tourism circuits to architecting AI agents: the craft is the same. Mapping flows, anticipating human needs and orchestrating complex systems to erase everyday friction.",
                "Do desenho de circuitos turísticos sob medida à arquitetura de agentes de IA: o ofício é o mesmo. Mapear fluxos, antecipar necessidades humanas e orquestrar sistemas complexos para apagar as fricções do dia a dia.",
                "从量身定制的旅游线路设计，到人工智能智能体的架构：手艺从未改变。梳理流线、预判人的需求、编排复杂系统，抹去日常的摩擦。"),
+    # Page Cabinet — texte fourni par Anton le 5 décembre (structure complète).
+    "claim_t": T("L\u2019IA n\u2019est pas faite pour remplacer vos équipes. Elle est faite pour être encadrée.",
+                 "AI is not meant to replace your teams. It is meant to be supervised.",
+                 "A IA não foi feita para substituir as suas equipas. Foi feita para ser enquadrada.",
+                 "AI 不是为了取代你的团队，而是为了被规范使用。"),
+    "claim_d": T("Face aux dérives des agents autonomes en roue libre — explosions de factures API, "
+                 "fuites de données, erreurs critiques en production — le cabinet RealiaStation conçoit "
+                 "des architectures d\u2019agents IA sur mesure : souveraines, supervisées par l\u2019humain "
+                 "et financièrement prévisibles.",
+                 "Faced with unsupervised agents going off the rails — runaway API bills, data leaks, "
+                 "critical errors in production — the RealiaStation practice designs tailor-made AI agent "
+                 "architectures: sovereign, human-supervised and financially predictable.",
+                 "Perante as derrapagens dos agentes autónomos sem controlo — faturas de API que disparam, "
+                 "fugas de dados, erros críticos em produção — o gabinete RealiaStation concebe arquiteturas "
+                 "de agentes de IA à medida: soberanas, supervisionadas por humanos e financeiramente previsíveis.",
+                 "面对无人约束的自主智能体带来的失控——API 账单暴涨、数据泄露、生产环境中的严重错误——"
+                 "RealiaStation 为您量身设计 AI 智能体架构：主权可控、由人监督、财务可预期。"),
+    "impact": T("Un modèle économique à double impact : chaque prestation du cabinet finance directement "
+                "la recherche ouverte de l\u2019exosquelette R\u2019ExoIA et le projet social de l\u2019Îlot Intégré. "
+                "Vous investissez dans une infrastructure IA robuste tout en soutenant une innovation utile.",
+                "A business model with double impact: every engagement directly funds the open research on "
+                "the R\u2019ExoIA exoskeleton and the Îlot Intégré social project. You invest in robust AI "
+                "infrastructure while supporting useful innovation.",
+                "Um modelo económico de duplo impacto: cada serviço financia diretamente a investigação aberta "
+                "do exosqueleto R\u2019ExoIA e o projeto social do Îlot Intégré. Investe numa infraestrutura "
+                "de IA robusta e apoia inovação útil.",
+                "双重影响的商业模式：每一次服务都直接资助 R\u2019ExoIA 外骨骼的开放研究与 Îlot Intégré 社会项目。"
+                "您投资于稳健的 AI 基础设施，同时支持真正有用的创新。"),
+    "phil_t": T("Notre philosophie : l\u2019agent outil, pas l\u2019IA en roue libre",
+                "Our philosophy: the agent as a tool, not AI off the leash",
+                "A nossa filosofia: o agente como ferramenta, não a IA sem rédea",
+                "我们的理念：把智能体当作工具，而非放任自流"),
+    "th1": T("Les promesses du « tout-IA » — ce qui échoue",
+             "The \u201call-AI\u201d promises — what fails",
+             "As promessas do \u201ctudo-IA\u201d — o que falha",
+             "“全 AI”承诺——失败之处"),
+    "th2": T("L\u2019approche RealiaStation — ce qui tient",
+             "The RealiaStation approach — what holds",
+             "A abordagem RealiaStation — o que se sustenta",
+             "RealiaStation 的方法——真正站得住的"),
+    "r1g": T("Agents non supervisés, qui génèrent erreurs et dette technique.",
+             "Unsupervised agents that generate errors and technical debt.",
+             "Agentes sem supervisão, que geram erros e dívida técnica.",
+             "无人监督的智能体，不断制造错误与技术债。"),
+    "r1d": T("Outils encadrés, avec des règles métier strictes et un humain aux commandes.",
+             "Supervised tools, with strict business rules and a human in the loop.",
+             "Ferramentas enquadradas, com regras de negócio estritas e um humano no comando.",
+             "受规范的工具有严格业务规则，人类掌握决定权。"),
+    "r2g": T("Factures API imprévisibles, dès que les agents travaillent vraiment.",
+             "Unpredictable API bills as soon as the agents actually work.",
+             "Faturas de API imprevisíveis, assim que os agentes trabalham a sério.",
+             "一旦智能体真正开始工作，API 账单就不可预测。"),
+    "r2d": T("Infrastructure maîtrisée, locale ou hybride, à coût fixe et transparent.",
+             "Controlled infrastructure, local or hybrid, at a fixed and transparent cost.",
+             "Infraestrutura controlada, local ou híbrida, com custo fixo e transparente.",
+             "基础设施可控（本地或混合），成本固定且透明。"),
+    "r3g": T("Données envoyées au cloud sans contrôle réel de confidentialité.",
+             "Data sent to the cloud with no real control over confidentiality.",
+             "Dados enviados para a nuvem sem controlo real de confidencialidade.",
+             "数据被送到云端，机密性没有真正的控制。"),
+    "r3d": T("Souveraineté : vos données restent chez vous, sous votre contrôle.",
+             "Sovereignty: your data stays with you, under your control.",
+             "Soberania: os seus dados ficam consigo, sob o seu controlo.",
+             "主权：数据留在您手中，由您掌控。"),
+    "r4g": T("Outil livré puis abandonné, au fil des dérives et des mises à jour.",
+             "A tool delivered then abandoned, drifting with every update.",
+             "Ferramenta entregue e depois abandonada, à deriva com as atualizações.",
+             "工具交付后即被弃置，随版本更新逐渐失效。"),
+    "r4d": T("Maintenance technique continue, assurée par notre système RealiaDevKit.",
+             "Continuous technical maintenance, handled by our RealiaDevKit system.",
+             "Manutenção técnica contínua, assegurada pelo nosso sistema RealiaDevKit.",
+             "由 RealiaDevKit 系统提供持续的技术维护。"),
+    "niv_t": T("Nos trois niveaux d\u2019intervention", "Our three levels of engagement",
+               "Os nossos três níveis de intervenção", "我们的三个服务层级"),
+    "n1t": T("Audit & architecture souveraine", "Audit & sovereign architecture",
+             "Auditoria e arquitetura soberana", "审计与主权架构"),
+    "n1s": T("Cadrer avant de coder.", "Frame it before you code it.", "Enquadrar antes de programar.", "先界定，再写代码。"),
+    "n1p": T("Cartographie de vos processus et des tâches réellement automatisables.|"
+             "Architecture 100 % locale souveraine ou hybride à coût plafonné.|"
+             "Garde-fous humains et cahier des charges technique (Blueprint).",
+             "Mapping of your processes and of what can actually be automated.|"
+             "Fully local sovereign architecture, or hybrid with a hard cost cap.|"
+             "Human guardrails and a technical blueprint.",
+             "Mapeamento dos seus processos e do que é realmente automatizável.|"
+             "Arquitetura 100 % local soberana, ou híbrida com custo limitado.|"
+             "Travões humanos e caderno de encargos técnico (Blueprint).",
+             "梳理您的流程与真正可自动化的任务。|"
+             "完全本地的主权架构，或带成本上限的混合架构。|"
+             "人工守则与技术规格书（Blueprint）。"),
+    "n2t": T("Construction & déploiement", "Build & deployment", "Construção e implementação", "构建与部署"),
+    "n2s": T("Votre usine d\u2019agents, assemblée, testée, documentée.",
+             "Your agent factory, assembled, tested, documented.",
+             "A sua fábrica de agentes, montada, testada, documentada.",
+             "您的智能体工厂：组装、测试、文档齐备。"),
+    "n2p": T("Déploiement de harnais open source éprouvés, adaptés à votre secteur.|Compétences métiers sur mesure, connecteurs internes, tableaux de bord.|Formation de vos équipes à la prise en main et au pilotage.",
+             "Deployment of proven open-source harnesses, tailored to your sector.|Custom business skills, internal connectors, supervision dashboards.|Training for your teams on running and steering the agents.",
+             "Implementação de harnesses open source comprovados, adaptados ao seu setor.|Competências de negócio à medida, conectores internos, painéis de supervisão.|Formação das suas equipas na utilização e no controlo.",
+             "部署经过验证的开源框架，适配您的行业。|定制业务技能、内部连接器、监督看板。|培训团队上手与日常驾驶。"),
+    "n3t": T("Abonnement MCO — le technicien RealiaDevKit", "Maintenance subscription — the RealiaDevKit technician",
+             "Assinatura de manutenção — o técnico RealiaDevKit", "运维订阅——RealiaDevKit 技术员"),
+    "n3s": T("Un agent n\u2019est pas un logiciel figé : nous veillons sur lui.",
+             "An agent is not frozen software: we keep watch over it.",
+             "Um agente não é software estático: nós vigiamo-lo.",
+             "智能体不是一成不变的软件：我们持续守护它。"),
+    "n3p": T("Surveillance des journaux, détection des dérives, prévention des hallucinations.|"
+             "Ajustement des modèles, mise à jour des compétences, optimisation.|"
+             "Un technicien dédié, sans recruter une équipe IA en interne.",
+             "Log monitoring, drift detection, hallucination prevention.|"
+             "Model tuning, skill updates, performance optimisation.|"
+             "A dedicated technician, without hiring an in-house AI team.",
+             "Monitorização de registos, deteção de desvios, prevenção de alucinações.|"
+             "Ajuste de modelos, atualização de competências, otimização.|"
+             "Um técnico dedicado, sem contratar uma equipa de IA interna.",
+             "日志监控、偏差检测、幻觉预防。|"
+             "模型调优、技能更新、性能优化。|"
+             "专属技术员，无需组建内部 AI 团队。"),
+    "cta_diag": T("Demander un diagnostic d\u2019architecture →", "Request an architecture diagnostic →",
+                  "Pedir um diagnóstico de arquitetura →", "申请架构诊断 →"),
+    "autres_t": T("Autres interventions", "Other engagements", "Outras intervenções", "其他服务"),
     # Texte de positionnement fourni par Anton, verbatim (4 décembre).
     "pos_t": T("Des agents IA souverains, sous contrôle, sans facture surprise.",
                "Sovereign AI agents, under control, no surprise invoice.",
@@ -917,3 +1036,13 @@ PAGES["avanc"] = {
              "功能性电刺激：已纳入回路设想，但从未在此验证。技术条件与安全框架待确定。"),
     "statuts": ("demontre", "prototype", "confirmer", "intention"),
 }
+
+# Les puces des trois niveaux sont écrites d'un bloc (séparateur « | ») pour la
+# saisie, mais la page doit les rendre une par une : chaque <li> porte sa propre
+# clé, sinon le changement de langue ne traduit pas les puces (constaté en PT).
+for _base in ("n1p", "n2p", "n3p"):
+    _v = PAGES["cabinet"][_base]
+    for _i in range(3):
+        PAGES["cabinet"]["%s%d" % (_base, _i + 1)] = {
+            _lg: ((_v[_lg].split("|") + ["", "", ""])[_i]).strip() for _lg in _v
+        }
