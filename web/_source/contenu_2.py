@@ -541,6 +541,25 @@ PAGES["cabinet"] = {
                "From designing tailor-made tourism circuits to architecting AI agents: the craft is the same. Mapping flows, anticipating human needs and orchestrating complex systems to erase everyday friction.",
                "Do desenho de circuitos turísticos sob medida à arquitetura de agentes de IA: o ofício é o mesmo. Mapear fluxos, antecipar necessidades humanas e orquestrar sistemas complexos para apagar as fricções do dia a dia.",
                "从量身定制的旅游线路设计，到人工智能智能体的架构：手艺从未改变。梳理流线、预判人的需求、编排复杂系统，抹去日常的摩擦。"),
+    # Texte de positionnement fourni par Anton, verbatim (4 décembre).
+    "pos_t": T("Des agents IA souverains, sous contrôle, sans facture surprise.",
+               "Sovereign AI agents, under control, no surprise invoice.",
+               "Agentes de IA soberanos, sob controlo, sem fatura surpresa.",
+               "主权可控的 AI 代理，没有意外账单。"),
+    "pos_d": T("L’IA n’est pas un employé autonome à laisser sans surveillance : "
+               "c’est un outil puissant qui exige une architecture solide. Nous concevons, "
+               "déployons et maintenons vos agents IA sur mesure — en local ou en environnement "
+               "sécurisé — avec une supervision technique continue.",
+               "AI is not an autonomous employee to be left unsupervised: it is a powerful "
+               "tool that requires a solid architecture. We design, deploy and maintain your "
+               "AI agents to measure — on site or in a secure environment — with continuous "
+               "technical supervision.",
+               "A IA não é um funcionário autónomo a deixar sem supervisão: é uma ferramenta "
+               "poderosa que exige uma arquitetura sólida. Concebemos, implantamos e mantemos "
+               "os seus agentes de IA à medida — localmente ou em ambiente seguro — com "
+               "supervisão técnica contínua.",
+               "AI 不是可以无人监管的自主员工，而是需要坚实架构的强大工具。我们为您量身设计、"
+               "部署并维护 AI 代理——在本地或安全环境中——并提供持续的技术监督。"),
     "ethique_t": T("Une frontière claire", "A clear boundary",
                    "Uma fronteira clara", "一条清晰的界线"),
     "ethique": T("Les dons et les revenus de LunaGalaxie financent exclusivement la mission sociale et la R&D de l'exosquelette R'ExoIA. Le Cabinet d'Études est mon activité commerciale indépendante : je mets ce même savoir-faire d'architecte au service des professionnels pour gagner ma vie honnêtement, sans jamais toucher aux fonds de la mission.",

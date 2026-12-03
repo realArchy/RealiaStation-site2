@@ -1142,7 +1142,16 @@ def page_cabinet() -> str:
     corps = bloc(
         f"""<p class="etiq" data-t="cabinet.etiq">{t('cabinet.etiq')}</p>
       <h1 style="margin:.6rem 0 0" data-t="cabinet.titre">{t('cabinet.titre')}</h1>
-      <p class="lead" style="margin-top:1.4rem" data-t="cabinet.intro">{t('cabinet.intro')}</p>""",
+        <div class="encart-positionnement" style="margin-top:1.5rem">
+          <h2 data-t="cabinet.pos_t">{t('cabinet.pos_t')}</h2>
+          <p data-t="cabinet.pos_d">{t('cabinet.pos_d')}</p>
+        </div>
+      <p class="lead" style="margin-top:1.4rem" data-t="cabinet.intro">{t('cabinet.intro')}</p>
+        <div class="encart-positionnement" style="margin-top:1.6rem">
+          <h2 style="margin:0 0 .7rem; font-size:clamp(1.15rem,2.1vw,1.5rem)"
+              data-t="cabinet.pos_t">{t('cabinet.pos_t')}</h2>
+          <p style="margin:0" data-t="cabinet.pos_d">{t('cabinet.pos_d')}</p>
+        </div>""",
         visuel)
 
     # Le bloc éthique : encart distinct, bordé d'or.
