@@ -1,6 +1,6 @@
 {
  "version": "2026-11-22",
- "note": "Matériel réel du laboratoire et besoins classés par urgence. Les liens marchands pointent pour l'instant vers des recherches, pas des liens d'affiliation.",
+ "note": "Ordre revu : jumeau numérique d'abord (calcul, mesure, banc d'essai), atelier ensuite, construction de l'exosquelette en dernier.",
  "countries": [
   {
    "code": "FR",
@@ -198,87 +198,38 @@
  ],
  "wishlist_devices": [
   {
-   "id": "station-soudure-pro",
+   "id": "gpu-seconde",
    "priority_rank": 1,
-   "urgency_level": "CRITIQUE — Bloquant Phase 1",
-   "name": "Station de soudure régulée + loupe",
-   "category": "Outillage & Prototypage",
-   "why_needed": "Le fer d'entrée de gamme brûle les pistes fines et ne tient pas la température : impossible de souder proprement un connecteur d'électrodes EMG. Sans elle, le premier harnais de mesure reste un montage volant.",
+   "urgency_level": "CRITIQUE — PRIORITÉ 1 · Jumeau numérique",
+   "name": "Seconde carte graphique 16 Go",
+   "category": "Jumeau numérique",
+   "why_needed": "Le jumeau doit tourner pendant que le codeur travaille : sans seconde carte, chaque simulation arrête la production. C'est le premier verrou du jumeau, pas un confort.",
    "estimated_price": {
-    "FR": "120 €",
-    "BR": "750 R$",
-    "GLOBAL": "130 $"
+    "FR": "520 €",
+    "BR": "3 200 R$",
+    "GLOBAL": "560 $"
    },
    "funding_progress": {
     "collected": 0,
-    "target": 120,
+    "target": 520,
     "currency": "EUR"
    },
    "links": {
-    "FR": "https://www.amazon.fr/s?k=station+soudure+regulee",
-    "BR": "https://www.kabum.com.br/busca/estacao-de-solda",
-    "GLOBAL": "https://www.aliexpress.com/"
+    "FR": "https://www.amazon.fr/s?k=carte+graphique+16+go",
+    "BR": "https://www.kabum.com.br/busca/placa-de-video",
+    "GLOBAL": ""
    },
    "direct_support_enabled": true,
-   "image_url": "assets/setup/station-soudure-pro.svg"
-  },
-  {
-   "id": "capteurs-emg-medicaux",
-   "priority_rank": 2,
-   "urgency_level": "CRITIQUE — Bloquant Phase 1",
-   "name": "Kit EMG/EEG de qualité mesure (8 canaux)",
-   "category": "Électronique & Capteurs",
-   "why_needed": "Le jumeau numérique a besoin de signaux propres et synchronisés. Un capteur de développement à un canal ne permet ni de filtrer, ni de comparer, ni de publier un résultat défendable.",
-   "estimated_price": {
-    "FR": "1 200 €",
-    "BR": "7 400 R$",
-    "GLOBAL": "1 300 $"
-   },
-   "funding_progress": {
-    "collected": 0,
-    "target": 1200,
-    "currency": "EUR"
-   },
-   "links": {
-    "FR": "https://www.amazon.fr/s?k=openbci+emg",
-    "BR": "https://www.mercadolivre.com.br/",
-    "GLOBAL": "https://www.dfrobot.com/"
-   },
-   "direct_support_enabled": true,
-   "image_url": "assets/setup/capteurs-emg-medicaux.svg"
-  },
-  {
-   "id": "imprimante-resine",
-   "priority_rank": 3,
-   "urgency_level": "HAUTE — Accélération R&D",
-   "name": "Imprimante 3D résine (haute précision)",
-   "category": "Outillage & Prototypage",
-   "why_needed": "Une orthèse ou un guide de doigt demande 0,1 mm de précision : le FDM les sort approximatifs et fragiles. C'est la pièce qui transforme un prototype en objet utilisable par une personne.",
-   "estimated_price": {
-    "FR": "320 €",
-    "BR": "1 900 R$",
-    "GLOBAL": "350 $"
-   },
-   "funding_progress": {
-    "collected": 0,
-    "target": 320,
-    "currency": "EUR"
-   },
-   "links": {
-    "FR": "https://www.amazon.fr/s?k=imprimante+3d+resine",
-    "BR": "https://www.magazineluiza.com.br/",
-    "GLOBAL": "https://www.aliexpress.com/"
-   },
-   "direct_support_enabled": true,
-   "image_url": "assets/setup/imprimante-resine.svg"
+   "image_url": "assets/setup/gpu-seconde.svg",
+   "surface": "labo-compute"
   },
   {
    "id": "oscilloscope",
-   "priority_rank": 4,
-   "urgency_level": "HAUTE — Accélération R&D",
+   "priority_rank": 2,
+   "urgency_level": "HAUTE — PRIORITÉ 1 · Jumeau numérique",
    "name": "Oscilloscope 2 voies (100 MHz)",
-   "category": "Électronique & Capteurs",
-   "why_needed": "Sans oscilloscope, on ne voit ni le bruit, ni la latence, ni le timing d'une stimulation. On répare à l'aveugle et on croit que le modèle se trompe quand c'est le signal qui est sale.",
+   "category": "Jumeau numérique",
+   "why_needed": "Un jumeau ne vaut que par ce qu'on lui donne à comparer : sans oscilloscope, on ne voit ni le bruit, ni la latence du signal réel, et le modèle se croit juste.",
    "estimated_price": {
     "FR": "380 €",
     "BR": "2 300 R$",
@@ -298,66 +249,12 @@
    "image_url": "assets/setup/oscilloscope.svg"
   },
   {
-   "id": "gpu-seconde",
-   "priority_rank": 5,
-   "urgency_level": "HAUTE — Accélération R&D",
-   "name": "Seconde carte graphique 16 Go",
-   "category": "Compute & IA",
-   "why_needed": "Aujourd'hui un seul modèle tient en mémoire à la fois : chaque bascule coûte des minutes. Deux cartes permettent planificateur et codeur en parallèle, et un banc d'essai sans arrêter la production.",
-   "estimated_price": {
-    "FR": "520 €",
-    "BR": "3 200 R$",
-    "GLOBAL": "560 $"
-   },
-   "funding_progress": {
-    "collected": 0,
-    "target": 520,
-    "currency": "EUR"
-   },
-   "links": {
-    "FR": "https://www.amazon.fr/s?k=carte+graphique+16+go",
-    "BR": "https://www.kabum.com.br/busca/placa-de-video",
-    "GLOBAL": ""
-   },
-   "direct_support_enabled": true,
-   "image_url": "assets/setup/gpu-seconde.svg",
-   "hors_perimetre_neuro_exo": true,
-   "surface": "labo-compute"
-  },
-  {
-   "id": "camera-tournage",
-   "priority_rank": 6,
-   "urgency_level": "MOYENNE — Phase 2 & Production",
-   "name": "Caméra + éclairage pour LunaGalaxie",
-   "category": "Audio/Vidéo & LunaGalaxie",
-   "why_needed": "Les épisodes passent aujourd'hui par des rendus 3D et des images générées. Une caméra permet de filmer le vrai laboratoire, les mains, les pièces — la crédibilité d'une chaîne R&D se joue là.",
-   "estimated_price": {
-    "FR": "650 €",
-    "BR": "3 900 R$",
-    "GLOBAL": "700 $"
-   },
-   "funding_progress": {
-    "collected": 0,
-    "target": 650,
-    "currency": "EUR"
-   },
-   "links": {
-    "FR": "https://www.fnac.com/",
-    "BR": "https://www.mercadolivre.com.br/",
-    "GLOBAL": ""
-   },
-   "direct_support_enabled": true,
-   "image_url": "assets/setup/camera-tournage.svg",
-   "hors_perimetre_neuro_exo": true,
-   "surface": "lunagalaxie"
-  },
-  {
    "id": "banc-essai",
-   "priority_rank": 7,
-   "urgency_level": "MOYENNE — Phase 2 & Production",
+   "priority_rank": 3,
+   "urgency_level": "HAUTE — PRIORITÉ 1 · Jumeau numérique",
    "name": "Banc d'essai mécanique (cadre + poulies)",
-   "category": "Outillage & Prototypage",
-   "why_needed": "Un exosquelette se règle sur un corps, pas sur un dessin. Le banc permet de tester la course, les butées et les efforts sans mobiliser une personne à chaque essai.",
+   "category": "Jumeau numérique",
+   "why_needed": "Le banc d'essai est ce qui confronte le jumeau au réel : sans lui, on simule et on espère. Il passe avant toute construction.",
    "estimated_price": {
     "FR": "450 €",
     "BR": "2 700 R$",
@@ -375,6 +272,107 @@
    },
    "direct_support_enabled": true,
    "image_url": "assets/setup/banc-essai.svg"
+  },
+  {
+   "id": "station-soudure-pro",
+   "priority_rank": 4,
+   "urgency_level": "HAUTE — PRIORITÉ 2 · Atelier",
+   "name": "Station de soudure régulée + loupe",
+   "category": "Atelier",
+   "why_needed": "Le fer d'entrée de gamme brûle les pistes fines et ne tient pas la température : impossible de souder proprement un connecteur d'électrodes EMG. Utile dès qu'on assemble, donc après le jumeau.",
+   "estimated_price": {
+    "FR": "120 €",
+    "BR": "750 R$",
+    "GLOBAL": "130 $"
+   },
+   "funding_progress": {
+    "collected": 0,
+    "target": 120,
+    "currency": "EUR"
+   },
+   "links": {
+    "FR": "https://www.amazon.fr/s?k=station+soudure+regulee",
+    "BR": "https://www.kabum.com.br/busca/estacao-de-solda",
+    "GLOBAL": "https://www.aliexpress.com/"
+   },
+   "direct_support_enabled": true,
+   "image_url": "assets/setup/station-soudure-pro.svg"
+  },
+  {
+   "id": "imprimante-resine",
+   "priority_rank": 5,
+   "urgency_level": "MOYENNE — PRIORITÉ 2 · Atelier",
+   "name": "Imprimante 3D résine (haute précision)",
+   "category": "Atelier",
+   "why_needed": "Pièces de liaison et supports de capteurs. Sert l'assemblage, pas la simulation : priorité 2.",
+   "estimated_price": {
+    "FR": "320 €",
+    "BR": "1 900 R$",
+    "GLOBAL": "350 $"
+   },
+   "funding_progress": {
+    "collected": 0,
+    "target": 320,
+    "currency": "EUR"
+   },
+   "links": {
+    "FR": "https://www.amazon.fr/s?k=imprimante+3d+resine",
+    "BR": "https://www.magazineluiza.com.br/",
+    "GLOBAL": "https://www.aliexpress.com/"
+   },
+   "direct_support_enabled": true,
+   "image_url": "assets/setup/imprimante-resine.svg"
+  },
+  {
+   "id": "capteurs-emg-medicaux",
+   "priority_rank": 6,
+   "urgency_level": "MOYENNE — PRIORITÉ 3 · Construction de l'exosquelette",
+   "name": "Kit EMG/EEG de qualité mesure (8 canaux)",
+   "category": "Construction de l'exosquelette",
+   "why_needed": "Électrodes médicales pour le harnais de mesure réel. C'est la construction : elle vient après le jumeau, quand la cinématique est chiffrée.",
+   "estimated_price": {
+    "FR": "1 200 €",
+    "BR": "7 400 R$",
+    "GLOBAL": "1 300 $"
+   },
+   "funding_progress": {
+    "collected": 0,
+    "target": 1200,
+    "currency": "EUR"
+   },
+   "links": {
+    "FR": "https://www.amazon.fr/s?k=openbci+emg",
+    "BR": "https://www.mercadolivre.com.br/",
+    "GLOBAL": "https://www.dfrobot.com/"
+   },
+   "direct_support_enabled": true,
+   "image_url": "assets/setup/capteurs-emg-medicaux.svg"
+  },
+  {
+   "id": "camera-tournage",
+   "priority_rank": 7,
+   "urgency_level": "MOYENNE — PRIORITÉ 4 · Communication",
+   "name": "Caméra + éclairage pour LunaGalaxie",
+   "category": "Communication",
+   "why_needed": "Tournage des démonstrations. Aucun rôle dans le jumeau ni dans la construction : dernière priorité.",
+   "estimated_price": {
+    "FR": "650 €",
+    "BR": "3 900 R$",
+    "GLOBAL": "700 $"
+   },
+   "funding_progress": {
+    "collected": 0,
+    "target": 650,
+    "currency": "EUR"
+   },
+   "links": {
+    "FR": "https://www.fnac.com/",
+    "BR": "https://www.mercadolivre.com.br/",
+    "GLOBAL": ""
+   },
+   "direct_support_enabled": true,
+   "image_url": "assets/setup/camera-tournage.svg",
+   "surface": "lunagalaxie"
   }
  ]
 }
