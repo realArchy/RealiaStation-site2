@@ -34,8 +34,37 @@ FR = "fr"
 #: web/robots.txt.
 INDEXATION = False
 
+#: URL publique utilisée par sitemap.xml. À remplacer par le domaine définitif
+#: le jour de la mise en ligne — un sitemap qui pointe vers workers.dev fait
+#: indexer workers.dev.
+SITE_URL = "https://realiastation-site2.realachy.workers.dev"
+
 #: incrémenté à chaque génération — sert de cache-buster
 VERSION = time.strftime("%Y%m%d%H%M")
+
+
+def ecrire_sitemap(fichiers: list[str]) -> pathlib.Path:
+    """Écrit web/sitemap.xml — seulement quand le site est indexable.
+
+    Un sitemap publié sur un site en noindex ne sert à rien et donne une fausse
+    impression de préparatif : on ne l'écrit que si INDEXATION est vrai.
+    """
+    jour = time.strftime("%Y-%m-%d")
+    lignes = ['<?xml version="1.0" encoding="UTF-8"?>',
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for f in fichiers:
+        url = SITE_URL.rstrip("/") + "/" + ("" if f == "index.html" else f)
+        prio = "1.0" if f == "index.html" else "0.8"
+        lignes += ["  <url>",
+                   f"    <loc>{url}</loc>",
+                   f"    <lastmod>{jour}</lastmod>",
+                   "    <changefreq>monthly</changefreq>",
+                   f"    <priority>{prio}</priority>",
+                   "  </url>"]
+    lignes.append("</urlset>")
+    chemin = RACINE / "sitemap.xml"
+    chemin.write_text("\n".join(lignes) + "\n", encoding="utf-8")
+    return chemin
 
 ORDRE = [
     ("index", "index.html", "luna-01-aventure"),
@@ -247,6 +276,13 @@ def tete(titre: str, description: str, css_page: str = "") -> str:
 def enveloppe(page: str, corps: str, titre_page: str, description: str,
               interne: bool = True, extra_pied: str = "") -> str:
     audio = [p for p in ORDRE if p[0] == page][0][2]
+    # Le lecteur Luna n'est branché que si le morceau existe vraiment :
+    # sinon le navigateur tente un chargement à chaque clic et laisse une
+    # erreur 404 en console (mesuré le 03/12 : 13 mp3 référencés, 0 présent).
+    # Sans data-audio, audio.js sort avant même de créer le lecteur.
+    _mp3 = RACINE / "assets" / "audio" / f"{audio}.mp3"
+    _attr_audio = (f' data-audio="assets/audio/{audio}.mp3"'
+                   if _mp3.is_file() and _mp3.stat().st_size > 0 else "")
     # les voisines sont écrites dans la page : le script de défilement n'a
     # plus sa propre liste, donc plus de page oubliée quand on en ajoute une
     _rang = [k for k, p in enumerate(ORDRE) if p[0] == page][0]
@@ -259,7 +295,7 @@ def enveloppe(page: str, corps: str, titre_page: str, description: str,
                 if page in feuilles else "")
     return f"""{tete(titre_page, description, css_page)}
 </head>
-<body data-page="{page}" data-audio="assets/audio/{audio}.mp3" data-suivant="{_suiv}" data-precedent="{_prec}">
+<body data-page="{page}"{_attr_audio} data-suivant="{_suiv}" data-precedent="{_prec}">
 
 <div class="ciel"></div>
 <div class="systeme" data-position="bas-gauche" data-taille="280" data-opacite="0.4"></div>
@@ -1801,10 +1837,23 @@ def main() -> None:
         "boutique": page_boutique(),
     }
 
+    ecrits = []
     for page, html in pages.items():
         fichier = [p for p in ORDRE if p[0] == page][0][1]
         (RACINE / fichier).write_text(nettoyer_html(html), encoding="utf-8")
+        ecrits.append(fichier)
         print(f"  {fichier:26s} {len(html):>7} o")
+
+    # sitemap : écrit seulement quand le site est indexable, et retiré sinon
+    # (un sitemap sur un site noindex est un faux préparatif).
+    _sitemap = RACINE / "sitemap.xml"
+    if INDEXATION:
+        chemin = ecrire_sitemap(sorted(ecrits))
+        print(f"  sitemap.xml                {len(chemin.read_text(encoding='utf-8')):>7} o "
+              f"({len(ecrits)} URL, base {SITE_URL})")
+    elif _sitemap.exists():
+        _sitemap.unlink()
+        print("  sitemap.xml                retiré (INDEXATION = False)")
 
     trad = {}
     for cle, valeurs in TOUS.items():
