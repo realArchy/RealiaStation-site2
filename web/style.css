@@ -992,3 +992,28 @@ main.enveloppe { padding-bottom: 6rem; }
   text-shadow: 0 0 14px rgba(212, 175, 55, .55), 0 1px 3px rgba(0, 0, 0, .8);
   margin-bottom: 1.1rem;
 }
+
+/* ------------------------------------------------- bouton unique de la colonne
+   Les trois étiquettes de gauche (statut, manifeste, musique) ont été retirées
+   sur demande : elles mangeaient la colonne et doublonnaient le lecteur flottant.
+   Il ne reste qu'une action, celle qui compte : voir l'avancement. Le bouton
+   reprend la place du badge, sans le fond jaune qui attirait l'œil. */
+.barre-gauche .cta-rail {
+  position: static; display: inline-flex; align-items: center; gap: .45rem;
+  margin: 0; padding: .6rem .9rem; border-radius: 999px;
+  border: 1px solid #8b5cf680; background: #0b0714cc;
+  color: #fff; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+  text-decoration: none; white-space: nowrap; min-height: 40px;
+  transition: border-color .2s, transform .2s, background .2s;
+}
+.barre-gauche .cta-rail:hover,
+.barre-gauche .cta-rail:focus-visible {
+  border-color: #00f5ff; background: #131024; transform: translateY(-1px);
+}
+
+/* mobile et tablettes : le bouton passe au-dessus du globe, centré, sans
+   recouvrir le titre */
+@media (max-width: 1100px) {
+  .barre-gauche { justify-content: center; }
+  .barre-gauche .cta-rail { min-height: 44px; font-size: .68rem; }
+}

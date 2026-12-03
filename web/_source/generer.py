@@ -381,10 +381,8 @@ def page_index() -> str:
     corps = f"""
   <section class="hero">
     <canvas id="hero3d" aria-hidden="true"></canvas>
-    <aside class="barre-gauche" aria-label="Statut et actions">
-      <span class="chantier badge-hero"><span class="point"></span><span data-t="index.badge">{t('index.badge')}</span></span>
-      <a href="#manifeste" class="lien-gauche" data-t="index.cta2">{t('index.cta2')}</a>
-      <button type="button" class="play-music" id="play-music" data-t="index.cta_music">{t('index.cta_music')}</button>
+    <aside class="barre-gauche" aria-label="Action principale">
+      <a class="hero-cta cta-rail" href="avancement.html"><span data-t="index.cta_avancement">{t('index.cta_avancement')}</span> →</a>
     </aside>
     <div class="hero-centre">
     <p class="bienvenue" data-t="index.bienvenue">{t('index.bienvenue')}</p>
@@ -392,11 +390,6 @@ def page_index() -> str:
       <h1><span data-t="index.ligne_1">{t('index.ligne_1')}</span> <span data-t="index.ligne_2">{t('index.ligne_2')}</span> <span data-t="index.ligne_3">{t('index.ligne_3')}</span></h1>
     </div>
     <p class="hero-soustitre" data-t="index.titre_2">{t('index.titre_2')}</p>
-    <div class="hero-quoi">
-      <p data-t="index.quoi">{t('index.quoi')}</p>
-      <p data-t="index.quoi_etat">{t('index.quoi_etat')}</p>
-      <a class="hero-cta" href="avancement.html"><span data-t="index.cta_avancement">{t('index.cta_avancement')}</span> →</a>
-    </div>
     </div>
     <div class="hero-indice">Scroll<span></span></div>
     </section>
