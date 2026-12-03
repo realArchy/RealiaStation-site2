@@ -1,0 +1,217 @@
+/* ============================================================================
+   THÈME CLAIR — demandé le 5 décembre après un retour UX : « le mode sombre
+   gêne certaines personnes ». Deux icônes dans l'en-tête, clair par défaut.
+
+   Principe : on ne repeint pas le site, on inverse la SURFACE. Le papier
+   devient clair, le texte sombre, les panneaux deviennent des cartes blanches.
+   Le hero garde sa scène spatiale : c'est une affiche, pas une surface.
+
+   Tout est sous html[data-theme="clair"], donc le mode sombre reste intact.
+   ========================================================================== */
+
+html[data-theme="clair"] {
+  --abysse:            #f6f4fa;
+  --abysse-2:          #ffffff;
+  --panneau:           rgba(255, 255, 255, .96);
+  --texte:             #191622;
+  --doux:              #4a4458;
+  --faible:            #6f6880;
+  color-scheme: light;
+}
+
+html[data-theme="clair"] body {
+  background: #f6f4fa;
+  color: #191622;
+}
+
+/* --- en-tête et navigation ------------------------------------------------ */
+html[data-theme="clair"] .nav-haut,
+html[data-theme="clair"] header.site {
+  background: rgba(255, 255, 255, .92);
+  border-bottom: 1px solid #e4e0ee;
+  backdrop-filter: blur(12px);
+}
+html[data-theme="clair"] .marque-texte,
+html[data-theme="clair"] .marque-station { color: #191622; }
+html[data-theme="clair"] .marque-texte span { color: #6b3fd4; }
+html[data-theme="clair"] .rail,
+html[data-theme="clair"] .rail a { color: #4a4458; }
+html[data-theme="clair"] .rail a:hover,
+html[data-theme="clair"] .rail a[aria-current="page"] {
+  color: #191622;
+  border-color: #7c4ddb;
+}
+html[data-theme="clair"] .rail .titre-groupe { color: #8a7fa0; }
+
+/* --- surfaces : les panneaux deviennent des cartes ------------------------ */
+html[data-theme="clair"] .carte,
+html[data-theme="clair"] .verre,
+html[data-theme="clair"] .besoin,
+html[data-theme="clair"] .encart-ethique,
+html[data-theme="clair"] .encart-positionnement,
+html[data-theme="clair"] .panneau,
+html[data-theme="clair"] .bloc {
+  background: #ffffff;
+  border: 1px solid #e4e0ee;
+  box-shadow: 0 1px 2px #14121c0a, 0 12px 30px #14121c08;
+  color: #191622;
+}
+html[data-theme="clair"] .encart-positionnement { border-left: 3px solid #0093a8; }
+html[data-theme="clair"] .encart-ethique { border-color: #d9c37a; }
+
+/* --- texte ---------------------------------------------------------------- */
+html[data-theme="clair"] p,
+html[data-theme="clair"] li,
+html[data-theme="clair"] dd,
+html[data-theme="clair"] td { color: #3b3548; }
+html[data-theme="clair"] h1,
+html[data-theme="clair"] h2,
+html[data-theme="clair"] h3 { color: #14121c; }
+html[data-theme="clair"] .etiq { color: #8a6a12; }
+html[data-theme="clair"] .lead { color: #3b3548; }
+html[data-theme="clair"] strong { color: #14121c; }
+html[data-theme="clair"] a { color: #5b34b8; }
+
+/* --- boutons -------------------------------------------------------------- */
+html[data-theme="clair"] .bouton,
+html[data-theme="clair"] .btn-principal {
+  background: linear-gradient(135deg, #7c4ddb, #5b34b8);
+  color: #fff;
+  border-color: transparent;
+}
+html[data-theme="clair"] .btn-secondaire,
+html[data-theme="clair"] .hero-cta.cta-rail {
+  background: #ffffff;
+  border: 1px solid #cfc7e2;
+  color: #3b3548;
+}
+html[data-theme="clair"] .btn-principal.desactive {
+  background: #ece8f5; color: #6f6880; border: 1px solid #ddd6ee;
+}
+
+/* --- formulaires, tableaux, jauges --------------------------------------- */
+html[data-theme="clair"] input,
+html[data-theme="clair"] select,
+html[data-theme="clair"] textarea {
+  background: #fff; color: #191622; border: 1px solid #d8d2e6;
+}
+html[data-theme="clair"] table { border-color: #e4e0ee; }
+html[data-theme="clair"] th { color: #14121c; border-color: #ddd6ee; }
+html[data-theme="clair"] .jauge { background: #ece8f5; }
+html[data-theme="clair"] .barre { background: linear-gradient(90deg, #7c4ddb, #0093a8); }
+
+/* --- pied de page et menus ------------------------------------------------- */
+html[data-theme="clair"] .pied,
+html[data-theme="clair"] footer {
+  background: #ffffff;
+  border-top: 1px solid #e4e0ee;
+  color: #4a4458;
+}
+html[data-theme="clair"] .menu-mobile { background: #fff; color: #191622; }
+html[data-theme="clair"] .menu-mobile a { color: #3b3548; }
+
+/* --- le hero reste une affiche : fond sombre assumé ----------------------- */
+html[data-theme="clair"] .hero {
+  background: radial-gradient(120% 90% at 50% 20%, #171029 0%, #0b0716 60%, #05020a 100%);
+}
+html[data-theme="clair"] .hero .bienvenue { color: #c9a227; }
+html[data-theme="clair"] .hero h1 { color: #ffffff; }
+
+/* --- boutons de thème ----------------------------------------------------- */
+.themes { display: inline-flex; align-items: center; gap: .25rem; }
+.themes button {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; padding: 0; border-radius: 9px;
+  background: #ffffff14; border: 1px solid #ffffff26; color: #cfc7e2;
+  cursor: pointer; transition: background .18s, border-color .18s, color .18s;
+}
+.themes button:hover { background: #ffffff26; }
+.themes button[aria-pressed="true"] {
+  background: #8b5cf6; border-color: #8b5cf6; color: #fff;
+}
+html[data-theme="clair"] .themes button {
+  background: #f2eef9; border-color: #d8d2e6; color: #5b5468;
+}
+html[data-theme="clair"] .themes button[aria-pressed="true"] {
+  background: #7c4ddb; border-color: #7c4ddb; color: #fff;
+}
+.themes svg { width: 18px; height: 18px; }
+
+/* --- le ciel : il porte la texture cosmique et les halos sombres.
+   En clair on le retire complètement (vérifié : sans lui, le fond est propre)
+   et on pose un dégradé de papier sur body. */
+html[data-theme="clair"] .ciel { display: none; }
+html[data-theme="clair"] body {
+  background:
+    radial-gradient(900px 600px at 8% -10%, rgba(212, 175, 55, .10), rgba(0,0,0,0) 60%),
+    radial-gradient(760px 520px at 96% 0%, rgba(124, 77, 219, .09), rgba(0,0,0,0) 58%),
+    linear-gradient(165deg, #fbfaff 0%, #f5f1fb 55%, #fdfcff 100%);
+}
+
+/* --- le rail de pages : texte sombre, donc il lui faut un fond clair ------ */
+html[data-theme="clair"] .rail {
+  background: rgba(255, 255, 255, .86);
+  border-left: 1px solid #e4e0ee;
+  border-radius: 14px 0 0 14px;
+  padding-left: .8rem;
+}
+
+/* --- le hero sombre ne vaut que là où il y a la scène 3D ------------------ */
+html[data-theme="clair"] .hero:has(canvas#hero3d) {
+  background: radial-gradient(120% 90% at 50% 20%, #171029 0%, #0b0716 60%, #05020a 100%);
+}
+html[data-theme="clair"] .hero:not(:has(canvas#hero3d)) { background: none; }
+
+/* --- légendes d'images ---------------------------------------------------- */
+html[data-theme="clair"] figcaption { color: #5b5468; }
+
+/* --- corrections de contraste, mesurées page par page --------------------
+   Certains libellés portent leur couleur en style en ligne (or, cyan) : la
+   feuille ne peut pas les battre sans !important. C'est le seul endroit où
+   on l'utilise, et c'est assumé. */
+html[data-theme="clair"] .etiq,
+html[data-theme="clair"] [style*="color:#f2c65a"],
+html[data-theme="clair"] [style*="color:#7fe7ff"] { color: #7a5c0e !important; }
+
+html[data-theme="clair"] .carte p,
+html[data-theme="clair"] .verre p,
+html[data-theme="clair"] .duo p,
+html[data-theme="clair"] .split p,
+html[data-theme="clair"] .besoin p,
+html[data-theme="clair"] .encart-positionnement p,
+html[data-theme="clair"] .encart-ethique p { color: #3b3548 !important; }
+
+/* pastilles de pays et boutons secondaires : prévus pour le sombre */
+html[data-theme="clair"] .btn-pays,
+html[data-theme="clair"] .btn-offres,
+html[data-theme="clair"] .onglet {
+  background: #ffffff !important;
+  border: 1px solid #d8d2e6 !important;
+  color: #3b3548 !important;
+}
+html[data-theme="clair"] .btn-pays[aria-pressed="true"],
+html[data-theme="clair"] .onglet[aria-selected="true"] {
+  background: #efe9fb !important;
+  border-color: #7c4ddb !important;
+  color: #3d1f86 !important;
+}
+
+/* le lecteur audio flottant reste sombre : c'est une pastille, pas du texte */
+html[data-theme="clair"] .lecteur { box-shadow: 0 10px 26px #14121c22; }
+
+/* --- en-tête étroit : les deux icônes passent dans le menu ----------------
+   Ordre important : la règle de base d'abord, la media query ensuite — sinon
+   `display:none` l'emporte à toutes les largeurs (bug mesuré : boutons 0×0). */
+.themes-menu { display: none; }
+@media (max-width: 700px) {
+  .nav-haut .themes { display: none; }
+  .themes-menu {
+    display: flex; gap: .5rem; margin: .4rem 0 1rem; justify-content: center;
+  }
+  .themes-menu button {
+    width: auto; height: 40px; padding: 0 1rem; font-size: .82rem;
+    letter-spacing: .06em; text-transform: uppercase;
+  }
+}
+
+@media (max-width: 430px) { .marque-texte { font-size: .8rem; letter-spacing: .02em; } }

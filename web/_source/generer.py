@@ -146,6 +146,20 @@ def nav(page: str) -> str:
           <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文" title="中文"><span class="drapeau">🇨🇳</span></button>
         </div>
       </div>
+      <div class="themes" role="group" aria-label="Thème d'affichage">
+        <button type="button" data-theme-choix="clair" aria-pressed="true"
+                aria-label="Thème clair" title="Thème clair">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        </button>
+        <button type="button" data-theme-choix="sombre" aria-pressed="false"
+                aria-label="Thème sombre" title="Thème sombre">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+        </button>
+      </div>
       <a href="index.html#financer" class="bouton">{t('commun.soutenir')}</a>
       <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu-mobile"
               aria-label="{t('menu.ouvrir')}">
@@ -163,6 +177,10 @@ def nav(page: str) -> str:
 <div class="menu-voile" id="menu-voile" hidden></div>
 <div class="menu-mobile" id="menu-mobile" hidden>
 {menu_mobile}
+  <div class="themes themes-menu" role="group" aria-label="Thème d'affichage">
+    <button type="button" data-theme-choix="clair" aria-pressed="true" aria-label="Thème clair">☀ Clair</button>
+    <button type="button" data-theme-choix="sombre" aria-pressed="false" aria-label="Thème sombre">☾ Sombre</button>
+  </div>
   <a href="index.html#financer" class="menu-soutenir">{t('commun.soutenir')}</a>
 </div>"""
 
@@ -186,7 +204,8 @@ def scripts(particules: bool = False, page: str = "") -> str:
     scripts_page = {"boutique": "boutique.js", "wish": "setup-wishlist.js"}
     boutique_js = (f'\n  <script src="{scripts_page[page]}?v={VERSION}" defer></script>'
                    if page in scripts_page else "")
-    return f"""<script src="traductions.js?v={VERSION}" defer></script>
+    return f"""<script src="theme.js?v={VERSION}" defer></script>
+  <script src="traductions.js?v={VERSION}" defer></script>
 <script src="i18n.js?v={VERSION}" defer></script>
 <script src="revele.js?v={VERSION}" defer></script>
 <script src="tiroir.js?v={VERSION}" defer></script>
@@ -219,7 +238,8 @@ def tete(titre: str, description: str, css_page: str = "") -> str:
 <link rel="stylesheet" href="style.css?v={VERSION}" />
   <!-- banque de couleurs et typographies : chargée après style.css pour
        que ses variables gagnent -->
-  <link rel="stylesheet" href="assets/css/design-tokens.css?v={VERSION}" />{css_page}"""
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v={VERSION}" />
+  <link rel="stylesheet" href="assets/css/theme-clair.css?v={VERSION}" />{css_page}"""
 
 
 def enveloppe(page: str, corps: str, titre_page: str, description: str,
