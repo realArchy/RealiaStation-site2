@@ -15,6 +15,8 @@ Le récit personnel et la feuille de route ne se numérotent pas de la même fa�
 | Repère | Titre | Contenu |
 |---|---|---|
 | 2006 | **Le reboot** | L'accident. Une vie s'arrête, une autre commence. Non numéroté : c'est la charnière |
+
+> Année 2006 validée par Anton le 3 décembre 2026 (contenu_1.py:134 et contenu_2.py:310).
 | 2014 | **Acte 0 — L'étincelle** | 12 juin, Coupe du monde, São Paulo : le patient paraplégique qui donne le coup d'envoi avec l'exosquelette de Miguel Nicolelis |
 | — | **Acte 1 — La vague** | L'avènement de l'IA, la prise de conscience, la RealiaStation pensée puis assemblée (machine de calcul d'abord) |
 | — | **Acte 2 — L'autodidaxie** | La fin de l'étude en solitaire, la méthode, la mise en pratique |
