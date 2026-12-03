@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Bricolage+Grotesque:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Caveat:wght@600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612032034">
+<link rel="stylesheet" href="style.css?v=202612032057">
   <!-- banque de couleurs et typographies : chargée après style.css pour
        que ses variables gagnent -->
-  <link rel="stylesheet" href="assets/css/design-tokens.css?v=202612032034">
-  <link rel="stylesheet" href="assets/css/theme-clair.css?v=202612032034">
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=202612032057">
+  <link rel="stylesheet" href="assets/css/theme-clair.css?v=202612032057">
 </head>
 <body data-page="virtuel" data-audio="assets/audio/luna-02-virtuel.mp3" data-suivant="rexoia.html" data-precedent="index.html">
 
@@ -148,13 +148,12 @@
     <div class="split-visuel reveler">
       <figure class="profondeur" style="margin:0">
         <div class="cadre-neon">
-          <picture>
-              <source srcset="assets/virtuel-cinematique.webp" type="image/webp">
-              <img src="assets/virtuel-cinematique.jpg" alt="Squelette filaire articulé, hanche et genou en surbrillance" width="1600" height="900"
-               class="cadre" loading="lazy" decoding="async">
-            </picture>
+          <canvas id="impulsions" width="640" height="400" role="img"
+                  aria-label="Schéma animé : les impulsions partent du cerveau, descendent la moelle jusqu'aux jambes, puis remontent du pied vers le cerveau."
+                  style="display:block;width:100%;aspect-ratio:16/10;background:#0b0716"></canvas>
         </div>
-      <figcaption class="mono faible" style="font-size:.66rem; margin-top:.7rem; line-height:1.6">La cinématique, avant l'usinage</figcaption>
+        <figcaption class="mono faible" style="font-size:.66rem;margin-top:.7rem;line-height:1.6"
+          data-t="virtuel.c1leg">Impulsions : du cerveau aux jambes, et le retour sensoriel</figcaption>
       </figure>
     </div>
   </section>  <section class="split">
@@ -170,6 +169,7 @@
           <button type="button" class="onglet" data-etape="2" aria-pressed="false">3 · Harnais</button>
         </div>
         <div id="scene3d" style="border-radius:.7rem; overflow:hidden; height:340px; background:radial-gradient(circle at 50% 35%, rgba(40,10,60,.8), #08030f)"></div>
+      </div>
         <p id="scene-legende" style="margin:.8rem 0 0; font-size:.82rem; color:var(--doux)">Étape 1 — le flux de signaux.</p>
       </div>
     </div>
@@ -206,26 +206,34 @@
 
 </footer>
 
-<script src="theme.js?v=202612032034" defer></script>
-  <script src="traductions.js?v=202612032034" defer></script>
-<script src="i18n.js?v=202612032034" defer></script>
-<script src="revele.js?v=202612032034" defer></script>
-<script src="tiroir.js?v=202612032034" defer></script>
-<script src="menu-mobile.js?v=202612032034" defer></script>
-<script src="diag.js?v=202612032034" defer></script>
-<script src="audio.js?v=202612032034" defer></script>
-<script type="module" src="systeme.js?v=202612032034"></script>
-  <script src="vendor/gsap.min.js?v=202612032034"></script>
-  <script src="ambiance.js?v=202612032034" defer></script>
-  <script src="impulsion.js?v=202612032034" defer></script>
-  <script src="devise-neon.js?v=202612032034" defer></script>
-  <script src="lumiere-scroll.js?v=202612032034" defer></script>
-  <script src="vendor/lenis.min.js?v=202612032034" defer></script>
-  <script src="defilement-doux.js?v=202612032034" defer></script>
+<script src="theme.js?v=202612032057" defer></script>
+  <script src="traductions.js?v=202612032057" defer></script>
+<script src="i18n.js?v=202612032057" defer></script>
+<script src="revele.js?v=202612032057" defer></script>
+<script src="tiroir.js?v=202612032057" defer></script>
+<script src="menu-mobile.js?v=202612032057" defer></script>
+<script src="diag.js?v=202612032057" defer></script>
+<script src="audio.js?v=202612032057" defer></script>
+<script type="module" src="systeme.js?v=202612032057"></script>
+  <script src="vendor/gsap.min.js?v=202612032057"></script>
+  <script src="ambiance.js?v=202612032057" defer></script>
+  <script src="impulsion.js?v=202612032057" defer></script>
+  <script src="scene2d.js?v=202612032057" defer></script>
+  <script src="devise-neon.js?v=202612032057" defer></script>
+  <script src="lumiere-scroll.js?v=202612032057" defer></script>
+  <script src="vendor/lenis.min.js?v=202612032057" defer></script>
+  <script src="defilement-doux.js?v=202612032057" defer></script>
+  <script src="impulsions.js?v=202612032057" defer></script>
 <script type="module">
-  import { demarrerScene } from './three-scene.js?v=202612032034';
+  import { demarrerScene } from './three-scene.js?v=202612032057';
   const c = document.getElementById('scene3d');
-  if (c) demarrerScene(c, { legendeId: 'scene-legende' });
+  // sous 700 px, c'est scene2d.js qui dessine : lancer les deux empilait deux
+  // toiles dans la même boîte (mesuré), d'où le saut et l'écran noir sur iPhone.
+  if (c) {
+    // sous 700 px, c'est scene2d.js qui dessine : lancer les deux empilait
+    // deux toiles dans la même boîte (mesuré), d'où le saut et l'écran noir.
+    if (window.innerWidth > 700) demarrerScene(c, { legendeId: 'scene-legende' });
+  }
 </script>
 </body>
 </html>

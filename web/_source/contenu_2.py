@@ -8,6 +8,10 @@ PAGES = {}
 # 2. Labo virtuel
 # ---------------------------------------------------------------------------
 PAGES["virtuel"] = {
+    "c1leg": T("Impulsions : du cerveau aux jambes, et le retour sensoriel",
+               "Impulses: from the brain to the legs, and the sensory return",
+               "Impulsos: do cérebro às pernas, e o retorno sensorial",
+               "脉冲：从大脑到双腿，以及感觉回传"),
     "cle": "virtuel",
     "fichier": "virtuel.html",
     "badge": T("LANCEMENT DÈS FINANCEMENT",

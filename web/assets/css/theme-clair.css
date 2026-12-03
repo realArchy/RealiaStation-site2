@@ -215,3 +215,7 @@ html[data-theme="clair"] .lecteur { box-shadow: 0 10px 26px #14121c22; }
 }
 
 @media (max-width: 430px) { .marque-texte { font-size: .8rem; letter-spacing: .02em; } }
+
+/* les légendes d'images en petit gris clair étaient illisibles sur papier */
+html[data-theme="clair"] .faible,
+html[data-theme="clair"] .mono.faible { color: #5b5468 !important; }

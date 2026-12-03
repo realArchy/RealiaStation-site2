@@ -201,7 +201,8 @@ def pied(extra: str = "") -> str:
 
 
 def scripts(particules: bool = False, page: str = "") -> str:
-    scripts_page = {"boutique": "boutique.js", "wish": "setup-wishlist.js"}
+    scripts_page = {"boutique": "boutique.js", "wish": "setup-wishlist.js",
+                    "virtuel": "impulsions.js"}
     boutique_js = (f'\n  <script src="{scripts_page[page]}?v={VERSION}" defer></script>'
                    if page in scripts_page else "")
     return f"""<script src="theme.js?v={VERSION}" defer></script>
@@ -216,6 +217,7 @@ def scripts(particules: bool = False, page: str = "") -> str:
   <script src="vendor/gsap.min.js?v={VERSION}"></script>
   <script src="ambiance.js?v={VERSION}" defer></script>
   <script src="impulsion.js?v={VERSION}" defer></script>
+  <script src="scene2d.js?v={VERSION}" defer></script>
   <script src="devise-neon.js?v={VERSION}" defer></script>
   <script src="lumiere-scroll.js?v={VERSION}" defer></script>
   <script src="vendor/lenis.min.js?v={VERSION}" defer></script>
@@ -499,6 +501,7 @@ def page_virtuel() -> str:
           <button type="button" class="onglet" data-etape="2" aria-pressed="false">3 · Harnais</button>
         </div>
         <div id="scene3d" style="border-radius:.7rem; overflow:hidden; height:340px; background:radial-gradient(circle at 50% 35%, rgba(40,10,60,.8), #08030f)"></div>
+      </div>
         <p id="scene-legende" style="margin:.8rem 0 0; font-size:.82rem; color:var(--doux)">Étape 1 — le flux de signaux.</p>
       </div>"""
 
@@ -512,9 +515,15 @@ def page_virtuel() -> str:
     corps += bloc(
         f"""      <h2 data-t="virtuel.c1t">{t('virtuel.c1t')}</h2>
       <p data-t="virtuel.c1d">{t('virtuel.c1d')}</p>""",
-        img("virtuel-cinematique.jpg",
-            "Squelette filaire articulé, hanche et genou en surbrillance",
-            "La cinématique, avant l'usinage"),
+        f"""      <figure class="profondeur" style="margin:0">
+        <div class="cadre-neon">
+          <canvas id="impulsions" width="640" height="400" role="img"
+                  aria-label="Schéma animé : les impulsions partent du cerveau, descendent la moelle jusqu'aux jambes, puis remontent du pied vers le cerveau."
+                  style="display:block;width:100%;aspect-ratio:16/10;background:#0b0716"></canvas>
+        </div>
+        <figcaption class="mono faible" style="font-size:.66rem;margin-top:.7rem;line-height:1.6"
+          data-t="virtuel.c1leg">{t('virtuel.c1leg')}</figcaption>
+      </figure>""",
         inverse=True)
 
     corps += bloc(
@@ -534,7 +543,13 @@ def page_virtuel() -> str:
     return html.replace("</body>", """<script type="module">
   import { demarrerScene } from './three-scene.js?v={VERSION}';
   const c = document.getElementById('scene3d');
-  if (c) demarrerScene(c, { legendeId: 'scene-legende' });
+  // sous 700 px, c'est scene2d.js qui dessine : lancer les deux empilait deux
+  // toiles dans la même boîte (mesuré), d'où le saut et l'écran noir sur iPhone.
+  if (c) {
+    // sous 700 px, c'est scene2d.js qui dessine : lancer les deux empilait
+    // deux toiles dans la même boîte (mesuré), d'où le saut et l'écran noir.
+    if (window.innerWidth > 700) demarrerScene(c, { legendeId: 'scene-legende' });
+  }
 </script>
 </body>""")
 
