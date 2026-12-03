@@ -191,6 +191,7 @@ def scripts(particules: bool = False, page: str = "") -> str:
 <script src="revele.js?v={VERSION}" defer></script>
 <script src="tiroir.js?v={VERSION}" defer></script>
 <script src="menu-mobile.js?v={VERSION}" defer></script>
+<script src="diag.js?v={VERSION}" defer></script>
 <script src="audio.js?v={VERSION}" defer></script>
 <script type="module" src="systeme.js?v={VERSION}"></script>
   <script src="vendor/gsap.min.js?v={VERSION}"></script>
