@@ -1194,7 +1194,18 @@ figure.bandeau.capture-gui img {
    Sans ça, tirer vers le bas en haut de page déclenche le « tirer pour
    rafraîchir » de Safari, et pousser vers le haut en bas de page ouvre la
    barre d'outils d'iOS : dans les deux cas, la bascule de page ne part pas. */
-html, body { overscroll-behavior-y: contain; }
+/* Sur html SEULEMENT. Sur body, cette règle tuait le défilement tactile :
+   body est un conteneur de défilement (overflow-x: hidden le rend tel) mais n'a
+   rien à faire défiler, et « contain » empêchait le geste de remonter jusqu'à
+   html. Résultat mesuré le 3/12 sur 360×800 : la molette défilait, le doigt non —
+   le site était inutilisable sur téléphone, invisible sur ordinateur. */
+html { overscroll-behavior-y: contain; }
+
+/* L'en-tête passe AU-DESSUS du menu (80) : sinon le burger d'ouverture reste
+   sous le voile et le panneau, et il devient impossible de refermer le menu au
+   doigt. Constaté le 3/12 sur 360×800 : « element intercepts pointer events »,
+   aria-expanded bloqué à true, aucun moyen de sortir. */
+.entete { z-index: 90; }
 
 /* ---- le rail disparaît sous 1240 px : le burger doit prendre le relais là,
    pas 216 px plus bas. Entre 1024 et 1240, il n'y avait plus AUCUNE navigation. */
