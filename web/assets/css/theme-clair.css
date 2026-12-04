@@ -347,3 +347,12 @@ html[data-theme="clair"] header.entete {
   background: rgba(251, 250, 255, .94) !important;
   border-bottom: 1px solid #e4e0ee !important;
 }
+
+/* 15. Le burger était blanc sur blanc en mode clair : trois barres invisibles,
+       donc un rectangle vide à la place du bouton de menu. Trouvé sur la
+       capture du 360×800, pas par le calcul. */
+html[data-theme="clair"] .burger span { background: #191622 !important; }
+html[data-theme="clair"] .burger {
+  background: #ffffff !important;
+  border-color: #d9d2ea !important;
+}
