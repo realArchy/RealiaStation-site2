@@ -830,7 +830,7 @@ PAGES["wish"] = {
                "🔧 SETUP & WISHLIST — OS BASTIDORES",
                "🔧 装备与心愿单 —— 幕后"),
     "classe": "chantier",
-    "titre": T("My Setup & Wishlist — l'envers du décor R&D",
+    "titre": T("Mon équipement — l'envers du décor R&D",
                "My Setup & Wishlist — behind the R&D scenes",
                "My Setup & Wishlist — os bastidores da I&D",
                "我的装备与心愿单 —— 研发幕后"),
