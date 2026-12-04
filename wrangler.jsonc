@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "realiastation-site2-preview",
+  "name": "realiastation-site2",
   "compatibility_date": "2026-01-01",
   "assets": {
     "directory": "./web",

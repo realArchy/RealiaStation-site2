@@ -1,0 +1,5 @@
+# Fichiers à ne jamais publier (leur présence ici ne les rend pas publics)
+_source/
+*.py
+*.pyc
+__pycache__/
