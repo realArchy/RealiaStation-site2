@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Bricolage+Grotesque:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Caveat:wght@600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612040100">
+<link rel="stylesheet" href="style.css?v=202612040109">
   <!-- banque de couleurs et typographies : chargée après style.css pour
        que ses variables gagnent -->
   <script type="importmap">{"imports": {"three": "./vendor/three.module.js"}}</script>
-  <link rel="stylesheet" href="assets/css/design-tokens.css?v=202612040100">
-  <link rel="stylesheet" href="assets/css/theme-clair.css?v=202612040100">
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=202612040109">
+  <link rel="stylesheet" href="assets/css/theme-clair.css?v=202612040109">
 </head>
 <body data-page="index" data-suivant="virtuel.html" data-precedent="">
 
@@ -24,16 +24,18 @@
 <header class="entete">
     <nav class="nav">
     <div class="nav-haut">
-      <a href="index.html" class="marque">
+      <a href="index.html" class="marque" aria-label="R'ExoIA — accueil">
         <span class="marque-pastille">R</span>
-        <span class="marque-texte">R'Exo<span>IA</span></span>
+        <span class="marque-bloc">
+          <span class="marque-texte">R'Exo<span>IA</span></span>
+          <span class="marque-sous">par <span class="marque-station" data-decoupe="lettres"><span class="lettre lettre-or">R</span><span class="lettre">e</span><span class="lettre">a</span><span class="lettre">l</span><span class="lettre">i</span><span class="lettre">a</span><span class="lettre">S</span><span class="lettre">t</span><span class="lettre">a</span><span class="lettre">t</span><span class="lettre">i</span><span class="lettre">o</span><span class="lettre">n</span></span></span>
+        </span>
       </a>
       <div class="nav-centre">
         <div class="langues" role="group" aria-label="Langue">
           <button type="button" data-lang="fr" aria-pressed="true" aria-label="Français" title="Français"><span class="drapeau">🇫🇷</span></button>
           <button type="button" data-lang="pt" aria-pressed="false" aria-label="Português (Brasil)" title="Português (Brasil)"><span class="drapeau">🇧🇷</span></button>
         </div>
-        <p class="marque-station" data-decoupe="lettres"><span class="lettre lettre-or">R</span><span class="lettre">e</span><span class="lettre">a</span><span class="lettre">l</span><span class="lettre">i</span><span class="lettre">a</span><span class="lettre">S</span><span class="lettre">t</span><span class="lettre">a</span><span class="lettre">t</span><span class="lettre">i</span><span class="lettre">o</span><span class="lettre">n</span></p>
         <div class="langues" role="group" aria-label="Language">
           <button type="button" data-lang="en" aria-pressed="false" aria-label="English" title="English"><span class="drapeau">🇬🇧</span></button>
           <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文" title="中文"><span class="drapeau">🇨🇳</span></button>
@@ -71,7 +73,7 @@
       <a href="rexoia.html"><span>R'ExoIA</span></a>
       <a href="devkit.html"><span>RealiaDevKit</span></a>
       <a href="realiastation.html"><span>RealiaStation</span></a>
-      <a href="blueprint.html"><span>Blueprint</span></a>
+      <a href="blueprint.html"><span>Plans &amp; Architecture</span></a>
       </div>
       <div class="rail-groupe">
       <p class="rail-titre">L'univers &amp; l'impact</p>
@@ -84,7 +86,7 @@
       <div class="rail-groupe">
       <p class="rail-titre">Services &amp; boutique</p>
       <a href="cabinet.html"><span>Cabinet &amp; Services</span></a>
-      <a href="setup-wishlist.html"><span>My Setup &amp; Wishlist</span></a>
+      <a href="setup-wishlist.html"><span>Mon équipement</span></a>
       <a href="boutique.html"><span>Boutique du Collectif</span></a>
       </div>
 </nav>
@@ -98,7 +100,7 @@
           <a href="rexoia.html">R'ExoIA</a>
           <a href="devkit.html">RealiaDevKit</a>
           <a href="realiastation.html">RealiaStation</a>
-          <a href="blueprint.html">Blueprint</a>
+          <a href="blueprint.html">Plans &amp; Architecture</a>
       </div>
       <div class="menu-groupe">
         <p class="menu-titre">L'univers &amp; l'impact</p>
@@ -112,8 +114,17 @@
         <p class="menu-titre">Services &amp; boutique</p>
           <a href="cabinet.html">Cabinet &amp; Services</a>
           <a href="boutique.html#reexpedition">Réexpédition DOM-TOM</a>
-          <a href="setup-wishlist.html">My Setup &amp; Wishlist</a>
+          <a href="setup-wishlist.html">Mon équipement</a>
           <a href="boutique.html">Boutique du Collectif</a>
+      </div>
+      <div class="menu-groupe menu-langues">
+        <p class="menu-titre">Langue</p>
+        <div class="langues" role="group" aria-label="Langue">
+          <button type="button" data-lang="fr" aria-pressed="true" aria-label="Français" title="Français"><span class="drapeau">🇫🇷</span></button>
+          <button type="button" data-lang="pt" aria-pressed="false" aria-label="Português (Brasil)" title="Português (Brasil)"><span class="drapeau">🇧🇷</span></button>
+          <button type="button" data-lang="en" aria-pressed="false" aria-label="English" title="English"><span class="drapeau">🇬🇧</span></button>
+          <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文" title="中文"><span class="drapeau">🇨🇳</span></button>
+        </div>
       </div>
   <div class="themes themes-menu" role="group" aria-label="Thème d'affichage">
     <button type="button" data-theme-choix="clair" aria-pressed="true" aria-label="Thème clair">☀ Clair</button>
@@ -136,7 +147,7 @@
     </div>
     <p class="hero-soustitre" data-t="index.titre_2">un exosquelette pour l'avenir</p>
     </div>
-    <div class="hero-indice">Scroll<span></span></div>
+    <div class="hero-indice"><span data-t="commun.defiler">Défiler</span><span></span></div>
     </section>
 
   <div id="manifeste"></div>
@@ -161,10 +172,31 @@
       </figure>
     </div>
   </section>
+    <section class="section quoi" id="quoi">
+      <div class="section-titre reveler">
+        <p class="etiq">Repères</p>
+        <h2 data-t="index.quoi_t">Ce que c'est, à qui ça parle, pourquoi tout tient ensemble</h2>
+      </div>
+      <div class="quoi-grille reveler">
+        <article class="quoi-carte">
+          <p class="quoi-label" data-t="index.quoi_1_l">Ce qu'est ce site</p>
+          <p class="quoi-texte" data-t="index.quoi_1_p">Le carnet de bord ouvert d'un prototype d'exosquelette de rééducation piloté par IA — capteurs musculaires (sEMG) et électrostimulation (FES) sous 20 ms — conçu en expédition R&amp;D au Brésil, à Macaíba.</p>
+        </article>
+        <article class="quoi-carte">
+          <p class="quoi-label" data-t="index.quoi_2_l">À qui il s'adresse</p>
+          <p class="quoi-texte" data-t="index.quoi_2_p">Aux chercheurs et ingénieurs qui veulent tester et contribuer aux plans ouverts ; aux personnes touchées par une lésion médullaire ; à tous ceux qui veulent soutenir une technologie accessible.</p>
+        </article>
+        <article class="quoi-carte quoi-large">
+          <p class="quoi-label" data-t="index.quoi_3_l">Pourquoi tout est lié</p>
+          <p class="quoi-texte" data-t="index.quoi_3_p">De mon enfance en Guyane dans l'éducation spécialisée à mon accident en 2006 (tétraplégie C6-C7), j'ai appris que la technologie n'a de valeur que si elle rend l'autonomie là où il n'y a pas d'infrastructures lourdes — de mon propre corps jusqu'au projet social à Madagascar, l'Îlot Intégré.</p>
+          <p class="quoi-lien"><a href="architecte.html" class="bouton-fantome" data-t="index.quoi_lien">Lire le parcours complet →</a></p>
+        </article>
+      </div>
+    </section>
   <section class="section">
     <div class="section-titre reveler">
       <p class="etiq">Origine</p>
-      <h2 data-t="index.reboot_titre">2006 — le reboot</h2>
+      <h2 data-t="index.reboot_titre">2006 — le nouveau départ</h2>
       <p class="lead" data-t="index.reboot_txt">Un accident. Une vie s'arrête, une autre commence. Huit ans plus tard, une image vue à la télévision lui donnera sa direction.</p>
     </div>
   </section>  <section class="split inverse">
@@ -193,69 +225,14 @@
       <p class="lead" style="margin-top:1rem" data-t="index.orient_lead">Chaque tiroir du site correspond à une étape du projet. Tu peux les lire dans l'ordre, ou sauter à celle qui t'intéresse.</p>
     </div>
     <div class="orient reveler">
+      <div class="acte-bloc">
+      <div class="acte-tete">
+        <h2 data-t="index.acte1_t">Acte I — L'Architecte &amp; la cause</h2>
+        <p class="acte-sous" data-t="index.acte1_s">Le pourquoi</p>
+      </div>
       <details>
         <summary>
           <span class="rang">01</span>
-          <strong data-t="virtuel.carte">Labo virtuel</strong>
-        </summary>
-        <div class="etape-corps">
-          <p data-t="virtuel.descr">Le corps avant le métal : simuler pour ne pas usiner à l'aveugle.</p>
-          <a class="etape-cta" href="virtuel.html" data-t="index.etape_cta">Explorer cette étape →</a>
-        </div>
-      </details>
-      <details>
-        <summary>
-          <span class="rang">02</span>
-          <strong data-t="neuroexo.carte">Harnais R'ExoIA</strong>
-        </summary>
-        <div class="etape-corps">
-          <p data-t="neuroexo.descr">La boucle dure : sEMG, FES et sécurité sous 20 ms.</p>
-          <a class="etape-cta" href="rexoia.html" data-t="index.etape_cta">Explorer cette étape →</a>
-        </div>
-      </details>
-      <details>
-        <summary>
-          <span class="rang">03</span>
-          <strong data-t="devkit.carte">Harnais RealiaDevKit</strong>
-        </summary>
-        <div class="etape-corps">
-          <p data-t="devkit.descr">L'usine logicielle qui construit tout le reste.</p>
-          <a class="etape-cta" href="devkit.html" data-t="index.etape_cta">Explorer cette étape →</a>
-        </div>
-      </details>
-      <details>
-        <summary>
-          <span class="rang">04</span>
-          <strong data-t="realia.carte">RealiaStation</strong>
-        </summary>
-        <div class="etape-corps">
-          <p data-t="realia.descr">Le cabinet d'étude où se pilotent les sous-agents.</p>
-          <a class="etape-cta" href="realiastation.html" data-t="index.etape_cta">Explorer cette étape →</a>
-        </div>
-      </details>
-      <details>
-        <summary>
-          <span class="rang">05</span>
-          <strong data-t="luna.carte">LunaGalaxie</strong>
-        </summary>
-        <div class="etape-corps">
-          <p data-t="luna.descr">La voix du projet, à bord du GhostSheller.</p>
-          <a class="etape-cta" href="lunagalaxie.html" data-t="index.etape_cta">Explorer cette étape →</a>
-        </div>
-      </details>
-      <details>
-        <summary>
-          <span class="rang">06</span>
-          <strong data-t="social.carte">Projet social — l'Îlot Intégré</strong>
-        </summary>
-        <div class="etape-corps">
-          <p data-t="social.descr">Le modèle d'ONG réplicable, première pierre à Madagascar.</p>
-          <a class="etape-cta" href="meta-projet-social.html" data-t="index.etape_cta">Explorer cette étape →</a>
-        </div>
-      </details>
-      <details>
-        <summary>
-          <span class="rang">07</span>
           <strong data-t="archi.carte">L'Architecte</strong>
         </summary>
         <div class="etape-corps">
@@ -265,24 +242,100 @@
       </details>
       <details>
         <summary>
-          <span class="rang">08</span>
-          <strong data-t="wish.carte">Wishlist matériel</strong>
+          <span class="rang">02</span>
+          <strong data-t="social.carte">Projet social — l'Îlot Intégré</strong>
+        </summary>
+        <div class="etape-corps">
+          <p data-t="social.descr">Le modèle d'ONG réplicable, première pierre à Madagascar.</p>
+          <a class="etape-cta" href="meta-projet-social.html" data-t="index.etape_cta">Explorer cette étape →</a>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="rang">03</span>
+          <strong data-t="wish.carte">Liste matériel</strong>
         </summary>
         <div class="etape-corps">
           <p data-t="wish.descr">Financer un composant précis, pas un pot commun.</p>
           <a class="etape-cta" href="setup-wishlist.html" data-t="index.etape_cta">Explorer cette étape →</a>
         </div>
       </details>
+      <p class="acte-lien" data-t="index.acte1_l">« Tout part d'un vécu : reconquérir l'autonomie chez soi et la rendre réplicable là où il n'y a rien. »</p>
+      </div>
+      <div class="acte-bloc">
+      <div class="acte-tete">
+        <h2 data-t="index.acte2_t">Acte II — Le corps &amp; l'exosquelette</h2>
+        <p class="acte-sous" data-t="index.acte2_s">La machine</p>
+      </div>
+      <details>
+        <summary>
+          <span class="rang">04</span>
+          <strong data-t="virtuel.carte">Labo virtuel</strong>
+        </summary>
+        <div class="etape-corps">
+          <p data-t="virtuel.descr">Le corps avant le métal : simuler pour ne pas usiner à l'aveugle.</p>
+          <a class="etape-cta" href="virtuel.html" data-t="index.etape_cta">Explorer cette étape →</a>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="rang">05</span>
+          <strong data-t="neuroexo.carte">Harnais R'ExoIA</strong>
+        </summary>
+        <div class="etape-corps">
+          <p data-t="neuroexo.descr">La boucle dure : sEMG, FES et sécurité sous 20 ms.</p>
+          <a class="etape-cta" href="rexoia.html" data-t="index.etape_cta">Explorer cette étape →</a>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="rang">06</span>
+          <strong data-t="index.carte_blueprint">Plans &amp; Architecture</strong>
+        </summary>
+        <div class="etape-corps">
+          <p data-t="index.carte_blueprint.descr">Les plans ouverts, la cinématique et les choix de conception, publiés pour être critiqués.</p>
+          <a class="etape-cta" href="blueprint.html" data-t="index.etape_cta">Explorer cette étape →</a>
+        </div>
+      </details>
+      <p class="acte-lien" data-t="index.acte2_l">« Pour tenir cette promesse sans usiner à l'aveugle, nous simulons le corps avant de construire le harnais ouvert. »</p>
+      </div>
+      <div class="acte-bloc">
+      <div class="acte-tete">
+        <h2 data-t="index.acte3_t">Acte III — L'atelier IA &amp; la voix</h2>
+        <p class="acte-sous" data-t="index.acte3_s">Le moteur</p>
+      </div>
+      <details>
+        <summary>
+          <span class="rang">07</span>
+          <strong data-t="devkit.carte">Harnais RealiaDevKit</strong>
+        </summary>
+        <div class="etape-corps">
+          <p data-t="devkit.descr">L'usine logicielle qui construit tout le reste.</p>
+          <a class="etape-cta" href="devkit.html" data-t="index.etape_cta">Explorer cette étape →</a>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="rang">08</span>
+          <strong data-t="realia.carte">RealiaStation</strong>
+        </summary>
+        <div class="etape-corps">
+          <p data-t="realia.descr">Le cabinet d'étude où se pilotent les sous-agents.</p>
+          <a class="etape-cta" href="realiastation.html" data-t="index.etape_cta">Explorer cette étape →</a>
+        </div>
+      </details>
       <details>
         <summary>
           <span class="rang">09</span>
-          <strong data-t="boutique.carte">Boutique du Collectif</strong>
+          <strong data-t="luna.carte">LunaGalaxie</strong>
         </summary>
         <div class="etape-corps">
-          <p data-t="boutique.descr">Acheter comme d'habitude, financer le projet sans surcoût.</p>
-          <a class="etape-cta" href="boutique.html" data-t="index.etape_cta">Explorer cette étape →</a>
+          <p data-t="luna.descr">La voix du projet, à bord du GhostSheller.</p>
+          <a class="etape-cta" href="lunagalaxie.html" data-t="index.etape_cta">Explorer cette étape →</a>
         </div>
       </details>
+      <p class="acte-lien" data-t="index.acte3_l">« Sans gros laboratoire, c'est notre usine d'assistants IA souverains qui conçoit, vérifie et raconte chaque avancée. »</p>
+      </div>
     </div>
   </section>
 
@@ -304,7 +357,7 @@
   <div class="pied-corps">
     <p style="margin:0"><strong style="color:#fff">R'EXOIA</strong> — <span data-t="commun.nonmed">projet open source · prototype de recherche, non dispositif médical</span></p>
     <div style="display:flex; gap:1.1rem; flex-wrap:wrap">
-      <a href="setup-wishlist.html" data-t="nav.wishlist">My Setup &amp; Wishlist</a>
+      <a href="setup-wishlist.html" data-t="nav.wishlist">Mon équipement</a>
       <a href="boutique.html" data-t="nav.boutique">Boutique du Collectif</a>
       <a href="https://github.com/Realiastation/RealiaDevKit">GitHub</a>
       <a href="affiliations.html" style="opacity:.55">Affiliations (Bêta)</a>
@@ -313,24 +366,24 @@
 
 </footer>
 
-<script src="theme.js?v=202612040100" defer></script>
-  <script src="traductions.js?v=202612040100" defer></script>
-<script src="i18n.js?v=202612040100" defer></script>
-<script src="revele.js?v=202612040100" defer></script>
-<script src="tiroir.js?v=202612040100" defer></script>
-<script src="menu-mobile.js?v=202612040100" defer></script>
-<script src="diag.js?v=202612040100" defer></script>
-<script src="audio.js?v=202612040100" defer></script>
-<script type="module" src="systeme.js?v=202612040100"></script>
-  <script src="vendor/gsap.min.js?v=202612040100"></script>
-  <script src="ambiance.js?v=202612040100" defer></script>
-  <script src="impulsion.js?v=202612040100" defer></script>
-  <script src="devise-neon.js?v=202612040100" defer></script>
-  <script src="lumiere-scroll.js?v=202612040100" defer></script>
-  <script src="vendor/lenis.min.js?v=202612040100" defer></script>
-  <script src="defilement-doux.js?v=202612040100" defer></script>
+<script src="theme.js?v=202612040109" defer></script>
+  <script src="traductions.js?v=202612040109" defer></script>
+<script src="i18n.js?v=202612040109" defer></script>
+<script src="revele.js?v=202612040109" defer></script>
+<script src="tiroir.js?v=202612040109" defer></script>
+<script src="menu-mobile.js?v=202612040109" defer></script>
+<script src="diag.js?v=202612040109" defer></script>
+<script src="audio.js?v=202612040109" defer></script>
+<script type="module" src="systeme.js?v=202612040109"></script>
+  <script src="vendor/gsap.min.js?v=202612040109"></script>
+  <script src="ambiance.js?v=202612040109" defer></script>
+  <script src="impulsion.js?v=202612040109" defer></script>
+  <script src="devise-neon.js?v=202612040109" defer></script>
+  <script src="lumiere-scroll.js?v=202612040109" defer></script>
+  <script src="vendor/lenis.min.js?v=202612040109" defer></script>
+  <script src="defilement-doux.js?v=202612040109" defer></script>
 <script type="module">
-  import { demarrerHero } from './hero3d.js?v=202612040100';
+  import { demarrerHero } from './hero3d.js?v=202612040109';
   demarrerHero(document.getElementById('hero3d'));
 </script>
 <script>

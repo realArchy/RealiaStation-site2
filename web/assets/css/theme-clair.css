@@ -356,3 +356,11 @@ html[data-theme="clair"] .burger {
   background: #ffffff !important;
   border-color: #d9d2ea !important;
 }
+
+/* 16. Bouton fantôme sur fond papier : il restait sombre avec un texte violet
+       (contraste 3,1 mesuré). */
+html[data-theme="clair"] .bouton-fantome {
+  background: #ffffff !important;
+  color: #4c1d95 !important;
+  border: 1px solid #c9bce8 !important;
+}

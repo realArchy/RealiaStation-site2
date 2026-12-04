@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Bricolage+Grotesque:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Caveat:wght@600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612040100">
+<link rel="stylesheet" href="style.css?v=202612040109">
   <!-- banque de couleurs et typographies : chargée après style.css pour
        que ses variables gagnent -->
   <script type="importmap">{"imports": {"three": "./vendor/three.module.js"}}</script>
-  <link rel="stylesheet" href="assets/css/design-tokens.css?v=202612040100">
-  <link rel="stylesheet" href="assets/css/theme-clair.css?v=202612040100">
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=202612040109">
+  <link rel="stylesheet" href="assets/css/theme-clair.css?v=202612040109">
 </head>
 <body data-page="social" data-suivant="blueprint.html" data-precedent="app.html">
 
@@ -24,16 +24,18 @@
 <header class="entete">
     <nav class="nav">
     <div class="nav-haut">
-      <a href="index.html" class="marque">
+      <a href="index.html" class="marque" aria-label="R'ExoIA — accueil">
         <span class="marque-pastille">R</span>
-        <span class="marque-texte">R'Exo<span>IA</span></span>
+        <span class="marque-bloc">
+          <span class="marque-texte">R'Exo<span>IA</span></span>
+          <span class="marque-sous">par <span class="marque-station" data-decoupe="lettres"><span class="lettre lettre-or">R</span><span class="lettre">e</span><span class="lettre">a</span><span class="lettre">l</span><span class="lettre">i</span><span class="lettre">a</span><span class="lettre">S</span><span class="lettre">t</span><span class="lettre">a</span><span class="lettre">t</span><span class="lettre">i</span><span class="lettre">o</span><span class="lettre">n</span></span></span>
+        </span>
       </a>
       <div class="nav-centre">
         <div class="langues" role="group" aria-label="Langue">
           <button type="button" data-lang="fr" aria-pressed="true" aria-label="Français" title="Français"><span class="drapeau">🇫🇷</span></button>
           <button type="button" data-lang="pt" aria-pressed="false" aria-label="Português (Brasil)" title="Português (Brasil)"><span class="drapeau">🇧🇷</span></button>
         </div>
-        <p class="marque-station" data-decoupe="lettres"><span class="lettre lettre-or">R</span><span class="lettre">e</span><span class="lettre">a</span><span class="lettre">l</span><span class="lettre">i</span><span class="lettre">a</span><span class="lettre">S</span><span class="lettre">t</span><span class="lettre">a</span><span class="lettre">t</span><span class="lettre">i</span><span class="lettre">o</span><span class="lettre">n</span></p>
         <div class="langues" role="group" aria-label="Language">
           <button type="button" data-lang="en" aria-pressed="false" aria-label="English" title="English"><span class="drapeau">🇬🇧</span></button>
           <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文" title="中文"><span class="drapeau">🇨🇳</span></button>
@@ -71,7 +73,7 @@
       <a href="rexoia.html"><span>R'ExoIA</span></a>
       <a href="devkit.html"><span>RealiaDevKit</span></a>
       <a href="realiastation.html"><span>RealiaStation</span></a>
-      <a href="blueprint.html"><span>Blueprint</span></a>
+      <a href="blueprint.html"><span>Plans &amp; Architecture</span></a>
       </div>
       <div class="rail-groupe">
       <p class="rail-titre">L'univers &amp; l'impact</p>
@@ -84,7 +86,7 @@
       <div class="rail-groupe">
       <p class="rail-titre">Services &amp; boutique</p>
       <a href="cabinet.html"><span>Cabinet &amp; Services</span></a>
-      <a href="setup-wishlist.html"><span>My Setup &amp; Wishlist</span></a>
+      <a href="setup-wishlist.html"><span>Mon équipement</span></a>
       <a href="boutique.html"><span>Boutique du Collectif</span></a>
       </div>
 </nav>
@@ -98,7 +100,7 @@
           <a href="rexoia.html">R'ExoIA</a>
           <a href="devkit.html">RealiaDevKit</a>
           <a href="realiastation.html">RealiaStation</a>
-          <a href="blueprint.html">Blueprint</a>
+          <a href="blueprint.html">Plans &amp; Architecture</a>
       </div>
       <div class="menu-groupe">
         <p class="menu-titre">L'univers &amp; l'impact</p>
@@ -112,8 +114,17 @@
         <p class="menu-titre">Services &amp; boutique</p>
           <a href="cabinet.html">Cabinet &amp; Services</a>
           <a href="boutique.html#reexpedition">Réexpédition DOM-TOM</a>
-          <a href="setup-wishlist.html">My Setup &amp; Wishlist</a>
+          <a href="setup-wishlist.html">Mon équipement</a>
           <a href="boutique.html">Boutique du Collectif</a>
+      </div>
+      <div class="menu-groupe menu-langues">
+        <p class="menu-titre">Langue</p>
+        <div class="langues" role="group" aria-label="Langue">
+          <button type="button" data-lang="fr" aria-pressed="true" aria-label="Français" title="Français"><span class="drapeau">🇫🇷</span></button>
+          <button type="button" data-lang="pt" aria-pressed="false" aria-label="Português (Brasil)" title="Português (Brasil)"><span class="drapeau">🇧🇷</span></button>
+          <button type="button" data-lang="en" aria-pressed="false" aria-label="English" title="English"><span class="drapeau">🇬🇧</span></button>
+          <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文" title="中文"><span class="drapeau">🇨🇳</span></button>
+        </div>
       </div>
   <div class="themes themes-menu" role="group" aria-label="Thème d'affichage">
     <button type="button" data-theme-choix="clair" aria-pressed="true" aria-label="Thème clair">☀ Clair</button>
@@ -220,7 +231,7 @@
     <p class="etiq" data-t="social.actes_t">Le chemin parcouru — des actes aux réalisations</p>
     <div class="duo" style="margin-top:1.4rem">
       <article class="verre carte reveler">
-        <h3 data-t="social.rbtt">2006 — Le reboot</h3>
+        <h3 data-t="social.rbtt">2006 — Le nouveau départ</h3>
         <p data-t="social.rbtd">Un accident. Une vie s'arrête, une autre commence. Ce n'est pas une simple étape : c'est la charnière qui redéfinit toute la trajectoire.</p>
       </article>      <article class="verre carte reveler">
         <h3 data-t="social.a0t">Acte 0 — L'étincelle</h3>
@@ -495,7 +506,7 @@
   <div class="pied-corps">
     <p style="margin:0"><strong style="color:#fff">R'EXOIA</strong> — <span data-t="commun.nonmed">projet open source · prototype de recherche, non dispositif médical</span></p>
     <div style="display:flex; gap:1.1rem; flex-wrap:wrap">
-      <a href="setup-wishlist.html" data-t="nav.wishlist">My Setup &amp; Wishlist</a>
+      <a href="setup-wishlist.html" data-t="nav.wishlist">Mon équipement</a>
       <a href="boutique.html" data-t="nav.boutique">Boutique du Collectif</a>
       <a href="https://github.com/Realiastation/RealiaDevKit">GitHub</a>
       <a href="affiliations.html" style="opacity:.55">Affiliations (Bêta)</a>
@@ -504,21 +515,21 @@
 
 </footer>
 
-<script src="theme.js?v=202612040100" defer></script>
-  <script src="traductions.js?v=202612040100" defer></script>
-<script src="i18n.js?v=202612040100" defer></script>
-<script src="revele.js?v=202612040100" defer></script>
-<script src="tiroir.js?v=202612040100" defer></script>
-<script src="menu-mobile.js?v=202612040100" defer></script>
-<script src="diag.js?v=202612040100" defer></script>
-<script src="audio.js?v=202612040100" defer></script>
-<script type="module" src="systeme.js?v=202612040100"></script>
-  <script src="vendor/gsap.min.js?v=202612040100"></script>
-  <script src="ambiance.js?v=202612040100" defer></script>
-  <script src="impulsion.js?v=202612040100" defer></script>
-  <script src="devise-neon.js?v=202612040100" defer></script>
-  <script src="lumiere-scroll.js?v=202612040100" defer></script>
-  <script src="vendor/lenis.min.js?v=202612040100" defer></script>
-  <script src="defilement-doux.js?v=202612040100" defer></script>
+<script src="theme.js?v=202612040109" defer></script>
+  <script src="traductions.js?v=202612040109" defer></script>
+<script src="i18n.js?v=202612040109" defer></script>
+<script src="revele.js?v=202612040109" defer></script>
+<script src="tiroir.js?v=202612040109" defer></script>
+<script src="menu-mobile.js?v=202612040109" defer></script>
+<script src="diag.js?v=202612040109" defer></script>
+<script src="audio.js?v=202612040109" defer></script>
+<script type="module" src="systeme.js?v=202612040109"></script>
+  <script src="vendor/gsap.min.js?v=202612040109"></script>
+  <script src="ambiance.js?v=202612040109" defer></script>
+  <script src="impulsion.js?v=202612040109" defer></script>
+  <script src="devise-neon.js?v=202612040109" defer></script>
+  <script src="lumiere-scroll.js?v=202612040109" defer></script>
+  <script src="vendor/lenis.min.js?v=202612040109" defer></script>
+  <script src="defilement-doux.js?v=202612040109" defer></script>
 </body>
 </html>

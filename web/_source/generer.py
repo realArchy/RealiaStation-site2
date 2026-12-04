@@ -155,21 +155,32 @@ def nav(page: str) -> str:
         blocs.append(f"""      <div class="menu-groupe">
         <p class="menu-titre">{t(titre_cle)}</p>
 {items}      </div>""")
+    blocs.append(f"""      <div class="menu-groupe menu-langues">
+        <p class="menu-titre">{t('menu.langue')}</p>
+        <div class="langues" role="group" aria-label="Langue">
+          <button type="button" data-lang="fr" aria-pressed="true" aria-label="Français" title="Français"><span class="drapeau">🇫🇷</span></button>
+          <button type="button" data-lang="pt" aria-pressed="false" aria-label="Português (Brasil)" title="Português (Brasil)"><span class="drapeau">🇧🇷</span></button>
+          <button type="button" data-lang="en" aria-pressed="false" aria-label="English" title="English"><span class="drapeau">🇬🇧</span></button>
+          <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文" title="中文"><span class="drapeau">🇨🇳</span></button>
+        </div>
+      </div>""")
     menu_mobile = "\n".join(blocs)
 
     return f"""<header class="entete">
     <nav class="nav">
     <div class="nav-haut">
-      <a href="index.html" class="marque">
+      <a href="index.html" class="marque" aria-label="R'ExoIA — accueil">
         <span class="marque-pastille">R</span>
-        <span class="marque-texte">R'Exo<span>IA</span></span>
+        <span class="marque-bloc">
+          <span class="marque-texte">R'Exo<span>IA</span></span>
+          <span class="marque-sous">{t('commun.par')} <span class="marque-station" data-decoupe="lettres">{station}</span></span>
+        </span>
       </a>
       <div class="nav-centre">
         <div class="langues" role="group" aria-label="Langue">
           <button type="button" data-lang="fr" aria-pressed="true" aria-label="Français" title="Français"><span class="drapeau">🇫🇷</span></button>
           <button type="button" data-lang="pt" aria-pressed="false" aria-label="Português (Brasil)" title="Português (Brasil)"><span class="drapeau">🇧🇷</span></button>
         </div>
-        <p class="marque-station" data-decoupe="lettres">{station}</p>
         <div class="langues" role="group" aria-label="Language">
           <button type="button" data-lang="en" aria-pressed="false" aria-label="English" title="English"><span class="drapeau">🇬🇧</span></button>
           <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文" title="中文"><span class="drapeau">🇨🇳</span></button>
@@ -423,19 +434,71 @@ def chap(page: str, n: int, inverse: bool = False, visuel: str = "") -> str:
 # 1. Accueil
 # ===========================================================================
 def page_index() -> str:
+    # Les neuf rubriques, rangées en trois actes (3 décembre) : un acte = un
+    # moment du raisonnement, avec une phrase qui dit pourquoi on passe au
+    # suivant. Le rang reste continu de 01 à 09.
+    _par_fichier = {o[0]: o for o in ORIENT}
+    _plans = ("blueprint.html", "index.carte_blueprint", "index.carte_blueprint.descr")
+    _actes = [
+        ("index.acte1_t", "index.acte1_s", "index.acte1_l",
+         ["architecte.html", "meta-projet-social.html", "setup-wishlist.html"]),
+        ("index.acte2_t", "index.acte2_s", "index.acte2_l",
+         ["virtuel.html", "rexoia.html", _plans]),
+        ("index.acte3_t", "index.acte3_s", "index.acte3_l",
+         ["devkit.html", "realiastation.html", "lunagalaxie.html"]),
+    ]
     orient = []
-    for i, (fichier, cle, titre, descr) in enumerate(ORIENT, 1):
-        cle_d = cle.replace(".carte", ".descr")
-        orient.append(f"""      <details>
+    rang = 0
+    for acte_t, acte_s, acte_l, fichiers in _actes:
+        elements = []
+        for f in fichiers:
+            rang += 1
+            if isinstance(f, tuple):
+                fichier, cle, cle_d = f
+            else:
+                o = _par_fichier[f]
+                fichier, cle, cle_d = o[0], o[1], o[1].replace(".carte", ".descr")
+            elements.append(f"""      <details>
         <summary>
-          <span class="rang">{i:02d}</span>
-          <strong data-t="{cle}">{titre[FR]}</strong>
+          <span class="rang">{rang:02d}</span>
+          <strong data-t="{cle}">{t(cle)}</strong>
         </summary>
         <div class="etape-corps">
-          <p data-t="{cle_d}">{descr[FR]}</p>
+          <p data-t="{cle_d}">{t(cle_d)}</p>
           <a class="etape-cta" href="{fichier}" data-t="index.etape_cta">{t('index.etape_cta')} →</a>
         </div>
       </details>""")
+        orient.append(f"""      <div class="acte-bloc">
+      <div class="acte-tete">
+        <h2 data-t="{acte_t}">{t(acte_t)}</h2>
+        <p class="acte-sous" data-t="{acte_s}">{t(acte_s)}</p>
+      </div>
+{chr(10).join(elements)}
+      <p class="acte-lien" data-t="{acte_l}">{t(acte_l)}</p>
+      </div>""")
+
+    quoi = f"""
+    <section class="section quoi" id="quoi">
+      <div class="section-titre reveler">
+        <p class="etiq">Repères</p>
+        <h2 data-t="index.quoi_t">{t('index.quoi_t')}</h2>
+      </div>
+      <div class="quoi-grille reveler">
+        <article class="quoi-carte">
+          <p class="quoi-label" data-t="index.quoi_1_l">{t('index.quoi_1_l')}</p>
+          <p class="quoi-texte" data-t="index.quoi_1_p">{t('index.quoi_1_p')}</p>
+        </article>
+        <article class="quoi-carte">
+          <p class="quoi-label" data-t="index.quoi_2_l">{t('index.quoi_2_l')}</p>
+          <p class="quoi-texte" data-t="index.quoi_2_p">{t('index.quoi_2_p')}</p>
+        </article>
+        <article class="quoi-carte quoi-large">
+          <p class="quoi-label" data-t="index.quoi_3_l">{t('index.quoi_3_l')}</p>
+          <p class="quoi-texte" data-t="index.quoi_3_p">{t('index.quoi_3_p')}</p>
+          <p class="quoi-lien"><a href="architecte.html" class="bouton-fantome" data-t="index.quoi_lien">{t('index.quoi_lien')} →</a></p>
+        </article>
+      </div>
+    </section>"""
 
     corps = f"""
   <section class="hero">
@@ -450,7 +513,7 @@ def page_index() -> str:
     </div>
     <p class="hero-soustitre" data-t="index.titre_2">{t('index.titre_2')}</p>
     </div>
-    <div class="hero-indice">Scroll<span></span></div>
+    <div class="hero-indice"><span data-t="commun.defiler">{t('commun.defiler')}</span><span></span></div>
     </section>
 
   <div id="manifeste"></div>
@@ -464,6 +527,8 @@ def page_index() -> str:
         img("index-declic.jpg",
             "Silhouette dans un exosquelette face à un stade illuminé",
             "Le déclic — 12 juin 2014"))
+
+    corps += quoi
 
     corps += f"""
   <section class="section">

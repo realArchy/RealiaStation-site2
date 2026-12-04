@@ -307,7 +307,7 @@ PAGES["social"] = {
                  "The road so far — from acts to achievements",
                  "O caminho percorrido — dos atos às realizações",
                  "走过的路——从各幕到成果"),
-    "rbtt": T("2006 — Le reboot", "2006 — The reboot", "2006 — O reboot", "2006 — 重启"),
+    "rbtt": T("2006 — Le nouveau départ", "2006 — A new start", "2006 — O recomeço", "2006 — 重新出发"),
     "rbtd": T("Un accident. Une vie s'arrête, une autre commence. Ce n'est pas une simple étape : c'est la charnière qui redéfinit toute la trajectoire.",
               "An accident. One life stops, another begins. Not just a step: the hinge that redefines the whole trajectory.",
               "Um acidente. Uma vida termina, outra começa. Não é uma simples etapa: é a dobradiça que redefine toda a trajetória.",
@@ -525,7 +525,7 @@ PAGES["archi"] = {
             "Late 2025, back in Guiana after a month in France, I — who had never really opened a Linux terminal — dive into it seriously to build the project's software architecture. Late 2026 — my 20th year of rebirth, in Brazil — I leave on an R&D expedition toward my destiny, on the very lands where the spark was born, to build the prototypes, officially found our NGO and deploy our Integrated Isles for disabled children and women.",
             "No fim de 2025, de volta à Guiana após um mês na França, eu — que nunca tinha aberto de verdade um terminal Linux — mergulho a sério para construir a arquitetura de software do projeto. No fim de 2026 — meus 20 anos de renascimento, no Brasil — parto em expedição de P&D rumo ao meu destino, nas terras onde a faísca nasceu, para concretizar os protótipos, fundar oficialmente nossa ONG e implantar as Ilhas Integradas a serviço de crianças com deficiência e mulheres.",
             "2025 年底，在法国待了一个月后回到圭亚那，我这个从未真正打开过 Linux 终端的人，认真钻了进去，构建项目的软件架构。2026 年底——我重生的第二十年，在巴西——我启程进行研发远征，回到火花诞生的土地，把原型做出来，正式成立我们的非政府组织，并部署服务残疾儿童与女性的综合之岛。"),
-    "photo_leg": T("L'Architecte — [IMG_ARCHITECTE]", "The Architect — [IMG_ARCHITECTE]", "O Arquiteto — [IMG_ARCHITECTE]", "建筑师——[IMG_ARCHITECTE]"),
+    "photo_leg": T("L'Architecte", "The Architect", "O Arquiteto", "建筑师"),
     "cta": T("Voir la mission sociale →", "See the social mission →", "Ver a missão social →", "查看社会使命 →"),
 }
 

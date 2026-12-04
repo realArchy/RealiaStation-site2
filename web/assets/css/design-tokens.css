@@ -1613,3 +1613,70 @@ html { overscroll-behavior-y: contain; }
    En dessous de 10 px, un texte n'est pas « petit », il est flou. */
 .rail-titre { font-size: .64rem !important; letter-spacing: .1em !important; }
 .avanc-badge { font-size: .62rem !important; }
+
+/* ---- identité de l'en-tête : R'ExoIA principal, « par RealiaStation » en
+   sous-titre discret. Deux noms côte à côte se lisaient comme deux marques
+   concurrentes ; la hiérarchie est maintenant explicite. */
+.marque { display: flex; align-items: center; gap: .55rem; }
+.marque-bloc { display: flex; flex-direction: column; line-height: 1.05; }
+.marque-sous {
+  font-size: .56rem; letter-spacing: .06em; color: var(--faible);
+  margin-top: .22rem; white-space: nowrap;
+}
+.marque-sous .marque-station {
+  font-size: inherit; letter-spacing: inherit; font-weight: 500;
+  display: inline !important;        /* la règle mobile globale le masquait */
+}
+.marque-bloc { flex: 0 1 auto; min-width: 0; }
+.marque-sous { overflow: visible; }
+
+/* sous 560 px, les quatre drapeaux quittent l'en-tête : ils y prenaient la
+   place du nom, qui finissait tronqué (« R'ExoI… »). Ils vivent dans le menu. */
+@media (max-width: 560px) {
+  .nav-centre { display: none; }
+  .menu-langues .langues { display: flex; gap: .5rem; }
+  .menu-langues .langues button { width: 44px; height: 44px; font-size: 1.1rem; }
+}
+
+/* ---- Accueil : bloc « Quoi / Pour qui / Pourquoi » ------------------------ */
+.quoi-grille {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-top: 1.6rem;
+}
+.quoi-carte {
+  border: 1px solid rgba(139, 92, 246, .28); border-radius: 14px;
+  padding: 1.4rem 1.5rem; background: rgba(255, 255, 255, .03);
+}
+.quoi-large { grid-column: 1 / -1; }
+.quoi-label {
+  margin: 0 0 .6rem; font-family: var(--font-mono, monospace); font-size: .66rem;
+  letter-spacing: .16em; text-transform: uppercase; color: #d4af37;
+}
+.quoi-texte { margin: 0; color: var(--doux); line-height: 1.7; font-size: .96rem; }
+.quoi-lien { margin: 1.1rem 0 0; }
+html[data-theme="clair"] .quoi-carte { background: #ffffff; border-color: #e2dcef; }
+@media (max-width: 800px) { .quoi-grille { grid-template-columns: 1fr; } }
+
+/* ---- Accueil : les trois actes ------------------------------------------ */
+.acte-bloc { margin-top: 2.2rem; }
+.acte-tete { margin-bottom: .9rem; padding-bottom: .5rem; border-bottom: 1px solid rgba(139, 92, 246, .28); }
+.acte-tete h2 { margin: 0; font-size: clamp(1.05rem, 1.8vw, 1.35rem); }
+.acte-sous {
+  margin: .35rem 0 0; font-family: var(--font-mono, monospace); font-size: .64rem;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--faible);
+}
+.acte-lien {
+  margin: 1.1rem 0 0; padding-left: .9rem; border-left: 2px solid rgba(212, 175, 55, .55);
+  color: var(--doux); font-style: italic; line-height: 1.65; max-width: 62ch;
+}
+
+/* Les actes prennent toute la largeur, leurs trois étapes se placent en ligne :
+   trois colonnes d'actes côte à côte cassaient les titres en deux lignes. */
+.orient { display: grid !important; grid-template-columns: 1fr !important; gap: 0 !important; }
+.acte-bloc {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem; align-items: start;
+}
+.acte-tete, .acte-lien { grid-column: 1 / -1; }
+@media (max-width: 820px) {
+  .acte-bloc { grid-template-columns: 1fr; }
+}
