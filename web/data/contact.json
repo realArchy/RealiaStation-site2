@@ -1,7 +1,7 @@
 {
- "note": "Coordonnées publiques. Laisser whatsapp vide masque le bouton flottant : aucun numéro n'est inventé.",
- "whatsapp": "",
+ "note": "Coordonnées publiques. Le numéro WhatsApp est celui du projet ; il ouvre le bouton flottant.",
+ "whatsapp": "+17864130170",
  "email": "StationRealia@proton.me",
  "libelle": "Écrire sur WhatsApp",
- "a_faire": "numéro WhatsApp dédié à fournir plus tard ; adresse e-mail posée le 30/11"
+ "a_faire": ""
 }

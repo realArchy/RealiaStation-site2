@@ -26,6 +26,22 @@ import urllib.request
 from playwright.sync_api import sync_playwright
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
+#: La règle « noindex obligatoire » ne vaut que pendant le chantier. On lit le
+#: drapeau réellement utilisé par le générateur, sinon le contrôle contredit le
+#: site qu'il est censé vérifier (mesuré le 4/12 : 15 pages « noindex absent »).
+def _indexation_ouverte() -> bool:
+    try:
+        src = (RACINE / "web" / "_source" / "generer.py").read_text(encoding="utf-8")
+        for ligne in src.splitlines():
+            if ligne.startswith("INDEXATION"):
+                return "True" in ligne
+    except OSError:
+        pass
+    return False
+
+
+INDEXATION = _indexation_ouverte()
+
 PAGES = ["index.html", "virtuel.html", "rexoia.html", "devkit.html", "realiastation.html",
          "lunagalaxie.html", "app.html", "meta-projet-social.html", "blueprint.html",
          "architecte.html", "avancement.html", "cabinet.html", "setup-wishlist.html",
@@ -102,8 +118,10 @@ def main():
                             ajouter(fichier, langue, taille, erreurs[0])
                         if infos["debord"] > 0:
                             ajouter(fichier, langue, taille, "débordement %d px" % infos["debord"])
-                        if "noindex" not in infos["robots"]:
+                        if not INDEXATION and "noindex" not in infos["robots"]:
                             ajouter(fichier, langue, taille, "noindex absent")
+                        if INDEXATION and "noindex" in infos["robots"]:
+                            ajouter(fichier, langue, taille, "noindex encore present alors que le site est publie")
                     ctx.close()
             nav.close()
 

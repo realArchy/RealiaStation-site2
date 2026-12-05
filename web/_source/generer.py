@@ -32,15 +32,57 @@ FR = "fr"
 #: False tant que le site est en chantier : les pages portent noindex.
 #: À passer à True le jour de la mise en ligne, en même temps qu'on supprime
 #: web/robots.txt.
-INDEXATION = False
+INDEXATION = True
 
 #: URL publique utilisée par sitemap.xml. À remplacer par le domaine définitif
 #: le jour de la mise en ligne — un sitemap qui pointe vers workers.dev fait
 #: indexer workers.dev.
-SITE_URL = "https://realiastation-site2.realachy.workers.dev"
+SITE_URL = "https://rexoia.org"
 
 #: incrémenté à chaque génération — sert de cache-buster
 VERSION = time.strftime("%Y%m%d%H%M")
+
+
+def ecrire_robots() -> pathlib.Path:
+    """robots.txt ouvert : le site est publié, on autorise l'indexation.
+
+    On garde en revanche les robots des modèles de langage en refus — c'est une
+    décision éditoriale, pas un oubli : le contenu est pour les humains.
+    """
+    contenu = f"""User-agent: *
+Allow: /
+
+Sitemap: {SITE_URL}/sitemap.xml
+
+# Robots des modèles de langage : ni entraînement, ni citation.
+User-agent: GPTBot
+Disallow: /
+User-agent: OAI-SearchBot
+Disallow: /
+User-agent: ChatGPT-User
+Disallow: /
+User-agent: ClaudeBot
+Disallow: /
+User-agent: Claude-Web
+Disallow: /
+User-agent: Google-Extended
+Disallow: /
+User-agent: CCBot
+Disallow: /
+User-agent: PerplexityBot
+Disallow: /
+User-agent: Bytespider
+Disallow: /
+User-agent: Amazonbot
+Disallow: /
+User-agent: Applebot-Extended
+Disallow: /
+User-agent: Meta-ExternalAgent
+Disallow: /
+"""
+    chemin = RACINE / "robots.txt"
+    chemin.write_text(contenu, encoding="utf-8")
+    return chemin
 
 
 def ecrire_sitemap(fichiers: list[str]) -> pathlib.Path:
@@ -263,16 +305,27 @@ def scripts(particules: bool = False, page: str = "") -> str:
   <script src="defilement-doux.js?v={VERSION}" defer></script>{boutique_js}"""
 
 
-def tete(titre: str, description: str, css_page: str = "") -> str:
+def tete(titre: str, description: str, css_page: str = "", canonique: str = "") -> str:
     robots = ("" if INDEXATION else
               '\n<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />')
+    social = ""
+    if canonique:
+        titre_complet = f"{titre} — R'ExoIA"
+        social = f"""
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="R'ExoIA" />
+<meta property="og:title" content="{titre_complet}" />
+<meta property="og:description" content="{description}" />
+<meta property="og:url" content="{canonique}" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="{canonique}" />"""
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{titre} — R'ExoIA</title>
-<meta name="description" content="{description}" />{robots}
+<meta name="description" content="{description}" />{robots}{social}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Bricolage+Grotesque:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
@@ -304,7 +357,9 @@ def enveloppe(page: str, corps: str, titre_page: str, description: str,
                   "cabinet": "cabinet"}
     css_page = (f'\n  <link rel="stylesheet" href="assets/css/{feuilles[page]}.css?v={VERSION}" />'
                 if page in feuilles else "")
-    return f"""{tete(titre_page, description, css_page)}
+    _fichier = [p for p in ORDRE if p[0] == page][0][1]
+    _canonique = SITE_URL.rstrip("/") + "/" + ("" if _fichier == "index.html" else _fichier)
+    return f"""{tete(titre_page, description, css_page, _canonique)}
 </head>
 <body data-page="{page}"{_attr_audio} data-suivant="{_suiv}" data-precedent="{_prec}">
 
@@ -1918,10 +1973,17 @@ def main() -> None:
         ecrits.append(fichier)
         print(f"  {fichier:26s} {len(html):>7} o")
 
+    # affiliations.html est écrite à la main : elle ne sort pas de la boucle,
+    # mais elle est publiée — elle doit donc figurer au sitemap.
+    if (RACINE / "affiliations.html").is_file():
+        ecrits.append("affiliations.html")
+
     # sitemap : écrit seulement quand le site est indexable, et retiré sinon
     # (un sitemap sur un site noindex est un faux préparatif).
     _sitemap = RACINE / "sitemap.xml"
     if INDEXATION:
+        _r = ecrire_robots()
+        print(f"  robots.txt                 {len(_r.read_text(encoding='utf-8')):>7} o (indexation ouverte, sitemap déclaré)")
         chemin = ecrire_sitemap(sorted(ecrits))
         print(f"  sitemap.xml                {len(chemin.read_text(encoding='utf-8')):>7} o "
               f"({len(ecrits)} URL, base {SITE_URL})")

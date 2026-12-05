@@ -1,18 +1,7 @@
-# R'ExoIA — site en construction (mise en ligne prévue début décembre 2026)
-#
-# Le site ne doit pas être indexé pour l'instant : les pages portent une balise
-# <meta name="robots" content="noindex…">. Googlebot est laissé libre de les
-# lire — un robot bloqué ici ne verrait jamais cette consigne, et l'URL pourrait
-# tout de même apparaître dans les résultats, sans contenu.
-#
-# À la mise en ligne : supprimer ce fichier et passer INDEXATION = True dans
-# web/_source/generer.py.
-
-User-agent: Googlebot
+User-agent: *
 Allow: /
 
-User-agent: *
-Disallow: /
+Sitemap: https://rexoia.org/sitemap.xml
 
 # Robots des modèles de langage : ni entraînement, ni citation.
 User-agent: GPTBot
