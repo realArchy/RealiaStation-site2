@@ -95,7 +95,7 @@ def ecrire_sitemap(fichiers: list[str]) -> pathlib.Path:
     lignes = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for f in fichiers:
-        url = SITE_URL.rstrip("/") + "/" + ("" if f == "index.html" else f)
+        url = SITE_URL.rstrip("/") + "/" + ("" if f == "index.html" else f[:-5])
         prio = "1.0" if f == "index.html" else "0.8"
         lignes += ["  <url>",
                    f"    <loc>{url}</loc>",
@@ -358,7 +358,7 @@ def enveloppe(page: str, corps: str, titre_page: str, description: str,
     css_page = (f'\n  <link rel="stylesheet" href="assets/css/{feuilles[page]}.css?v={VERSION}" />'
                 if page in feuilles else "")
     _fichier = [p for p in ORDRE if p[0] == page][0][1]
-    _canonique = SITE_URL.rstrip("/") + "/" + ("" if _fichier == "index.html" else _fichier)
+    _canonique = SITE_URL.rstrip("/") + "/" + ("" if _fichier == "index.html" else _fichier[:-5])
     return f"""{tete(titre_page, description, css_page, _canonique)}
 </head>
 <body data-page="{page}"{_attr_audio} data-suivant="{_suiv}" data-precedent="{_prec}">
