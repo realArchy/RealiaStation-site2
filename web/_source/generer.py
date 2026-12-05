@@ -490,11 +490,19 @@ def page_index() -> str:
         </article>
         <article class="quoi-carte">
           <p class="quoi-label" data-t="index.quoi_2_l">{t('index.quoi_2_l')}</p>
-          <p class="quoi-texte" data-t="index.quoi_2_p">{t('index.quoi_2_p')}</p>
+          <ul class="quoi-liste">
+            <li data-t="index.quoi_2_a">{t('index.quoi_2_a')}</li>
+            <li data-t="index.quoi_2_b">{t('index.quoi_2_b')}</li>
+            <li data-t="index.quoi_2_c">{t('index.quoi_2_c')}</li>
+          </ul>
         </article>
-        <article class="quoi-carte quoi-large">
+        <article class="quoi-carte">
           <p class="quoi-label" data-t="index.quoi_3_l">{t('index.quoi_3_l')}</p>
           <p class="quoi-texte" data-t="index.quoi_3_p">{t('index.quoi_3_p')}</p>
+        </article>
+        <article class="quoi-carte quoi-objectif">
+          <p class="quoi-label" data-t="index.quoi_4_l">{t('index.quoi_4_l')}</p>
+          <p class="quoi-texte" data-t="index.quoi_4_p">{t('index.quoi_4_p')}</p>
           <p class="quoi-lien"><a href="architecte.html" class="bouton-fantome" data-t="index.quoi_lien">{t('index.quoi_lien')} →</a></p>
         </article>
       </div>
@@ -509,7 +517,7 @@ def page_index() -> str:
     <div class="hero-centre">
     <p class="bienvenue" data-t="index.bienvenue">{t('index.bienvenue')}</p>
     <div class="hero-titre">
-      <h1><span data-t="index.ligne_1">{t('index.ligne_1')}</span> <span data-t="index.ligne_2">{t('index.ligne_2')}</span> <span data-t="index.ligne_3">{t('index.ligne_3')}</span></h1>
+      <h1><span data-t="index.ligne_1">{t('index.ligne_1')}</span> <span data-t="index.ligne_2">{t('index.ligne_2')}</span></h1>
     </div>
     <p class="hero-soustitre" data-t="index.titre_2">{t('index.titre_2')}</p>
     </div>
@@ -528,7 +536,6 @@ def page_index() -> str:
             "Silhouette dans un exosquelette face à un stade illuminé",
             "Le déclic — 12 juin 2014"))
 
-    corps += quoi
 
     corps += f"""
   <section class="section">
@@ -547,6 +554,8 @@ def page_index() -> str:
             "Deux électrodes posées sur une peau, une étincelle cyan entre elles",
             "L'étincelle résiduelle"),
         inverse=True)
+
+    corps += quoi
 
     corps += f"""
   <section class="section">

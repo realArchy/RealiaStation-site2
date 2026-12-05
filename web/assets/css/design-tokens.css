@@ -1680,3 +1680,24 @@ html[data-theme="clair"] .quoi-carte { background: #ffffff; border-color: #e2dce
 @media (max-width: 820px) {
   .acte-bloc { grid-template-columns: 1fr; }
 }
+
+/* ---- 4 décembre : corrections de retour terrain ------------------------- */
+
+/* Cibles du bloc « à qui ça s'adresse » : une par ligne, aérées. */
+.quoi-liste { margin: .2rem 0 0; padding-left: 1.1rem; display: grid; gap: .7rem; }
+.quoi-liste li { color: var(--doux); line-height: 1.6; font-size: .95rem; }
+.quoi-liste li::marker { color: var(--or, #d4af37); }
+
+/* La carte « objectif premier » porte le propos personnel : liseré or. */
+.quoi-objectif { border-color: rgba(212, 175, 55, .48); }
+html[data-theme="clair"] .quoi-objectif { border-color: #d9c07a; background: #fffdf6; }
+
+/* Actes : les cadres d'une même rangée prennent la même hauteur, et leur
+   contenu se centre verticalement — sinon une carte à deux lignes de titre
+   décalait visuellement sa voisine d'une ligne. */
+.acte-bloc { align-items: stretch !important; }
+.acte-bloc > details {
+  display: flex; flex-direction: column; justify-content: center;
+  height: 100%; min-height: 4.1rem;
+}
+.acte-bloc > details > summary { align-items: center; }

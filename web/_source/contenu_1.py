@@ -89,17 +89,21 @@ ACCUEIL = {
                          "Welcome to the adventure!",
                          "Bem-vindo à aventura!",
                          "欢迎来到这场冒险！"),
-    "index.ligne_1": T("De l'étincelle", "From the spark", "Da faísca", "从火花"),
-    "index.ligne_2": T("à", "to", "ao", "到"),
-    "index.ligne_3": T("l'impulsion", "the impulse", "impulso", "冲动"),
+    "index.ligne_1": T("Un exosquelette", "An exoskeleton", "Um exoesqueleto", "外骨骼"),
+    
+    "index.ligne_2": T("pour remarcher", "to walk again", "para voltar a andar", "重新行走"),
+    
+    "index.ligne_3": T("", "", "", ""),
+    
     "index.titre_1": T("De l'étincelle à l'impulsion",
                        "From the spark to the impulse",
                        "Da faísca ao impulso",
                        "从火花到冲动"),
-    "index.titre_2": T("un exosquelette pour l'avenir",
-                       "an exoskeleton for the future",
-                       "um exoesqueleto para o futuro",
-                       "一台面向未来的外骨骼"),
+    "index.titre_2": T("De l'étincelle à l'impulsion — recherche ouverte, Macaíba, Brésil",
+                         "From the spark to the impulse — open research, Macaíba, Brazil",
+                         "Da faísca ao impulso — pesquisa aberta, Macaíba, Brasil",
+                         "从火花到冲动——开放研究，巴西 Macaíba"),
+    
     "index.quoi": T("Exosquelette de rééducation pour une lésion médullaire C6-C7 incomplète.",
                     "A rehabilitation exoskeleton for an incomplete C6-C7 spinal cord injury.",
                     "Exoesqueleto de reabilitação para uma lesão medular C6-C7 incompleta.",
@@ -125,15 +129,13 @@ ACCUEIL = {
                     "开启体验并聆听 Luna"),
     "index.cta2": T("Lire le manifeste", "Read the manifesto", "Ler o manifesto", "阅读宣言"),
 
-    "index.titre": T("De l'étincelle à l'impulsion",
-                     "From the spark to the impulse",
-                     "Da faísca ao impulso",
-                     "从火花到冲动"),
-    "index.lead": T("Une lésion C6-C7 incomplète n'efface pas tout : l'ordre de mouvement part encore, et l'influx se fait sentir. Ce projet est né d'une image vue à la télévision, et il avance depuis, un composant à la fois.",
-                    "An incomplete C6-C7 injury does not erase everything: the command to move still leaves, and the impulse can be felt. This project was born from an image seen on television, and it has been moving forward ever since, one component at a time.",
-                    "Uma lesão C6-C7 incompleta não apaga tudo: a ordem de movimento ainda parte, e o impulso é sentido. Este projeto nasceu de uma imagem vista na televisão e avança desde então, um componente por vez.",
-                    "不完全的 C6-C7 损伤并没有抹去一切：运动的指令依然发出，冲动依然能被感知。这个项目诞生于电视上看到的一个画面，并从此一步步向前。"),
-
+    "index.titre": T("Le carnet de bord, ouvert", "The logbook, open", "O caderno de bordo, aberto", "公开的研发日志"),
+    
+    "index.lead": T("R'ExoIA est une recherche ouverte : un exosquelette de rééducation piloté par les signaux du corps. On publie les plans, les mesures et les échecs — pour que d'autres puissent refaire le chemin.",
+                      "R'ExoIA is open research: a rehabilitation exoskeleton driven by the body's own signals. We publish the plans, the measurements and the failures — so others can walk the same road.",
+                      "R'ExoIA é uma pesquisa aberta: um exoesqueleto de reabilitação pilotado pelos sinais do corpo. Publicamos os planos, as medições e os fracassos — para que outros possam refazer o caminho.",
+                      "R'ExoIA 是一项开放研究：由身体自身信号驱动的康复外骨骼。我们公开图纸、测量与失败——让其他人能重走这条路。"),
+    
     "index.reboot_titre": T("2006 — le nouveau départ", "2006 — a new start",
                             "2006 — o recomeço", "2006 — 重新出发"),
     "index.reboot_txt": T("Un accident. Une vie s'arrête, une autre commence. Huit ans plus tard, une image vue à la télévision lui donnera sa direction.",
@@ -190,10 +192,11 @@ ACCUEIL.update({
                       "这是什么、写给谁、为何彼此相连"),
     "index.quoi_1_l": T("Ce qu'est ce site", "What this site is", "O que é este site", "这个网站是什么"),
     "index.quoi_1_p": T(
-        "Le carnet de bord ouvert d'un prototype d'exosquelette de rééducation piloté par IA — capteurs musculaires (sEMG) et électrostimulation (FES) sous 20 ms — conçu en expédition R&D au Brésil, à Macaíba.",
-        "The open logbook of an AI-piloted rehabilitation exoskeleton prototype — muscle sensors (sEMG) and electrical stimulation (FES) under 20 ms — designed on an R&D expedition in Brazil, in Macaíba.",
-        "O caderno de bordo aberto de um protótipo de exosqueleto de reabilitação pilotado por IA — sensores musculares (sEMG) e eletroestimulação (FES) em menos de 20 ms — concebido em expedição de P&D no Brasil, em Macaíba.",
-        "一个由 AI 驱动的康复外骨骼原型机的公开研发日志——肌电传感器（sEMG）与电刺激（FES），响应低于 20 毫秒——在巴西 Macaíba 的研发考察中设计。"),
+        "Le carnet de bord ouvert d'un prototype d'exosquelette de rééducation piloté par IA — capteurs musculaires (sEMG) et électrostimulation (FES) sous 20 ms. Le développement se fait sur le terrain : trois mois à Macaíba, au Brésil, à dix minutes de l'Institut du Dr Miguel Nicolelis.",
+        "The open logbook of an AI-piloted rehabilitation exoskeleton prototype — muscle sensors (sEMG) and electrical stimulation (FES) under 20 ms. The work happens in the field: three months in Macaíba, Brazil, ten minutes from Dr Miguel Nicolelis's institute.",
+        "O caderno de bordo aberto de um protótipo de exosqueleto de reabilitação pilotado por IA — sensores musculares (sEMG) e eletroestimulação (FES) em menos de 20 ms. O desenvolvimento é feito em campo: três meses em Macaíba, no Brasil, a dez minutos do Instituto do Dr. Miguel Nicolelis.",
+        "一个由 AI 驱动的康复外骨骼原型机的公开研发日志——肌电传感器（sEMG）与电刺激（FES），响应低于 20 毫秒。开发在实地进行：在巴西 Macaíba 驻留三个月，距 Miguel Nicolelis 博士研究所十分钟。"),
+    
     "index.quoi_2_l": T("À qui il s'adresse", "Who it is for", "A quem se dirige", "写给谁"),
     "index.quoi_2_p": T(
         "Aux chercheurs et ingénieurs qui veulent tester et contribuer aux plans ouverts ; aux personnes touchées par une lésion médullaire ; à tous ceux qui veulent soutenir une technologie accessible.",
@@ -202,10 +205,11 @@ ACCUEIL.update({
         "面向希望测试并参与开放图纸的研究者与工程师；面向脊髓损伤者；面向所有愿意支持可负担技术的人。"),
     "index.quoi_3_l": T("Pourquoi tout est lié", "Why it all connects", "Por que tudo está ligado", "为何彼此相连"),
     "index.quoi_3_p": T(
-        "De mon enfance en Guyane dans l'éducation spécialisée à mon accident en 2006 (tétraplégie C6-C7), j'ai appris que la technologie n'a de valeur que si elle rend l'autonomie là où il n'y a pas d'infrastructures lourdes — de mon propre corps jusqu'au projet social à Madagascar, l'Îlot Intégré.",
-        "From my childhood in French Guiana around special education to my accident in 2006 (C6-C7 tetraplegia), I learned that technology only matters if it restores autonomy where there is no heavy infrastructure — from my own body all the way to the social project in Madagascar, the Îlot Intégré.",
-        "Da minha infância na Guiana Francesa, na educação especial, ao meu acidente em 2006 (tetraplegia C6-C7), aprendi que a tecnologia só tem valor se devolve autonomia onde não há infraestruturas pesadas — do meu próprio corpo até ao projeto social em Madagáscar, o Îlot Intégré.",
-        "从我在法属圭亚那特殊教育环境中的童年，到 2006 年的事故（C6-C7 四肢瘫），我明白：技术只有在缺乏重型基础设施的地方带来自主，才有价值——从我的身体，一直到马达加斯加的社会项目 Îlot Intégré。"),
+        "Le lien avec la Guyane n'est pas celui d'un élève : ma mère y était enseignante spécialisée. C'est elle qui m'a transmis une culture de l'autonomie pragmatique — faire par soi-même, avec ce qu'il y a, là où il n'y a rien.",
+        "The link with French Guiana is not that of a pupil: my mother was a special-education teacher there. She is the one who passed on a culture of pragmatic autonomy — doing it yourself, with what you have, where there is nothing.",
+        "O vínculo com a Guiana não é o de um aluno: minha mãe era professora de educação especial lá. Foi ela que me transmitiu uma cultura de autonomia pragmática — fazer por si mesmo, com o que existe, onde não há nada.",
+        "我与圭亚那的联系并非来自学生身份：我的母亲在那里是特殊教育教师。正是她传给我一种务实的自主文化——靠自己、用手边的东西，在什么都没有的地方做出来。"),
+    
     "index.quoi_lien": T("Lire le parcours complet", "Read the full story", "Ler o percurso completo", "阅读完整历程"),
     "index.acte1_t": T("Acte I — L'Architecte & la cause", "Act I — The Architect & the cause",
                        "Ato I — O Arquiteto e a causa", "第一幕——建筑师与初心"),
@@ -234,4 +238,26 @@ ACCUEIL.update({
         "Open plans, kinematics and design choices, published to be challenged.",
         "Planos abertos, cinemática e escolhas de projeto, publicados para serem contestados.",
         "公开的图纸、运动学与设计取舍，供人质疑。"),
+})
+
+# Compléments du bloc « Quoi / Pour qui / Pourquoi » (4 décembre)
+ACCUEIL.update({
+    "index.quoi_2_a": T("Aux chercheurs et ingénieurs, pour tester et contribuer aux plans ouverts.",
+                        "Researchers and engineers, to test and contribute to the open plans.",
+                        "A investigadores e engenheiros, para testar e contribuir com os planos abertos.",
+                        "面向研究者与工程师，测试并参与开放图纸。"),
+    "index.quoi_2_b": T("Aux personnes touchées par une lésion médullaire, et à leurs proches.",
+                        "People affected by a spinal cord injury, and their families.",
+                        "Às pessoas afetadas por lesão medular e aos seus familiares.",
+                        "面向脊髓损伤者及其家人。"),
+    "index.quoi_2_c": T("À tous ceux qui veulent soutenir une technologie accessible et réplicable.",
+                        "Everyone who wants to support accessible, replicable technology.",
+                        "A todos os que querem apoiar tecnologia acessível e replicável.",
+                        "面向所有愿意支持可及、可复制技术的人。"),
+    "index.quoi_4_l": T("Mon objectif premier", "My first objective", "O meu primeiro objetivo", "我的首要目标"),
+    "index.quoi_4_p": T(
+        "Remarcher grâce à cet exosquelette. Je suis mon propre cobaye : je teste sur moi, je mesure, je publie — pour que la solution reste open source et réplicable, notamment pour l'Îlot Intégré à Madagascar.",
+        "To walk again with this exoskeleton. I am my own test subject: I test on myself, I measure, I publish — so the solution stays open source and replicable, notably for the Îlot Intégré in Madagascar.",
+        "Voltar a andar com este exoesqueleto. Sou o meu próprio cobaya: testo em mim, meço, publico — para que a solução continue open source e replicável, nomeadamente para o Îlot Intégré em Madagáscar.",
+        "靠这副外骨骼重新行走。我是自己的受试者：在自己身上试验、测量、公开——让方案保持开源可复制，尤其是用于马达加斯加的 Îlot Intégré。"),
 })
