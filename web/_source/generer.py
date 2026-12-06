@@ -39,6 +39,11 @@ INDEXATION = True
 #: indexer workers.dev.
 SITE_URL = "https://rexoia.org"
 
+#: Jeton de vérification Google Search Console (fourni par Anton le 5 décembre).
+#: Il prouve à Google que nous contrôlons le domaine — sans lui, pas de sitemap
+#: ni d'inspection d'URL dans la console.
+GOOGLE_VERIF = "AvWQUGPi87AVMatkCNO-wkn7MnaHYBqRoWxTJFS_KZg="
+
 #: incrémenté à chaque génération — sert de cache-buster
 VERSION = time.strftime("%Y%m%d%H%M")
 
@@ -325,7 +330,8 @@ def tete(titre: str, description: str, css_page: str = "", canonique: str = "") 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{titre} — R'ExoIA</title>
-<meta name="description" content="{description}" />{robots}{social}
+<meta name="description" content="{description}" />{robots}
+<meta name="google-site-verification" content="{GOOGLE_VERIF}" />{social}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Bricolage+Grotesque:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
