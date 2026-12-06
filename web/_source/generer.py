@@ -42,7 +42,7 @@ SITE_URL = "https://rexoia.org"
 #: Jeton de vérification Google Search Console (fourni par Anton le 5 décembre).
 #: Il prouve à Google que nous contrôlons le domaine — sans lui, pas de sitemap
 #: ni d'inspection d'URL dans la console.
-GOOGLE_VERIF = "AvWQUGPi87AVMatkCNO-wkn7MnaHYBqRoWxTJFS_KZg="
+GOOGLE_VERIF = "AvWQUGPi87AVMatkCNO-wkn7MnaHYBqRoWxTJFS_KZg"
 
 #: incrémenté à chaque génération — sert de cache-buster
 VERSION = time.strftime("%Y%m%d%H%M")
@@ -1916,6 +1916,13 @@ def nettoyer_html(html: str) -> str:
     """
     html = re.sub(r"<(meta|link|img|br|source|input)((?:[^>])*?)\s*/>", r"<\1\2>", html)
     html = re.sub(r"&(?!(?:[a-zA-Z][a-zA-Z0-9]{1,10}|#\d{1,6}|#x[0-9a-fA-F]{1,6});)", "&amp;", html)
+    # La balise de vérification Google est fournie avec sa barre oblique finale.
+    # Le nettoyage ci-dessus la retire ; on la remet à l'identique, pour cette
+    # balise uniquement — c'est la chaîne que Google doit retrouver telle quelle.
+    html = html.replace(
+        f'<meta name="google-site-verification" content="{GOOGLE_VERIF}">',
+        f'<meta name="google-site-verification" content="{GOOGLE_VERIF}" />')
+
     # Les deux imports de modules vivent dans des blocs qui ne sont pas des
     # f-strings : le numéro de version y restait écrit « {VERSION} », donc le
     # navigateur demandait « hero3d.js?v={VERSION} » et récoltait un 404.
