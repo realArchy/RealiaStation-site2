@@ -44,14 +44,20 @@ NAV = {
     "menu.services": T("Services & boutique", "Services & shop", "Serviços e loja", "服务与商店"),
     "menu.reexp":   T("Réexpédition DOM-TOM", "Overseas forwarding", "Reexpedição ultramarina", "海外属地转运"),
     "index.etape_cta": T("Explorer cette étape", "Explore this step", "Explorar esta etapa", "探索这一步"),
-    "index.fin_lead": T("Ko-fi, Tipeee et GitHub Sponsors ouvrent le 5 décembre. D'ici là, demandez à être prévenu : un message suffit, nous écrivons le jour de l'ouverture.",
-                        "Ko-fi, Tipeee and GitHub Sponsors open on 5 December. Until then, ask to be notified: one message is enough, we write on opening day.",
-                        "Ko-fi, Tipeee e GitHub Sponsors abrem a 5 de dezembro. Até lá, peça para ser avisado: uma mensagem basta, escrevemos no dia da abertura.",
-                        "Ko-fi、Tipeee 与 GitHub Sponsors 将于 12 月 5 日开放。在此之前，您可以留言订阅通知，开放当天我们会写信告诉您。"),
-    "index.fin_cta": T("Être prévenu de l'ouverture", "Get notified when it opens",
-                       "Quero ser avisado", "开放时通知我"),
-    "index.fin_liste": T("Voir ce qu'il reste à financer", "See what is still to fund",
-                         "Ver o que falta financiar", "查看还缺什么"),
+    "index.fin_lead": T(
+        "Ko-fi est ouvert : vous pouvez soutenir R'ExoIA dès maintenant. "
+        "Notre collectif Open Collective est ouvert aussi, pour les contributions régulières et les dépenses publiées.",
+        "Ko-fi is open: you can support R'ExoIA right now. "
+        "Our Open Collective is open too, for recurring contributions and published expenses.",
+        "O Ko-fi está aberto: pode apoiar o R'ExoIA desde já. "
+        "O nosso coletivo Open Collective também está aberto, para contribuições regulares e despesas publicadas.",
+        "Ko-fi 已开放：您现在就可以支持 R'ExoIA。"
+        "我们的 Open Collective 也已开放，适合定期捐助，账目公开。"),
+    
+    "index.fin_cta": T("Soutenir sur Ko-fi", "Support on Ko-fi", "Apoiar no Ko-fi", "在 Ko-fi 上支持"),
+    
+    "index.fin_liste": T("Voir ce qu'il reste à financer", "See what is still to fund", "Ver o que falta financiar", "查看尚缺的资金"),
+    
     "commun.soutenir": T("Soutenir", "Support", "Apoiar", "支持"),
     "commun.reperes":  T("Repères", "Markers", "Marcadores", "要点"),
     "commun.retour":   T("← Accueil", "← Home", "← Início", "← 首页"),

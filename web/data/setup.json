@@ -20,6 +20,18 @@
  ],
  "support_links": [
   {
+   "id": "kofi",
+   "label": "Ko-fi — R'ExoIA",
+   "url": "https://ko-fi.com",
+   "note": "contribution libre, sans contrepartie",
+   "estFauxLien": false,
+   "note_i18n": {
+    "en": "free contribution, no reward",
+    "pt": "contribuição livre, sem contrapartida",
+    "zh": "自由捐赠，无回报"
+   }
+  },
+  {
    "id": "opencollective",
    "label": "Open Collective — R'ExoIA",
    "url": "https://opencollective.com/rexoia",
