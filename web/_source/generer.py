@@ -635,7 +635,7 @@ def page_index() -> str:
       <h2 data-t="commun.soutenir">{t('commun.soutenir')}</h2>
       <p class="lead" style="margin:1rem auto 0" data-t="index.fin_lead">{t('index.fin_lead')}</p>
       <div style="display:flex; flex-wrap:wrap; gap:.8rem; justify-content:center; margin-top:1.8rem">
-        <a href="https://ko-fi.com" target="_blank" rel="noopener"
+        <a href="https://ko-fi.com/rexoia" target="_blank" rel="noopener"
            class="bouton" data-t="index.fin_cta">{t('index.fin_cta')}</a>
         <a href="https://opencollective.com/rexoia" target="_blank" rel="noopener"
            class="bouton-fantome">Open Collective</a>
