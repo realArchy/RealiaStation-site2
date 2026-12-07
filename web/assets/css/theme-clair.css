@@ -448,3 +448,10 @@ html[data-theme="clair"] .soutien-grille > a {
   box-shadow: 0 6px 18px rgba(70, 50, 120, .06);
 }
 html[data-theme="clair"] .soutien-grille > a span { color: #3b3548; }
+html[data-theme="clair"] .merci-carte {
+  background: #fff; border-color: #e0d9f0;
+  box-shadow: 0 6px 18px rgba(70, 50, 120, .06);
+}
+html[data-theme="clair"] .merci-texte,
+html[data-theme="clair"] .merci-fin { color: #3b3548; }
+html[data-theme="clair"] .merci-role { color: #7a5c0e; }

@@ -19,7 +19,7 @@ import time
 RACINE = pathlib.Path(__file__).resolve().parent.parent  # …/web
 sys.path.insert(0, str(RACINE / "_source"))
 
-from contenu_1 import ACCUEIL, NAV, ORIENT  # noqa: E402
+from contenu_1 import ACCUEIL, NAV, ORIENT, MERCI_MEMBRES  # noqa: E402
 from contenu_affil import AFFIL  # noqa: E402
 from contenu_2 import PAGES  # noqa: E402
 from contenu_3 import BLUEPRINT  # noqa: E402
@@ -2037,20 +2037,30 @@ def page_plan() -> str:
 
 
 def page_merci() -> str:
-    """Remerciements (7 décembre) : demandés en relecture, « j'attends encore
-    cette page de remerciements ». Aucun nom n'est ajouté sans accord."""
+    """Remerciements : un mur de noms, alimenté par MERCI_MEMBRES.
+
+    Ajouter une personne = une ligne dans contenu_1.MERCI_MEMBRES (nom, clé du
+    rôle, clé du texte, lien). Aucun nom n'est cité sans accord, et la page dit
+    elle-même qu'elle reste ouverte.
+    """
+    cartes = []
+    for nom, cle_role, cle_texte, lien in MERCI_MEMBRES:
+        titre = f'<a href="{lien}">{e(nom)}</a>' if lien else e(nom)
+        cartes.append(f"""      <article class="merci-carte reveler">
+        <h2 class="merci-nom">{titre}</h2>
+        <p class="merci-role" data-t="{cle_role}">{t(cle_role)}</p>
+        <p class="merci-texte" data-t="{cle_texte}">{t(cle_texte)}</p>
+      </article>""")
     corps = f"""    <section class="section">
       <div class="section-titre reveler">
         <p class="etiq">Merci</p>
         <h1 data-t="merci.titre">{t('merci.titre')}</h1>
         <p class="lead" data-t="merci.lead">{t('merci.lead')}</p>
       </div>
-      <div class="verre-clair reveler merci-corps">
-        <p data-t="merci.p1">{t('merci.p1')}</p>
-        <p data-t="merci.p2">{t('merci.p2')}</p>
-        <p data-t="merci.p3">{t('merci.p3')}</p>
-        <p class="merci-fin" data-t="merci.fin">{t('merci.fin')}</p>
+      <div class="merci-mur">
+{chr(10).join(cartes)}
       </div>
+      <p class="merci-fin reveler" data-t="merci.fin">{t('merci.fin')}</p>
     </section>
 """
     return enveloppe("merci", corps, t("merci.titre"), t("merci.lead"))

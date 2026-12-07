@@ -417,3 +417,18 @@ ACCUEIL.update({
         "GitHub Sponsors: doação recorrente, sem taxa de plataforma — 100% vai para o projeto.",
         "GitHub Sponsors：定期捐赠，无平台手续费——100% 用于项目。"),
 })
+
+ACCUEIL.update({
+    "merci.r1": T("Relecture du site", "Site review", "Revisão do site", "网站审读"),
+    "merci.r2": T("Travaux fondateurs", "Foundational work", "Trabalhos fundadores", "奠基性工作"),
+    "merci.r3": T("Outils libres", "Free tools", "Ferramentas livres", "自由工具"),
+})
+
+#: Le mur des remerciements. Une ligne par personne ou par collectif cité :
+#: (nom, clé du rôle, clé du texte, lien facultatif). Ajouter un nom = ajouter
+#: une ligne ici — rien d'autre à toucher, la page se reconstruit seule.
+MERCI_MEMBRES = [
+    ("Marie-Luce", "merci.r1", "merci.p1", ""),
+    ("Miguel Nicolelis & Grégoire Courtine", "merci.r2", "merci.p2", ""),
+    ("llama.cpp · Qwen · three.js · Hermes Agent", "merci.r3", "merci.p3", ""),
+]
