@@ -440,3 +440,11 @@ html[data-theme="clair"] .plan-groupe {
 html[data-theme="clair"] .plan-groupe li { border-color: #ece7f7; }
 html[data-theme="clair"] .plan-aide,
 html[data-theme="clair"] .merci-fin { color: #3b3548; }
+html[data-theme="clair"] .mention-legale {
+  color: #3b3548; background: #fdfaf0; border-left-color: #d9c37a;
+}
+html[data-theme="clair"] .soutien-grille > a {
+  background: #fff; border-color: #e0d9f0; color: #191622;
+  box-shadow: 0 6px 18px rgba(70, 50, 120, .06);
+}
+html[data-theme="clair"] .soutien-grille > a span { color: #3b3548; }

@@ -282,7 +282,8 @@ def pied(extra: str = "") -> str:
       <a href="setup-wishlist.html" data-t="nav.wishlist">{t('nav.wishlist')}</a>
       <a href="boutique.html" data-t="nav.boutique">{t('nav.boutique')}</a>
       <a href="https://github.com/Realiastation/RealiaDevKit">GitHub</a>
-      <a href="affiliations.html" style="opacity:.55">Affiliations (Bêta)</a>
+      <a href="affiliations.html" style="opacity:.55">Affiliations</a>
+      <a href="https://github.com/sponsors/realArchy">GitHub Sponsors</a>
       <a href="plan-du-site.html" data-t="plan.titre">{t('plan.titre')}</a>
       <a href="remerciements.html" data-t="merci.titre">{t('merci.titre')}</a>
     </div>
@@ -1625,6 +1626,7 @@ def page_wishlist() -> str:
       <h2 data-t="wish.soutien_t">{t('wish.soutien_t')}</h2>
       <p class="objet" id="objet-retenu" aria-live="polite"></p>
       <div class="liens-soutien" id="liens-soutien"></div>
+      <p class="mention-legale" data-t="commun.sponsors_note">{t('commun.sponsors_note')}</p>
     </div>
   </section>
 
@@ -1636,6 +1638,7 @@ def page_wishlist() -> str:
       <p class="compte-besoins" id="compte-besoins"></p>
     </div>
     <div class="liste-besoins" id="liste-besoins" aria-live="polite"></div>
+    <p class="mention-legale" data-t="commun.amazon_mention">{t('commun.amazon_mention')}</p>
   </section>
 
   <section class="section" id="setup">
@@ -1701,6 +1704,7 @@ def page_boutique() -> str:
       <p class="lead" style="margin-top:1rem; max-width:64ch" data-t="boutique.b_part_d">{t('boutique.b_part_d')}</p>
     </div>
     <div class="grille-partenaires" id="grille-partenaires" aria-live="polite"></div>
+    <p class="mention-legale" data-t="commun.amazon_mention">{t('commun.amazon_mention')}</p>
   </section>
 
   <section class="section" id="catalogue" data-ancre="reexpedition">

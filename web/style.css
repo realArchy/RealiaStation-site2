@@ -1120,3 +1120,29 @@ main.enveloppe { padding-bottom: 6rem; }
   .enveloppe.interne > .section:first-child { padding-top: 0; }
   .enveloppe.interne > .section:first-child .section-titre { margin-top: 0; }
 }
+
+/* ---- mention légale d'affiliation (Amazon Partenaires) -------------------
+   Le contrat impose une mention lisible, pas une note de bas de page en 9 px. */
+.mention-legale {
+  margin: 1.1rem 0 0; padding: .7rem .9rem;
+  border-left: 2px solid rgba(212, 175, 55, .55);
+  border-radius: 0 10px 10px 0;
+  background: rgba(255, 255, 255, .03);
+  color: var(--doux); font-size: .84rem; line-height: 1.6;
+}
+
+/* ---- cartes de soutien (Ko-fi · GitHub Sponsors · Open Collective) ------- */
+.soutien-grille {
+  display: grid; gap: .9rem; margin-top: 1.2rem;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+.soutien-grille > a {
+  display: flex; flex-direction: column; gap: .35rem;
+  padding: 1.2rem 1.2rem; border-radius: 16px;
+  border: 1px solid rgba(139, 92, 246, .35);
+  background: rgba(255, 255, 255, .035);
+  text-decoration: none; color: var(--texte);
+}
+.soutien-grille > a:hover { border-color: rgba(212, 175, 55, .55); }
+.soutien-grille > a strong { font-size: 1rem; }
+.soutien-grille > a span { font-size: .78rem; color: var(--doux); line-height: 1.5; }

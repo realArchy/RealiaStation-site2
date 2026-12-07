@@ -1,6 +1,6 @@
 {
  "version": "2026-11-21",
- "note": "Données de démonstration. Les prix et liens d'affiliation seront remplacés par les vrais contrats.",
+ "note": "Programmes d'affiliation réels : Amazon Partenaires France (rexoia-21) actif. Les autres enseignes restent des exemples en attente de contrat.",
  "countries": [
   {
    "code": "FR",
@@ -80,6 +80,14 @@
    "pitch": {
     "fr": "Le plus large choix, livraison rapide",
     "en": "Widest choice, fast delivery"
+   },
+   "statut": "actif",
+   "programme": "Amazon Partenaires France",
+   "mention_legale": {
+    "fr": "En tant que Partenaire Amazon, R'ExoIA réalise un bénéfice sur les achats remplissant les conditions requises.",
+    "pt": "Como Associado da Amazon, o R'ExoIA recebe por compras qualificadas.",
+    "en": "As an Amazon Associate, R'ExoIA earns from qualifying purchases.",
+    "zh": "作为亚马逊联盟成员，R'ExoIA 从符合条件的购买中获得收益。"
    }
   },
   {

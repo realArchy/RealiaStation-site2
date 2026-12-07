@@ -398,3 +398,22 @@ ACCUEIL.update({
         "Esta página fica aberta: os nomes são acrescentados aos poucos, com o acordo das pessoas citadas.",
         "这一页保持开放：名字会陆续加入，并经被提及者同意。"),
 })
+
+# ---------------------------------------------------------------------------
+# 7 décembre — programmes d'affiliation réels (Amazon Partenaires rexoia-21,
+# GitHub Sponsors realArchy). Les mentions légales sont imposées par le
+# contrat Amazon : elles doivent rester mot pour mot.
+# ---------------------------------------------------------------------------
+ACCUEIL.update({
+    "commun.amazon_mention": T(
+        "En tant que Partenaire Amazon, R'ExoIA réalise un bénéfice sur les achats "
+        "remplissant les conditions requises.",
+        "As an Amazon Associate, R'ExoIA earns from qualifying purchases.",
+        "Como Associado da Amazon, o R'ExoIA recebe por compras qualificadas.",
+        "作为亚马逊联盟成员，R'ExoIA 从符合条件的购买中获得收益。"),
+    "commun.sponsors_note": T(
+        "GitHub Sponsors : don récurrent, sans frais de plateforme — 100 % reversé au projet.",
+        "GitHub Sponsors: recurring donation, no platform fee — 100% goes to the project.",
+        "GitHub Sponsors: doação recorrente, sem taxa de plataforma — 100% vai para o projeto.",
+        "GitHub Sponsors：定期捐赠，无平台手续费——100% 用于项目。"),
+})

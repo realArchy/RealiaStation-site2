@@ -237,6 +237,25 @@
       c.addEventListener('change', () => basculerComparaison(c.dataset.compare, c)));
   }
 
+  /* ---- lien affilié ------------------------------------------------------
+   Amazon n'accorde la commission que si l'étiquette voyage dans l'URL :
+   ?tag=rexoia-21 (ou &tag= si la requête existe déjà). On ne touche à aucun
+   autre paramètre, et on n'étiquette que les domaines Amazon — les autres
+   réseaux ont leurs propres conventions, non fournies à ce jour. */
+  const DOMAINES_AMAZON = /(^|\.)amazon\.[a-z.]+$/i;
+
+  function lienAffilie(url, pa) {
+    if (!url || url === '#') return '#';
+    const etiquette = pa && pa.tracking_tag;
+    if (!etiquette) return url;
+    let u;
+    try { u = new URL(url, location.href); } catch (e) { return url; }
+    if (!DOMAINES_AMAZON.test(u.hostname)) return url;
+    if (u.searchParams.has('tag')) return url;          // déjà étiqueté : on n'y touche pas
+    u.searchParams.set('tag', etiquette);
+    return u.toString();
+  }
+
   /* ---- tiroir des offres (comparateur par produit) ----------------------- */
   function ouvrirOffres(id) {
     const p = ETAT.products.find((x) => x.id === id);
@@ -253,7 +272,7 @@
           const numero = local && pa.local_info ? numeroDialable(pa.local_info.whatsapp) : '';
           const lien = numero
             ? `https://wa.me/${numero}`
-            : (o.url || pa.base_affiliate_url || '#');
+            : lienAffilie(o.url || pa.base_affiliate_url || '#', pa);
           const libelle = local ? M.whatsapp : `${M.voir} ${pa.name}`;
           return `<tr>
             <td class="marchand"><img src="${esc(pa.logo_url)}" alt="" width="28" height="28"> <span>${esc(pa.name)}</span></td>

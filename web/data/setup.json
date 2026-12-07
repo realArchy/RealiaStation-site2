@@ -32,6 +32,18 @@
    }
   },
   {
+   "id": "github-sponsors",
+   "label": "GitHub Sponsors — realArchy",
+   "url": "https://github.com/sponsors/realArchy",
+   "note": "don récurrent, sans frais de plateforme : 100 % reversé au projet",
+   "estFauxLien": false,
+   "note_i18n": {
+    "en": "recurring donation, no platform fee: 100% goes to the project",
+    "pt": "doação recorrente, sem taxa de plataforma: 100% vai para o projeto",
+    "zh": "定期捐赠，无平台手续费：100% 用于项目"
+   }
+  },
+  {
    "id": "opencollective",
    "label": "Open Collective — R'ExoIA",
    "url": "https://opencollective.com/rexoia",
@@ -54,7 +66,7 @@
    "image_url": "assets/setup/gpu.svg",
    "status": "Opérationnel",
    "affiliate_links": {
-    "FR": "https://www.amazon.fr/s?k=carte+graphique+16+go",
+    "FR": "https://www.amazon.fr/s?k=carte+graphique+16+go&tag=rexoia-21",
     "BR": "https://www.mercadolivre.com.br/",
     "GLOBAL": ""
    }
@@ -118,7 +130,7 @@
    "image_url": "assets/setup/multimetre.svg",
    "status": "Opérationnel",
    "affiliate_links": {
-    "FR": "https://www.amazon.fr/s?k=multimetre+numerique",
+    "FR": "https://www.amazon.fr/s?k=multimetre+numerique&tag=rexoia-21",
     "BR": "https://www.mercadolivre.com.br/",
     "GLOBAL": ""
    }
@@ -142,7 +154,7 @@
    "image_url": "assets/setup/imprimante.svg",
    "status": "Opérationnel",
    "affiliate_links": {
-    "FR": "https://www.amazon.fr/s?k=imprimante+3d+fdm",
+    "FR": "https://www.amazon.fr/s?k=imprimante+3d+fdm&tag=rexoia-21",
     "BR": "https://www.magazineluiza.com.br/",
     "GLOBAL": ""
    }
@@ -187,7 +199,7 @@
     "currency": "EUR"
    },
    "links": {
-    "FR": "https://www.amazon.fr/s?k=carte+graphique+16+go",
+    "FR": "https://www.amazon.fr/s?k=carte+graphique+16+go&tag=rexoia-21",
     "BR": "https://www.kabum.com.br/busca/placa-de-video",
     "GLOBAL": ""
    },
@@ -213,7 +225,7 @@
     "currency": "EUR"
    },
    "links": {
-    "FR": "https://www.amazon.fr/s?k=oscilloscope+100mhz",
+    "FR": "https://www.amazon.fr/s?k=oscilloscope+100mhz&tag=rexoia-21",
     "BR": "https://www.kabum.com.br/busca/osciloscopio",
     "GLOBAL": "https://www.aliexpress.com/"
    },
@@ -263,7 +275,7 @@
     "currency": "EUR"
    },
    "links": {
-    "FR": "https://www.amazon.fr/s?k=station+soudure+regulee",
+    "FR": "https://www.amazon.fr/s?k=station+soudure+regulee&tag=rexoia-21",
     "BR": "https://www.kabum.com.br/busca/estacao-de-solda",
     "GLOBAL": "https://www.aliexpress.com/"
    },
@@ -288,7 +300,7 @@
     "currency": "EUR"
    },
    "links": {
-    "FR": "https://www.amazon.fr/s?k=imprimante+3d+resine",
+    "FR": "https://www.amazon.fr/s?k=imprimante+3d+resine&tag=rexoia-21",
     "BR": "https://www.magazineluiza.com.br/",
     "GLOBAL": "https://www.aliexpress.com/"
    },
@@ -313,7 +325,7 @@
     "currency": "EUR"
    },
    "links": {
-    "FR": "https://www.amazon.fr/s?k=openbci+emg",
+    "FR": "https://www.amazon.fr/s?k=openbci+emg&tag=rexoia-21",
     "BR": "https://www.mercadolivre.com.br/",
     "GLOBAL": "https://www.dfrobot.com/"
    },
