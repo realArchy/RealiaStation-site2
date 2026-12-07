@@ -683,6 +683,8 @@ def page_index() -> str:
       <div style="display:flex; flex-wrap:wrap; gap:.8rem; justify-content:center; margin-top:1.8rem">
         <a href="https://ko-fi.com/rexoia" target="_blank" rel="noopener"
            class="bouton" data-t="index.fin_cta">{t('index.fin_cta')}</a>
+        <a href="https://github.com/sponsors/realArchy" target="_blank" rel="noopener"
+           class="bouton-fantome">GitHub Sponsors</a>
         <a href="https://opencollective.com/rexoia" target="_blank" rel="noopener"
            class="bouton-fantome">Open Collective</a>
         <a href="setup-wishlist.html" class="bouton-fantome" data-t="index.fin_liste">{t('index.fin_liste')}</a>
