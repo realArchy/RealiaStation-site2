@@ -49,6 +49,20 @@
   .avertissement { padding: 1.3rem 1.5rem; font-size: .85rem; line-height: 1.7; color: var(--doux); }
   .avertissement strong { color: var(--texte); }
 </style>
+<style>
+  /* Cette page a son propre en-tête (pas de burger) : l'en-tête est fixe, donc
+     le contenu doit commencer sous la barre. Mesuré : 173 px de barre sur mobile
+     quand les liens restaient affichés — le titre passait dessous. */
+  @media (max-width: 1079px) { .nav-liens { display: none; } }
+  @media (max-width: 780px) {
+    main.enveloppe { padding-top: 6.2rem; }
+    .nav { padding: .5rem .9rem; }
+    .nav .langues button { width: 30px; height: 30px; }
+    .nav > .bouton { padding: .4rem .8rem; font-size: .8rem; }
+  }
+  @media (min-width: 781px) and (max-width: 1079px) { main.enveloppe { padding-top: 5.6rem; } }
+  @media (min-width: 1080px) { main.enveloppe { padding-top: 3.2rem; } }
+</style>
 </head>
 <body data-page="2">
 
@@ -62,23 +76,29 @@
       <span class="marque-texte">R'<span>ExoIA</span></span>
     </a>
     <div class="nav-liens">
-      <a href="index.html">Accueil</a>
-      <a href="meta-projet-social.html">Projet social</a>
-      <a href="boutique.html">Boutique</a>
-      <a href="lunagalaxie.html">LunaGalaxie</a>
+      <a href="index.html" data-t="nav.accueil">Accueil</a>
+      <a href="meta-projet-social.html" data-t="nav.social">Projet social</a>
+      <a href="boutique.html" data-t="nav.boutique">Boutique</a>
+      <a href="lunagalaxie.html" data-t="nav.luna">LunaGalaxie</a>
     </div>
-    <a href="index.html#financer" class="bouton">Soutenir</a>
+    <div class="langues" role="group" aria-label="Langue">
+      <button type="button" data-lang="fr" aria-pressed="true" aria-label="Français" title="Français"><span class="drapeau">🇫🇷</span></button>
+      <button type="button" data-lang="pt" aria-pressed="false" aria-label="Português (Brasil)" title="Português (Brasil)"><span class="drapeau">🇧🇷</span></button>
+      <button type="button" data-lang="en" aria-pressed="false" aria-label="English" title="English"><span class="drapeau">🇬🇧</span></button>
+      <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文" title="中文"><span class="drapeau">🇨🇳</span></button>
+    </div>
+    <a href="index.html#financer" class="bouton" data-t="commun.soutenir">Soutenir</a>
   </nav>
 </header>
 
 <main class="enveloppe">
 
   <section class="section" style="padding-bottom:1.2rem">
-    <span class="chantier"><span class="point"></span>Fiches techniques</span>
+    <span class="chantier"><span class="point"></span><span data-t="aff.badge">Fiches techniques</span></span>
     <h1 style="margin:1.1rem 0 0; font-size:clamp(2.2rem,5.2vw,3.7rem)">
-      Le matériel, <span class="degrade-texte">fiche par fiche</span>
+      <span data-t="aff.h1a">Le matériel,</span> <span class="degrade-texte" data-t="aff.h1b">fiche par fiche</span>
     </h1>
-    <p class="lead" style="margin-top:1.3rem">
+    <p class="lead" style="margin-top:1.3rem" data-t="aff.lead">
       Cette page existe pour une raison précise : si quelqu'un veut reproduire le montage, il ne doit pas
       avoir à deviner quoi acheter. Chaque composant a son rôle, ses caractéristiques utiles et — dès
       qu'ils seront disponibles — son lien et sa fiche technique.
@@ -87,82 +107,82 @@
 
   <section style="padding-bottom:.5rem">
     <div class="verre avertissement">
-      <strong>Transparence sur les liens.</strong> Un seul programme d'affiliation est actif à ce jour :
-      Amazon Partenaires, sous l'étiquette <span class="mono">rexoia-21</span>. Quand un lien porte cette
-      étiquette, l'achat nous verse une commission — le prix payé ne change pas. Les autres enseignes
-      restent des exemples en attente de contrat : aucun lien affilié n'y est actif, et aucun ne le sera
-      sans mention explicite. Si un composant est remplacé par un meilleur, la fiche est mise à jour avec
-      la raison — pas discrètement remplacée.
+      <strong data-t="aff.tp_t">Transparence sur les liens.</strong>
+      <span data-t="aff.tp_p">Un seul programme d'affiliation est actif à ce jour : Amazon Partenaires,
+      sous l'étiquette rexoia-21. Quand un lien porte cette étiquette, l'achat nous verse une commission —
+      le prix payé ne change pas. Les autres enseignes restent des exemples en attente de contrat : aucun
+      lien affilié n'y est actif, et aucun ne le sera sans mention explicite. Si un composant est remplacé
+      par un meilleur, la fiche est mise à jour avec la raison — pas discrètement remplacée.</span>
     </div>
-    <p class="mention-legale">
+    <p class="mention-legale" data-t="commun.amazon_mention">
       En tant que Partenaire Amazon, R'ExoIA réalise un bénéfice sur les achats remplissant les conditions requises.
     </p>
   </section>
 
   <section class="section" style="padding-bottom:.5rem">
-    <h2 style="font-size:1.4rem; margin:0 0 .9rem">Soutenir sans rien acheter</h2>
+    <h2 style="font-size:1.4rem; margin:0 0 .9rem" data-t="aff.soutien_t">Soutenir sans rien acheter</h2>
     <div class="soutien-grille">
       <a class="verre fiche" href="https://ko-fi.com/rexoia" target="_blank" rel="noopener">
         <strong>Ko-fi</strong>
-        <span class="mono faible">contribution libre, sans contrepartie</span>
+        <span class="mono faible" data-t="aff.kofi_d">contribution libre, sans contrepartie</span>
       </a>
       <a class="verre fiche" href="https://github.com/sponsors/realArchy" target="_blank" rel="noopener">
         <strong>GitHub Sponsors — realArchy</strong>
-        <span class="mono faible">don récurrent, sans frais de plateforme : 100 % reversé au projet</span>
+        <span class="mono faible" data-t="aff.sponsors_d">don récurrent, sans frais de plateforme : 100 % reversé au projet</span>
       </a>
       <a class="verre fiche" href="https://opencollective.com/rexoia" target="_blank" rel="noopener">
         <strong>Open Collective</strong>
-        <span class="mono faible">contributions régulières, dépenses publiées</span>
+        <span class="mono faible" data-t="aff.oc_d">contributions régulières, dépenses publiées</span>
       </a>
     </div>
   </section>
 
   <!-- 01 -->
   <section class="section" style="padding-top:2.4rem; padding-bottom:0">
-    <p class="etiq">01 — Acquisition biologique</p>
-    <h2 style="font-size:1.6rem">Lire le signal</h2>
+    <p class="etiq" data-t="aff.s1">01 — Acquisition biologique</p>
+    <h2 style="font-size:1.6rem" data-t="aff.s1_t">Lire le signal</h2>
 
     <div class="grille-fiches">
 
       <article class="verre fiche">
         <div class="fiche-tete"><h3>Carte OpenBCI Cyton</h3><span class="role">EEG / EMG</span></div>
         <dl>
-          <dt>Rôle</dt><dd>Acquisition 8 canaux, référence du projet pour l'EEG et l'EMG de recherche.</dd>
-          <dt>Points clés</dt><dd>8 canaux (16 avec Daisy), 250 Hz à 16 kHz, SDK Python, communauté documentée.</dd>
-          <dt>Pourquoi elle</dt><dd>Signaux comparables à la littérature : sans ça, un résultat n'est pas discutable.</dd>
+          <dt data-t="aff.role">Rôle</dt><dd data-t="aff.f1_d1">Acquisition 8 canaux, référence du projet pour l'EEG et l'EMG de recherche.</dd>
+          <dt data-t="aff.points">Points clés</dt><dd data-t="aff.f1_d2">8 canaux (16 avec Daisy), 250 Hz à 16 kHz, SDK Python, communauté documentée.</dd>
+          <dt data-t="aff.f1_l3">Pourquoi elle</dt><dd data-t="aff.f1_d3">Signaux comparables à la littérature : sans ça, un résultat n'est pas discutable.</dd>
         </dl>
         <p class="fiche-pied">
           <span class="prix">≈ 620 €</span>
-          <a class="balise" href="boutique.html">Voir en boutique</a>
-          <a class="balise" href="#modele">Fiche technique</a>
+          <a class="balise" href="boutique.html" data-t="aff.voir">Voir en boutique</a>
+          <a class="balise" href="#modele" data-t="aff.fiche">Fiche technique</a>
         </p>
       </article>
 
       <article class="verre fiche">
         <div class="fiche-tete"><h3>MyoWare 2.0</h3><span class="role">EMG terrain</span></div>
         <dl>
-          <dt>Rôle</dt><dd>Capteur EMG prêt à l'emploi, pour tester en déplacement sans risquer la carte de labo.</dd>
-          <dt>Points clés</dt><dd>Sortie analogique et enveloppe, alimentation 3,3–5 V, électrodes jetables.</dd>
-          <dt>Limite assumée</dt><dd>Bruit plus élevé que l'ADS1299 : c'est un capteur de terrain, pas de mesure fine.</dd>
+          <dt data-t="aff.role">Rôle</dt><dd data-t="aff.f2_d1">Capteur EMG prêt à l'emploi, pour tester en déplacement sans risquer la carte de labo.</dd>
+          <dt data-t="aff.points">Points clés</dt><dd data-t="aff.f2_d2">Sortie analogique et enveloppe, alimentation 3,3–5 V, électrodes jetables.</dd>
+          <dt data-t="aff.f2_l3">Limite assumée</dt><dd data-t="aff.f2_d3">Bruit plus élevé que l'ADS1299 : c'est un capteur de terrain, pas de mesure fine.</dd>
         </dl>
         <p class="fiche-pied">
           <span class="prix">≈ 75 € / unité</span>
-          <a class="balise" href="boutique.html">Voir en boutique</a>
-          <a class="balise" href="#modele">Fiche technique</a>
+          <a class="balise" href="boutique.html" data-t="aff.voir">Voir en boutique</a>
+          <a class="balise" href="#modele" data-t="aff.fiche">Fiche technique</a>
         </p>
       </article>
 
       <article class="verre fiche">
         <div class="fiche-tete"><h3>ADS1299 (carte nue)</h3><span class="role">Banc</span></div>
         <dl>
-          <dt>Rôle</dt><dd>Étage d'entrée du banc : 8 canaux, faible bruit, gain programmable.</dd>
-          <dt>Points clés</dt><dd>24 bits, bruit de référence ~1 µV, interface SPI, alimentation isolée obligatoire.</dd>
-          <dt>À prévoir</dt><dd>Carte porteuse et isolation à concevoir : ce n'est pas un module plug-and-play.</dd>
+          <dt data-t="aff.role">Rôle</dt><dd data-t="aff.f3_d1">Étage d'entrée du banc : 8 canaux, faible bruit, gain programmable.</dd>
+          <dt data-t="aff.points">Points clés</dt><dd data-t="aff.f3_d2">24 bits, bruit de référence ~1 µV, interface SPI, alimentation isolée obligatoire.</dd>
+          <dt data-t="aff.f3_l3">À prévoir</dt><dd data-t="aff.f3_d3">Carte porteuse et isolation à concevoir : ce n'est pas un module plug-and-play.</dd>
         </dl>
         <p class="fiche-pied">
-          <span class="prix">à chiffrer</span>
-          <a class="balise" href="boutique.html">Voir en boutique</a>
-          <a class="balise" href="#modele">Fiche technique</a>
+          <span class="prix" data-t="aff.chiffrer">à chiffrer</span>
+          <a class="balise" href="boutique.html" data-t="aff.voir">Voir en boutique</a>
+          <a class="balise" href="#modele" data-t="aff.fiche">Fiche technique</a>
         </p>
       </article>
 
@@ -171,21 +191,21 @@
 
   <!-- 02 -->
   <section class="section" style="padding-top:2.4rem; padding-bottom:0">
-    <p class="etiq">02 — Stimulation</p>
-    <h2 style="font-size:1.6rem">Rendre l'assistance active</h2>
+    <p class="etiq" data-t="aff.s2">02 — Stimulation</p>
+    <h2 style="font-size:1.6rem" data-t="aff.s2_t">Rendre l'assistance active</h2>
 
     <div class="grille-fiches">
       <article class="verre fiche">
         <div class="fiche-tete"><h3>Module FES à courant constant</h3><span class="role">À sélectionner</span></div>
         <dl>
-          <dt>Rôle</dt><dd>Stimulation électrique fonctionnelle : contracter un muscle au bon moment.</dd>
-          <dt>Exigences</dt><dd>Isolation galvanique, limitation de courant matérielle, sortie d'horloge pour le blanking.</dd>
-          <dt>État</dt><dd>Aucun module retenu. C'est une décision de sécurité, pas un choix de confort.</dd>
+          <dt data-t="aff.role">Rôle</dt><dd data-t="aff.f4_d1">Stimulation électrique fonctionnelle : contracter un muscle au bon moment.</dd>
+          <dt>Exigences</dt><dd data-t="aff.f4_d2">Isolation galvanique, limitation de courant matérielle, sortie d'horloge pour le blanking.</dd>
+          <dt data-t="aff.f4_l3">État</dt><dd data-t="aff.f4_d3">Aucun module retenu. C'est une décision de sécurité, pas un choix de confort.</dd>
         </dl>
         <p class="fiche-pied">
-          <span class="prix">à chiffrer</span>
-          <a class="balise" href="boutique.html">Voir en boutique</a>
-          <a class="balise" href="#modele">Fiche technique</a>
+          <span class="prix" data-t="aff.chiffrer">à chiffrer</span>
+          <a class="balise" href="boutique.html" data-t="aff.voir">Voir en boutique</a>
+          <a class="balise" href="#modele" data-t="aff.fiche">Fiche technique</a>
         </p>
       </article>
     </div>
@@ -193,50 +213,50 @@
 
   <!-- 03 -->
   <section class="section" style="padding-top:2.4rem; padding-bottom:0">
-    <p class="etiq">03 — Surveillance</p>
-    <h2 style="font-size:1.6rem">Les capteurs qui arrêtent la machine</h2>
+    <p class="etiq" data-t="aff.s3">03 — Surveillance</p>
+    <h2 style="font-size:1.6rem" data-t="aff.s3_t">Les capteurs qui arrêtent la machine</h2>
 
     <div class="grille-fiches">
 
       <article class="verre fiche">
         <div class="fiche-tete"><h3>BNO085</h3><span class="role">IMU</span></div>
         <dl>
-          <dt>Rôle</dt><dd>Orientation du thorax et du bassin : inclinaison, détection de chute.</dd>
-          <dt>Points clés</dt><dd>Fusion embarquée (quaternion), 100 Hz, I²C/UART, sortie stable sans filtre maison.</dd>
-          <dt>Position</dt><dd>Un sur le thorax (T4), un sur le sacrum.</dd>
+          <dt data-t="aff.role">Rôle</dt><dd data-t="aff.f5_d1">Orientation du thorax et du bassin : inclinaison, détection de chute.</dd>
+          <dt data-t="aff.points">Points clés</dt><dd data-t="aff.f5_d2">Fusion embarquée (quaternion), 100 Hz, I²C/UART, sortie stable sans filtre maison.</dd>
+          <dt data-t="aff.f5_l3">Position</dt><dd data-t="aff.f5_d3">Un sur le thorax (T4), un sur le sacrum.</dd>
         </dl>
         <p class="fiche-pied">
           <span class="prix">≈ 25 € / unité</span>
-          <a class="balise" href="boutique.html">Voir en boutique</a>
-          <a class="balise" href="#modele">Fiche technique</a>
+          <a class="balise" href="boutique.html" data-t="aff.voir">Voir en boutique</a>
+          <a class="balise" href="#modele" data-t="aff.fiche">Fiche technique</a>
         </p>
       </article>
 
       <article class="verre fiche">
         <div class="fiche-tete"><h3>LD19 (LiDAR 2D)</h3><span class="role">Sol</span></div>
         <dl>
-          <dt>Rôle</dt><dd>Distance au sol et obstacle sur la trajectoire — le seuil de sécurité le plus simple à comprendre.</dd>
-          <dt>Points clés</dt><dd>360°, 0,02–12 m, 10 Hz, UART, monté à 200 mm du sol.</dd>
-          <dt>Limite</dt><dd>Aveugle sur les surfaces très absorbantes ou sous forte lumière directe.</dd>
+          <dt data-t="aff.role">Rôle</dt><dd data-t="aff.f6_d1">Distance au sol et obstacle sur la trajectoire — le seuil de sécurité le plus simple à comprendre.</dd>
+          <dt data-t="aff.points">Points clés</dt><dd data-t="aff.f6_d2">360°, 0,02–12 m, 10 Hz, UART, monté à 200 mm du sol.</dd>
+          <dt data-t="aff.f6_l3">Limite</dt><dd data-t="aff.f6_d3">Aveugle sur les surfaces très absorbantes ou sous forte lumière directe.</dd>
         </dl>
         <p class="fiche-pied">
           <span class="prix">≈ 70 €</span>
-          <a class="balise" href="boutique.html">Voir en boutique</a>
-          <a class="balise" href="#modele">Fiche technique</a>
+          <a class="balise" href="boutique.html" data-t="aff.voir">Voir en boutique</a>
+          <a class="balise" href="#modele" data-t="aff.fiche">Fiche technique</a>
         </p>
       </article>
 
       <article class="verre fiche">
         <div class="fiche-tete"><h3>RD-03D (radar 24 GHz)</h3><span class="role">Présence</span></div>
         <dl>
-          <dt>Rôle</dt><dd>Présence et vitesse radiale : détecter qu'il n'y a plus personne devant le portique.</dd>
-          <dt>Points clés</dt><dd>Insensible à la lumière et aux vêtements, portée de quelques mètres, sortie UART.</dd>
-          <dt>Complément</dt><dd>Ne remplace pas le LiDAR : l'un voit le sol, l'autre voit la personne.</dd>
+          <dt data-t="aff.role">Rôle</dt><dd data-t="aff.f7_d1">Présence et vitesse radiale : détecter qu'il n'y a plus personne devant le portique.</dd>
+          <dt data-t="aff.points">Points clés</dt><dd data-t="aff.f7_d2">Insensible à la lumière et aux vêtements, portée de quelques mètres, sortie UART.</dd>
+          <dt data-t="aff.f7_l3">Complément</dt><dd data-t="aff.f7_d3">Ne remplace pas le LiDAR : l'un voit le sol, l'autre voit la personne.</dd>
         </dl>
         <p class="fiche-pied">
           <span class="prix">≈ 20 €</span>
-          <a class="balise" href="boutique.html">Voir en boutique</a>
-          <a class="balise" href="#modele">Fiche technique</a>
+          <a class="balise" href="boutique.html" data-t="aff.voir">Voir en boutique</a>
+          <a class="balise" href="#modele" data-t="aff.fiche">Fiche technique</a>
         </p>
       </article>
 
@@ -245,36 +265,36 @@
 
   <!-- 04 -->
   <section class="section" style="padding-top:2.4rem">
-    <p class="etiq">04 — Poste nomade</p>
-    <h2 style="font-size:1.6rem">Travailler là où le terrain est</h2>
+    <p class="etiq" data-t="aff.s4">04 — Poste nomade</p>
+    <h2 style="font-size:1.6rem" data-t="aff.s4_t">Travailler là où le terrain est</h2>
 
     <div class="grille-fiches">
 
       <article class="verre fiche">
         <div class="fiche-tete"><h3>Dock Thunderbolt 3</h3><span class="role">Nomade</span></div>
         <dl>
-          <dt>Rôle</dt><dd>Transformer un portable en poste à trois écrans, avec alimentation et Ethernet.</dd>
-          <dt>Points clés</dt><dd>TB3/TB4, 2 sorties vidéo minimum, alimentation ≥ 85 W, Ethernet.</dd>
-          <dt>Pourquoi</dt><dd>La condition du travail de terrain : mêmes écrans, mêmes réflexes, n'importe où.</dd>
+          <dt data-t="aff.role">Rôle</dt><dd data-t="aff.f8_d1">Transformer un portable en poste à trois écrans, avec alimentation et Ethernet.</dd>
+          <dt data-t="aff.points">Points clés</dt><dd data-t="aff.f8_d2">TB3/TB4, 2 sorties vidéo minimum, alimentation ≥ 85 W, Ethernet.</dd>
+          <dt data-t="aff.f8_l3">Pourquoi</dt><dd data-t="aff.f8_d3">La condition du travail de terrain : mêmes écrans, mêmes réflexes, n'importe où.</dd>
         </dl>
         <p class="fiche-pied">
           <span class="prix">≈ 180 €</span>
-          <a class="balise" href="boutique.html">Voir en boutique</a>
-          <a class="balise" href="#modele">Fiche technique</a>
+          <a class="balise" href="boutique.html" data-t="aff.voir">Voir en boutique</a>
+          <a class="balise" href="#modele" data-t="aff.fiche">Fiche technique</a>
         </p>
       </article>
 
       <article class="verre fiche">
         <div class="fiche-tete"><h3>Écrans portables ×2</h3><span class="role">Nomade</span></div>
         <dl>
-          <dt>Rôle</dt><dd>Compléter l'écran du portable : code, courbes et documentation en même temps.</dd>
-          <dt>Points clés</dt><dd>15,6", alimentation USB-C, moins de 800 g, étui rigide.</dd>
-          <dt>Arbitrage</dt><dd>Deux petits écrans valent mieux qu'un grand quand il faut tout porter à une main.</dd>
+          <dt data-t="aff.role">Rôle</dt><dd data-t="aff.f9_d1">Compléter l'écran du portable : code, courbes et documentation en même temps.</dd>
+          <dt data-t="aff.points">Points clés</dt><dd data-t="aff.f9_d2">15,6", alimentation USB-C, moins de 800 g, étui rigide.</dd>
+          <dt data-t="aff.f9_l3">Arbitrage</dt><dd data-t="aff.f9_d3">Deux petits écrans valent mieux qu'un grand quand il faut tout porter à une main.</dd>
         </dl>
         <p class="fiche-pied">
           <span class="prix">≈ 160 € / unité</span>
-          <a class="balise" href="boutique.html">Voir en boutique</a>
-          <a class="balise" href="#modele">Fiche technique</a>
+          <a class="balise" href="boutique.html" data-t="aff.voir">Voir en boutique</a>
+          <a class="balise" href="#modele" data-t="aff.fiche">Fiche technique</a>
         </p>
       </article>
 
@@ -283,26 +303,26 @@
 
   <section class="section" style="padding-top:2.4rem">
     <div class="verre" style="padding:1.8rem">
-      <p class="etiq">Où en sont les fiches</p>
+      <p class="etiq" data-t="aff.ou_t">Où en sont les fiches</p>
         <p style="font-size:.84rem; line-height:1.7; color:var(--doux); margin:.4rem 0 0">
-          Les liens produits passent par la boutique ; les fiches techniques
+          <span data-t="aff.ou_p">Les liens produits passent par la boutique ; les fiches techniques
           détaillées sont en cours de rédaction. Cette page existe pour recueillir
           des retours d'usage : dis-nous ce qui manque, ce qui est clair et ce qui
-          ne l'est pas.
+          ne l'est pas.</span>
         </p>
     </div>
   </section>
 
   <section class="section" style="text-align:center; padding-top:1rem">
-    <a href="boutique.html" class="bouton">Aller à la boutique</a>
-    <a href="index.html#financer" class="bouton-fantome" style="margin-left:.6rem">Soutenir le projet</a>
+    <a href="boutique.html" class="bouton" data-t="aff.cta_boutique">Aller à la boutique</a>
+    <a href="index.html#financer" class="bouton-fantome" style="margin-left:.6rem" data-t="aff.cta_soutenir">Soutenir le projet</a>
   </section>
 
 </main>
 
 <footer class="pied">
   <div class="pied-corps">
-    <p style="margin:0"><strong style="color:var(--texte)">R'EXOIA</strong> — projet libre · prototype de recherche, non dispositif médical</p>
+    <p style="margin:0"><strong style="color:var(--texte)">R'EXOIA</strong> — <span data-t="commun.nonmed">projet libre · prototype de recherche, non dispositif médical</span></p>
     <div style="display:flex; gap:1.1rem; flex-wrap:wrap">
       <a href="meta-projet-social.html">Projet social</a>
       <a href="boutique.html">Boutique</a>
@@ -311,6 +331,8 @@
   </div>
 </footer>
 
+<script src="traductions.js" defer></script>
+<script src="i18n.js" defer></script>
 <script src="tiroir.js" defer></script>
 <script type="module" src="systeme.js"></script>
 <script>

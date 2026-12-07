@@ -20,6 +20,7 @@ RACINE = pathlib.Path(__file__).resolve().parent.parent  # …/web
 sys.path.insert(0, str(RACINE / "_source"))
 
 from contenu_1 import ACCUEIL, NAV, ORIENT  # noqa: E402
+from contenu_affil import AFFIL  # noqa: E402
 from contenu_2 import PAGES  # noqa: E402
 from contenu_3 import BLUEPRINT  # noqa: E402
 from contenu_4 import SOCIAL_PLUS  # noqa: E402
@@ -132,7 +133,7 @@ ORDRE = [
     ("merci", "remerciements.html", "luna-08-architecte"),
 ]
 
-TOUS = {**NAV, **ACCUEIL}
+TOUS = {**NAV, **ACCUEIL, **AFFIL}
 for _p in PAGES.values():
     for _k, _v in _p.items():
         if isinstance(_v, dict) and "fr" in _v:
