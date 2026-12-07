@@ -364,3 +364,79 @@ html[data-theme="clair"] .bouton-fantome {
   color: #4c1d95 !important;
   border: 1px solid #c9bce8 !important;
 }
+
+/* ============================================================================
+   07/12 — le halo néon n'a pas sa place sur le papier.
+   Mesuré en thème clair : text-shadow or 32 px + violet 92 px sur les h1 des
+   pages intérieures. Sur fond noir c'est une lueur, sur papier c'est de la
+   buée autour de chaque lettre — le titre paraît flou alors qu'il est net.
+   Ici : aucun halo, contraste franc. Le hero garde son affiche sombre, mais
+   reçoit une ombre courte et opaque au lieu du néon.
+   ========================================================================== */
+html[data-theme="clair"] h1,
+html[data-theme="clair"] h2,
+html[data-theme="clair"] h3,
+html[data-theme="clair"] .split-texte h1,
+html[data-theme="clair"] .chantier {
+  text-shadow: none !important;
+  animation: none !important;
+}
+html[data-theme="clair"] h1 { color: #14121c; }
+html[data-theme="clair"] h2,
+html[data-theme="clair"] h3 { color: #191622; }
+
+/* le hero reste sombre : l'ombre y sert la lisibilité, pas la décoration */
+html[data-theme="clair"] .hero h1 {
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .75) !important;
+  animation: none !important;
+}
+
+/* --- pastille lavande « bêta / gratuit / open source » --------------------
+   Le libellé était en #e9d5ff sur une pastille claire : illisible. */
+html[data-theme="clair"] .chantier.prod,
+html[data-theme="clair"] .chantier.beta,
+html[data-theme="clair"] .chantier.soon {
+  background: #efe9fb;
+  border-color: #cdbdf0;
+  color: #3f2a6d;
+  text-shadow: none;
+}
+html[data-theme="clair"] .chantier.prod { border-color: #d9c37a; color: #6b4a06; background: #fdf6e3; }
+
+/* --- le bouton WhatsApp ne mange plus la fin des textes -------------------
+   Il est en position fixe : on réserve le passage sous le dernier contenu
+   plutôt que d'espérer qu'il tombe dans un trou. */
+@media (max-width: 780px) {
+  .enveloppe,
+  .split,
+  .section:last-of-type { padding-bottom: 5.2rem; }
+  .pied { padding-bottom: 5.6rem; }
+  .cadre-neon,
+  .profondeur { margin-bottom: 3.4rem; }
+  .contact-flottant { width: 44px; height: 44px; bottom: 4.6rem; right: .8rem; }
+}
+
+/* --- schéma des trois cercles, version papier ----------------------------- */
+html[data-theme="clair"] .schema-noeud {
+  background: #ffffff; border-color: #e0d9f0;
+  box-shadow: 0 6px 18px rgba(70, 50, 120, .06);
+}
+html[data-theme="clair"] .schema-noeud p { color: #3b3548; }
+html[data-theme="clair"] .schema-noeud h3 { color: #191622; }
+html[data-theme="clair"] .schema-fleche { color: #7a5c0e; }
+html[data-theme="clair"] .schema-note { color: #3b3548; }
+html[data-theme="clair"] .actes-apercu a {
+  background: #fff; border-color: #e0d9f0; color: #191622;
+}
+html[data-theme="clair"] .actes-apercu a span { color: #6b4bbd; }
+html[data-theme="clair"] .actes-apercu a em { color: #7a5c0e; }
+html[data-theme="clair"] .acte-rang { color: #6b4bbd; }
+html[data-theme="clair"] .acte-phase { color: #7a5c0e; border-color: #d9c37a; }
+html[data-theme="clair"] .plan-groupe {
+  background: #fff; border-color: #e0d9f0;
+  box-shadow: 0 6px 18px rgba(70, 50, 120, .06);
+}
+html[data-theme="clair"] .plan-groupe li { border-color: #ece7f7; }
+html[data-theme="clair"] .plan-aide,
+html[data-theme="clair"] .merci-fin { color: #3b3548; }

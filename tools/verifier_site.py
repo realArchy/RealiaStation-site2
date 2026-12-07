@@ -45,7 +45,8 @@ INDEXATION = _indexation_ouverte()
 PAGES = ["index.html", "virtuel.html", "rexoia.html", "devkit.html", "realiastation.html",
          "lunagalaxie.html", "app.html", "meta-projet-social.html", "blueprint.html",
          "architecte.html", "avancement.html", "cabinet.html", "setup-wishlist.html",
-         "boutique.html", "affiliations.html"]
+         "boutique.html", "affiliations.html",
+         "plan-du-site.html", "remerciements.html"]
 
 
 def port_libre():

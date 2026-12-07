@@ -248,9 +248,14 @@ a  { color: var(--cyan); }
   font-size: clamp(2rem, 4.3vw, 3.7rem);
   font-weight: 800; letter-spacing: -.02em; line-height: 1.08;
   margin: 1rem 0 0; max-width: none;
+  /* deux lignes centrées : « Un exosquelette » / « pour remarcher ».
+     L'exosquelette reste le centre visuel, la seconde ligne est un appui. */
+  display: flex; flex-direction: column; align-items: center; gap: .06em;
+  text-align: center;
   text-shadow: 0 0 25px rgba(212, 175, 55, .6), 0 0 70px rgba(139, 92, 246, .28);
   animation: pulsationNeon 4.5s ease-in-out infinite;
 }
+.hero h1 > span { display: block; }
 @keyframes pulsationNeon {
   0%, 100% { text-shadow: 0 0 25px rgba(212, 175, 55, .55), 0 0 70px rgba(139, 92, 246, .22); }
   50%      { text-shadow: 0 0 38px rgba(212, 175, 55, .85), 0 0 110px rgba(139, 92, 246, .38); }
@@ -611,7 +616,9 @@ body.entree-bas, body.entree-haut { animation: fondu .2s ease both; }
   }
   .chantier { white-space: normal; align-items: flex-start; text-align: left; line-height: 1.5; }
   .hero { padding: 6.5rem 1rem 3rem; }
-  .hero h1 { font-size: clamp(2.3rem, 10.5vw, 3.2rem); }
+  /* deux lignes imposées : la taille doit laisser tenir « Un exosquelette »
+     entier dans la largeur utile, sinon le titre se casse en quatre. */
+  .hero h1 { font-size: clamp(1.62rem, 8.2vw, 2.2rem); }
   .hero-actions { gap: .6rem; }
   .split { padding: 3rem 0; gap: 1.6rem; }
 }
@@ -1016,4 +1023,100 @@ main.enveloppe { padding-bottom: 6rem; }
 @media (max-width: 1100px) {
   .barre-gauche { justify-content: center; }
   .barre-gauche .cta-rail { min-height: 44px; font-size: .68rem; }
+}
+
+/* ============================================================================
+   Schéma des trois cercles (7 décembre) — demande de relecture : « j'apprécierais
+   un schéma qui expliquerait le lien entre financement, projet social ».
+   Trois nœuds, deux flèches : sur une seule ligne en large, empilés en mobile.
+   ========================================================================== */
+.quoi-qui { grid-column: 1 / -1; }
+.schema-cercle .schema {
+  display: grid; grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: .9rem; align-items: stretch; margin-top: 2rem;
+}
+.schema-noeud {
+  padding: 1.4rem 1.2rem 1.3rem; border-radius: 16px;
+  border: 1px solid rgba(139, 92, 246, .35);
+  background: rgba(255, 255, 255, .03);
+}
+.schema-noeud h3 { margin: .25rem 0 .6rem; font-size: 1.02rem; }
+.schema-noeud p { margin: 0; font-size: .92rem; line-height: 1.65; color: var(--doux); }
+.schema-num {
+  font-family: 'JetBrains Mono', monospace; font-size: .7rem;
+  letter-spacing: .18em; color: var(--cyan);
+}
+.n2 .schema-num { color: #d4af37; }
+.n3 .schema-num { color: #ff007f; }
+.schema-fleche { display: flex; align-items: center; font-size: 1.5rem; color: rgba(212, 175, 55, .75); }
+.schema-note { margin-top: 1.6rem; text-align: center; color: var(--doux); font-size: .95rem; }
+@media (max-width: 860px) {
+  .schema-cercle .schema { grid-template-columns: 1fr; gap: .5rem; }
+  .schema-fleche { justify-content: center; transform: rotate(90deg); }
+}
+
+/* ---- les trois actes, visibles avant les accordéons --------------------- */
+.actes-apercu {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .7rem; margin: 1.6rem 0 1.2rem;
+}
+.actes-apercu a {
+  display: flex; flex-direction: column; gap: .15rem;
+  padding: .85rem 1rem; border-radius: 12px;
+  border: 1px solid rgba(139, 92, 246, .35);
+  background: rgba(255, 255, 255, .03);
+  text-decoration: none; color: var(--texte, #fff);
+}
+.actes-apercu a span {
+  font-family: 'JetBrains Mono', monospace; font-size: .66rem;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--cyan);
+}
+.actes-apercu a strong { font-size: .92rem; font-weight: 600; }
+.actes-apercu a em {
+  font-style: normal; font-size: .68rem; letter-spacing: .08em;
+  color: #d4af37;
+}
+.acte-rang {
+  display: inline-block; font-family: 'JetBrains Mono', monospace;
+  font-size: .64rem; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--cyan); margin-bottom: .2rem;
+}
+.acte-phase {
+  display: inline-block; margin: .35rem 0 0; padding: .14rem .55rem;
+  border-radius: 999px; font-size: .68rem; letter-spacing: .04em;
+  text-transform: none; font-family: inherit;
+  color: #d4af37; border: 1px solid rgba(212, 175, 55, .45);
+}
+@media (max-width: 640px) {
+  .actes-apercu { grid-template-columns: 1fr; }
+}
+
+/* ---- plan du site & remerciements (7 décembre) -------------------------- */
+.plan-grille {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem; margin-top: 2rem; align-items: start;
+}
+.plan-groupe {
+  padding: 1.3rem 1.2rem; border-radius: 16px;
+  border: 1px solid rgba(139, 92, 246, .32); background: rgba(255, 255, 255, .03);
+}
+.plan-groupe h2 { margin: 0 0 .8rem; font-size: 1rem; letter-spacing: .02em; }
+.plan-groupe ul { list-style: none; margin: 0; padding: 0; }
+.plan-groupe li { padding: .42rem 0; border-top: 1px solid rgba(139, 92, 246, .14); }
+.plan-groupe li:first-child { border-top: 0; }
+.plan-groupe a { text-decoration: none; font-size: .93rem; }
+.plan-aide { margin-top: 1.6rem; text-align: center; color: var(--doux); font-size: .9rem; }
+.merci-corps { max-width: 62ch; margin: 2rem auto 0; padding: 2rem 1.6rem; }
+.merci-corps p { margin: 0 0 1.1rem; line-height: 1.75; }
+.merci-fin { color: var(--doux); font-size: .9rem; border-top: 1px solid rgba(139, 92, 246, .2); padding-top: 1rem; }
+@media (max-width: 820px) { .plan-grille { grid-template-columns: 1fr; } }
+
+/* ---- pages intérieures : l'air du haut mangeait le premier écran --------
+   Mesuré à 390×844 : 144 px de padding sur <main> + 85 px sur la section =
+   229 px avant le titre, pour un en-tête de 65 px. Sur un téléphone, le titre
+   passait sous la ligne de flottaison. On garde l'air, on retire le gaspillage. */
+@media (max-width: 780px) {
+  .enveloppe.interne { padding-top: 4.6rem; }
+  .enveloppe.interne > .section:first-child { padding-top: 0; }
+  .enveloppe.interne > .section:first-child .section-titre { margin-top: 0; }
 }

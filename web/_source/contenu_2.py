@@ -80,9 +80,9 @@ PAGES["neuroexo"] = {
              "Brain: the intention. Muscle: the response. Exo-Robot: the assistance. And back to the brain, which learns. Every successful step strengthens the next one: that is how walking is retrained, step by step, session after session. And if the program stops, the machine freezes — safety does not depend on software.",
              "Cérebro: a intenção. Músculo: a resposta. Exorrobô: a assistência. E de volta ao cérebro, que aprende. Cada passo bem-sucedido fortalece o seguinte: é assim que se reeduca a marcha, passo a passo, sessão após sessão. E se o programa parar, a máquina congela — a segurança não depende do software.",
              "大脑：意图。肌肉：回应。外骨骼机器人：辅助。再回到大脑，它因此学习。每一步成功都会强化下一步：行走就是这样重新训练出来的，一步步，一次次训练。而程序一旦停止，机器就定住——安全不依赖软件。"),
-    "journal_titre": T("Le programme build-in-public", "The build-in-public programme",
+    "journal_titre": T("Le journal de bord public", "The build-in-public programme",
                         "O programa build-in-public", "公开构建计划"),
-    "journal_lead": T("Ce n'est pas un journal daté : c'est un programme de publication. Il ne démarre qu'une fois le matériel acquis — voir la wishlist. Aucune date n'est annoncée.",
+    "journal_lead": T("Ce n'est pas un journal daté : c'est un programme de publication. Il ne démarre qu'une fois le matériel acquis — voir mon équipement. Aucune date n'est annoncée.",
                        "This is not a dated log: it is a publishing programme. It only starts once the hardware is acquired — see the wishlist. No date is announced.",
                        "Não é um diário com datas: é um programa de publicação. Só começa quando o equipamento for adquirido — ver a lista de desejos. Nenhuma data é anunciada.",
                        "这不是一份带日期的日志，而是一项发布计划。它只在设备到位后启动 —— 见心愿单。目前不公布任何日期。"),
@@ -106,7 +106,7 @@ PAGES["neuroexo"] = {
 PAGES["devkit"] = {
     "cle": "devkit",
     "fichier": "devkit.html",
-    "badge": T("🧪 BÊTA — GRATUIT, OPEN SOURCE, SUR GITHUB",
+    "badge": T("🧪 BÊTA — GRATUIT, LIBRE, SUR GITHUB",
                "🧪 BETA — FREE, OPEN SOURCE, ON GITHUB",
                "🧪 BETA — GRATUITO, OPEN SOURCE, NO GITHUB",
                "🧪 测试版 —— 免费、开源、已上 GitHub"),
@@ -115,7 +115,7 @@ PAGES["devkit"] = {
                "RealiaDevKit — the first agent",
                "RealiaDevKit — o primeiro agente",
                "RealiaDevKit —— 第一位智能体"),
-    "lead": T("Le premier agent que l'Architecte a écrit, seul, pendant son apprentissage autodidacte. Il tourne sur sa propre machine, sans cloud, et c'est avec lui qu'est écrite RealiaStation. Gratuit, open source, disponible sur GitHub en version bêta.",
+    "lead": T("Le premier agent que l'Architecte a écrit, seul, pendant son apprentissage autodidacte. Il tourne sur sa propre machine, sans cloud, et c'est avec lui qu'est écrite RealiaStation. Gratuit, libre, disponible sur GitHub en version bêta.",
               "This is the first agent the Architect wrote, alone, during his self-taught years. It runs on his own machine, with no cloud, and RealiaStation is written with it. Free, open source, available on GitHub as a beta.",
               "É o primeiro agente que o Arquiteto escreveu, sozinho, durante a sua aprendizagem autodidata. Corre na sua própria máquina, sem nuvem, e é com ele que a RealiaStation é escrita. Gratuito, open source, disponível no GitHub em versão beta.",
               "这是建筑师在自学期间独自写出的第一位智能体。它运行在他自己的机器上，不用云，RealiaStation 就是用它写出来的。免费、开源，在 GitHub 上以测试版发布。"),
@@ -508,10 +508,30 @@ PAGES["archi"] = {
             "I consider that day a new birth. My youngest was only 8 months old: no question of spending three years shut in a rehabilitation centre away from him. After only 8 months, I left against medical advice to find him again and fight on my own.",
             "Considero esse dia um novo nascimento. Meu caçula tinha apenas 8 meses: nada de passar três anos fechado num centro de reabilitação longe dele. Depois de apenas 8 meses, saí contra o parecer médico para reencontrá-lo e lutar por mim mesmo.",
             "我把那一天当作新的诞生。小儿子当时才八个月：绝不可能在康复中心关上三年、离他那么远。仅八个月后，我违背医嘱出院，去到他身边，靠自己搏一把。"),
-    "p5": T("La vie a continué de me tester — j'ai perdu ma mère peu de temps après — mais j'ai avancé : pour mes 18 ans de handicap, j'avais regagné assez d'autonomie pour partir seul de la Guyane jusqu'à Madagascar, une terre qui m'a profondément marqué. Sept ans après l'accident, alors que mon fils approchait de ses 7 ans, j'ai pris la décision difficile de me séparer de sa mère : elle avait toujours été un soutien précieux, mais elle me couvait trop — je devais vivre seul pour conquérir ma pleine autonomie.",
-            "Life kept testing me — I lost my mother shortly after — but I moved forward: by my 18th year of disability I had regained enough autonomy to travel alone from Guiana to Madagascar, a land that marked me deeply. Seven years after the accident, as my son approached his 7th birthday, I took the difficult decision to separate from his mother: she had always been a precious support, but she sheltered me too much — I had to live alone to conquer full autonomy.",
-            "A vida continuou a me testar — perdi minha mãe pouco depois — mas avancei: aos 18 anos de deficiência, tinha autonomia suficiente para partir sozinho da Guiana até Madagascar, uma terra que me marcou profundamente. Sete anos após o acidente, quando meu filho se aproximava dos 7 anos, tomei a decisão difícil de me separar da mãe dele: ela sempre foi um apoio precioso, mas me protegia demais — eu precisava viver só para conquistar a autonomia plena.",
-            "生活继续考验我——不久后母亲去世——但我向前走：残疾第十八年，我已恢复到能独自从圭亚那前往马达加斯加，那片土地深深影响了我。事故七年后，儿子将满七岁时，我做出艰难决定，与他的母亲分开：她一直是珍贵的支撑，却把我护得太紧——我必须独居，才能夺回完整的自主。"),
+    "p5": T(
+        "La vie a continué de me tester — j'ai perdu ma mère peu de temps après — mais j'ai avancé : "
+        "pour mes 18 ans de handicap, j'avais regagné assez d'autonomie pour partir seul de la Guyane "
+        "jusqu'à Madagascar, une terre qui m'a profondément marqué. Sept ans après l'accident, alors que "
+        "mon fils approchait de ses 7 ans, j'ai pris la décision difficile de me séparer de sa mère. "
+        "Ma compagne d'alors me couvait trop, par amour, mais j'avais besoin de reprendre ma liberté. "
+        "Ce que je suis aujourd'hui : pleinement autonome dans mes choix et ma vie quotidienne, "
+        "malgré la tétraplégie.",
+        "Life kept testing me — I lost my mother shortly after — but I moved forward: by my 18th year of "
+        "disability I had regained enough autonomy to travel alone from Guiana to Madagascar, a land that "
+        "marked me deeply. Seven years after the accident, as my son approached his 7th birthday, I took the "
+        "difficult decision to separate from his mother. My partner at the time sheltered me too much, out of "
+        "love, but I needed to take back my freedom. What I am today: fully autonomous in my choices and my "
+        "daily life, despite tetraplegia.",
+        "A vida continuou a me testar — perdi minha mãe pouco depois — mas avancei: aos 18 anos de deficiência, "
+        "tinha autonomia suficiente para partir sozinho da Guiana até Madagascar, uma terra que me marcou "
+        "profundamente. Sete anos após o acidente, quando meu filho se aproximava dos 7 anos, tomei a decisão "
+        "difícil de me separar da mãe dele. Minha companheira de então me protegia demais, por amor, mas eu "
+        "precisava retomar minha liberdade. O que sou hoje: plenamente autônomo nas minhas escolhas e na minha "
+        "vida cotidiana, apesar da tetraplegia.",
+        "生活继续考验我——不久后母亲去世——但我向前走：残疾第十八年，我已恢复到能独自从圭亚那前往马达加斯加，"
+        "那片土地深深影响了我。事故七年后，儿子将满七岁时，我做出艰难决定，与他的母亲分开。"
+        "当时的伴侣出于爱把我护得太紧，但我需要重新拿回自由。如今：尽管四肢瘫痪，"
+        "我在自己的选择和日常生活中完全自主。"),
     "h3": T("3. L'étincelle de 2014 et le virage IA (2024 – 2026)", "3. The 2014 spark and the AI turn (2024–2026)", "3. A faísca de 2014 e a virada da IA (2024–2026)", "3. 2014 年的火花与人工智能转折（2024—2026）"),
     "p6": T("Un an après ce nouveau départ, je vois le coup d'envoi de la Coupe du monde au Brésil donné par un patient paraplégique grâce à l'exosquelette du Dr Miguel Nicolelis. L'idée de R'ExoIA naît ce jour-là. Pendant des années, elle mûrit tandis que je forme des jeunes à l'agriculture sur mon terrain en Guyane.",
             "A year after that new start, I see the World Cup in Brazil kicked off by a paraplegic patient thanks to Dr Miguel Nicolelis's exoskeleton. The idea of R'ExoIA is born that day. For years it matures while I train young people in farming on my land in Guiana.",
@@ -624,7 +644,7 @@ PAGES["cabinet"] = {
     "n1s": T("Cadrer avant de coder.", "Frame it before you code it.", "Enquadrar antes de programar.", "先界定，再写代码。"),
     "n1p": T("Cartographie de vos processus et des tâches réellement automatisables.|"
              "Architecture 100 % locale souveraine ou hybride à coût plafonné.|"
-             "Garde-fous humains et cahier des charges technique (Blueprint).",
+             "Garde-fous humains et cahier des charges technique (plans d'architecture).",
              "Mapping of your processes and of what can actually be automated.|"
              "Fully local sovereign architecture, or hybrid with a hard cost cap.|"
              "Human guardrails and a technical blueprint.",
@@ -639,7 +659,7 @@ PAGES["cabinet"] = {
              "Your agent factory, assembled, tested, documented.",
              "A sua fábrica de agentes, montada, testada, documentada.",
              "您的智能体工厂：组装、测试、文档齐备。"),
-    "n2p": T("Déploiement de harnais open source éprouvés, adaptés à votre secteur.|Compétences métiers sur mesure, connecteurs internes, tableaux de bord.|Formation de vos équipes à la prise en main et au pilotage.",
+    "n2p": T("Déploiement de harnais libres éprouvés, adaptés à votre secteur.|Compétences métiers sur mesure, connecteurs internes, tableaux de bord.|Formation de vos équipes à la prise en main et au pilotage.",
              "Deployment of proven open-source harnesses, tailored to your sector.|Custom business skills, internal connectors, supervision dashboards.|Training for your teams on running and steering the agents.",
              "Implementação de harnesses open source comprovados, adaptados ao seu setor.|Competências de negócio à medida, conectores internos, painéis de supervisão.|Formação das suas equipas na utilização e no controlo.",
              "部署经过验证的开源框架，适配您的行业。|定制业务技能、内部连接器、监督看板。|培训团队上手与日常驾驶。"),
@@ -825,7 +845,7 @@ PAGES["cabinet"] = {
 PAGES["wish"] = {
     "cle": "wish",
     "fichier": "setup-wishlist.html",
-    "badge": T("🔧 SETUP & WISHLIST — L'ENVERS DU DÉCOR",
+    "badge": T("🔧 MON ÉQUIPEMENT — L'ENVERS DU DÉCOR",
                "🔧 SETUP & WISHLIST — BEHIND THE SCENES",
                "🔧 SETUP & WISHLIST — OS BASTIDORES",
                "🔧 装备与心愿单 —— 幕后"),
@@ -874,7 +894,7 @@ PAGES["boutique"] = {
                "The mission's shopping centre",
                "O centro comercial da missão",
                "使命的购物中心"),
-    "lead": T("Vous achetez au prix affiché, chez les enseignes que vous connaissez déjà. Le collectif est partenaire affilié : une commission finance la R&D open-source. Aucun surcoût, aucun compte à créer.",
+    "lead": T("Vous achetez au prix affiché, chez les enseignes que vous connaissez déjà. Le collectif est partenaire affilié : une commission finance la R&D libre. Aucun surcoût, aucun compte à créer.",
               "You buy at the displayed price, at the retailers you already know. The collective is an affiliate partner: a commission funds the open-source R&D. No extra cost, no account to create.",
               "Compra pelo preço apresentado, nas lojas que já conhece. O coletivo é parceiro afiliado: uma comissão financia a I&D open-source. Sem custo extra, sem conta a criar.",
               "你以标价在熟悉的商家购买。集体是联盟伙伴：佣金资助开源研发。不多花一分钱，也不用注册账号。"),
@@ -1010,7 +1030,7 @@ PAGES["avanc"] = {
             "Integrated Islet: a local team and a technical team exist. One person from the local team is training in Mahajanga; no role is assigned to them at this stage.",
             "Ilha Integrada: existem uma equipa local e uma equipa técnica. Uma pessoa da equipa local está em formação em Mahajanga; nenhuma função lhe é atribuída nesta fase.",
             "一体化社区：已有本地团队与技术团队。本地团队一人在马哈赞加接受培训，现阶段未分配职务。"),
-    "i8": T("Blueprint économique V2 rédigé : répartition des revenus et échange technologie-contre-participation. Les pourcentages proposés ne sont pas encore adoptés.",
+    "i8": T("Plans économiques V2 rédigés : répartition des revenus et échange technologie-contre-participation. Les pourcentages proposés ne sont pas encore adoptés.",
             "Economic blueprint V2 drafted: revenue split and technology-for-equity exchange. The proposed percentages are not adopted yet.",
             "Blueprint económico V2 redigido: repartição de receitas e troca tecnologia-por-participação. As percentagens propostas ainda não estão adotadas.",
             "经济蓝图 V2 已成稿：收入分配与技术换股权。所提比例尚未通过。"),

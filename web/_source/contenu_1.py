@@ -63,7 +63,7 @@ NAV = {
     "commun.retour":   T("← Accueil", "← Home", "← Início", "← 首页"),
     "commun.suivant":  T("Tiroir suivant", "Next drawer", "Próxima gaveta", "下一个抽屉"),
     "commun.dernier":  T("Dernier tiroir", "Last drawer", "Última gaveta", "最后一个抽屉"),
-    "commun.nonmed":   T("projet open source · prototype de recherche, non dispositif médical",
+    "commun.nonmed":   T("projet libre · prototype de recherche, non dispositif médical",
                          "open-source project · research prototype, not a medical device",
                          "projeto aberto · protótipo de pesquisa, não é dispositivo médico",
                          "开源项目 · 研究原型，非医疗器械"),
@@ -125,7 +125,7 @@ ACCUEIL = {
                         "From the spark to the impulse, an exoskeleton for the future",
                         "Da faísca ao impulso, um exoesqueleto para o futuro",
                         "从火花到冲动，一台面向未来的外骨骼"),
-    "index.sous": T("Neuro-robotique open-source, IA agentique et solidarité internationale. Un prototype de recherche, publié au fur et à mesure.",
+    "index.sous": T("Neuro-robotique libre, IA agentique et solidarité internationale. Un prototype de recherche, publié au fur et à mesure.",
                     "Open-source neuro-robotics, agentic AI and international solidarity. A research prototype, published as it goes.",
                     "Neuro-robótica aberta, IA agêntica e solidariedade internacional. Um protótipo de pesquisa, publicado à medida que avança.",
                     "开源神经机器人、智能体人工智能与国际团结。一个逐步公开的研究原型。"),
@@ -262,8 +262,139 @@ ACCUEIL.update({
                         "面向所有愿意支持可及、可复制技术的人。"),
     "index.quoi_4_l": T("Mon objectif premier", "My first objective", "O meu primeiro objetivo", "我的首要目标"),
     "index.quoi_4_p": T(
-        "Remarcher grâce à cet exosquelette. Je suis mon propre cobaye : je teste sur moi, je mesure, je publie — pour que la solution reste open source et réplicable, notamment pour l'Îlot Intégré à Madagascar.",
+        "Remarcher grâce à cet exosquelette. Je suis mon propre cobaye : je teste sur moi, je mesure, je publie — pour que la solution reste libre et réplicable, notamment pour l'Îlot Intégré à Madagascar.",
         "To walk again with this exoskeleton. I am my own test subject: I test on myself, I measure, I publish — so the solution stays open source and replicable, notably for the Îlot Intégré in Madagascar.",
         "Voltar a andar com este exoesqueleto. Sou o meu próprio cobaya: testo em mim, meço, publico — para que a solução continue open source e replicável, nomeadamente para o Îlot Intégré em Madagáscar.",
         "靠这副外骨骼重新行走。我是自己的受试者：在自己身上试验、测量、公开——让方案保持开源可复制，尤其是用于马达加斯加的 Îlot Intégré。"),
+})
+
+# ---------------------------------------------------------------------------
+# 7 décembre — réponses aux questions de relecture (Marie-Luce) :
+# qui a fait quoi, la mécanique en trois cercles, le plan, les remerciements.
+# ---------------------------------------------------------------------------
+ACCUEIL.update({
+    "index.qui_l": T("Qui a fait quoi", "Who did what", "Quem fez o quê", "谁做了什么"),
+    "index.qui_p": T(
+        "Les briques scientifiques ne sont pas les miennes : la lecture des signaux musculaires (sEMG) "
+        "et la stimulation électrique fonctionnelle (FES) sous 20 ms relèvent du domaine public de la "
+        "neuro-ingénierie — les travaux de Miguel Nicolelis (Walk Again, 2014) et de Grégoire Courtine "
+        "ont ouvert la voie. Ma contribution est l'assemblage : l'architecture du système ouvert R'ExoIA "
+        "(matériel et pilotage par agents embarqués), faite pour être reproduite, et ce site. "
+        "— Anton Pontleve, architecte-concepteur.",
+        "The scientific building blocks are not mine: muscle-signal reading (sEMG) and functional "
+        "electrical stimulation (FES) under 20 ms are public-domain neuro-engineering — the work of "
+        "Miguel Nicolelis (Walk Again, 2014) and Grégoire Courtine opened the way. My contribution is "
+        "the assembly: the architecture of the open R'ExoIA system (hardware and embedded agent control), "
+        "built to be reproduced, and this site. — Anton Pontleve, architect and designer.",
+        "As peças científicas não são minhas: a leitura dos sinais musculares (sEMG) e a estimulação "
+        "elétrica funcional (FES) abaixo de 20 ms pertencem ao domínio público da neuroengenharia — "
+        "os trabalhos de Miguel Nicolelis (Walk Again, 2014) e de Grégoire Courtine abriram o caminho. "
+        "Minha contribuição é a montagem: a arquitetura do sistema aberto R'ExoIA (hardware e pilotagem "
+        "por agentes embarcados), feita para ser reproduzida, e este site. — Anton Pontleve, arquiteto.",
+        "科学基础并非我的成果：肌电信号读取（sEMG）与 20 毫秒以内的功能性电刺激（FES）属于神经工程的"
+        "公共领域——Miguel Nicolelis（Walk Again，2014）与 Grégoire Courtine 的工作开辟了道路。"
+        "我的贡献是装配：开源系统 R'ExoIA 的架构（硬件与嵌入式智能体控制），可被复制，以及这个网站。"
+        "——Anton Pontleve，架构师与设计者。"),
+
+    "index.schema_t": T("Trois cercles, une seule mécanique",
+                        "Three circles, one mechanism",
+                        "Três círculos, um só mecanismo",
+                        "三个圆环，一套机制"),
+    "index.schema_s": T("D'où vient le besoin, qui paie la recherche, et où va ce qui marche.",
+                        "Where the need comes from, who pays for the research, and where what works goes.",
+                        "De onde vem a necessidade, quem paga a pesquisa e para onde vai o que funciona.",
+                        "需求从哪里来，谁为研究付钱，有效的部分走向哪里。"),
+    "index.sch1_t": T("1. Origine", "1. Origin", "1. Origem", "1. 起源"),
+    "index.sch1_p": T(
+        "Une mère enseignante spécialisée en Guyane : l'accessibilité là où les grands centres n'arrivent pas. "
+        "Puis le déclic du 12 juin 2014 — un patient paraplégique donne le coup d'envoi de la Coupe du monde.",
+        "A mother who taught special education in Guiana: accessibility where the big centres never reach. "
+        "Then the spark of 12 June 2014 — a paraplegic patient kicks off the World Cup.",
+        "Uma mãe professora de educação especial na Guiana: acessibilidade onde os grandes centros não chegam. "
+        "Depois, o estalo de 12 de junho de 2014 — um paciente paraplégico dá o pontapé inicial da Copa.",
+        "母亲在圭亚那从事特殊教育：在大中心到不了的地方解决可及性问题。然后是 2014 年 6 月 12 日的火花"
+        "——一位截瘫患者为世界杯开球。"),
+    "index.sch2_t": T("2. Moteur économique", "2. Economic engine", "2. Motor econômico", "2. 经济引擎"),
+    "index.sch2_p": T(
+        "RealiaStation vend des architectures d'agents IA souverains à des professionnels. "
+        "Cette activité finance la R&D libre de R'ExoIA : aucune subvention à attendre, aucun actionnaire à convaincre.",
+        "RealiaStation sells sovereign AI-agent architectures to professionals. That work funds free R'ExoIA "
+        "R&D: no grant to wait for, no shareholder to convince.",
+        "A RealiaStation vende arquiteturas de agentes de IA soberanos a profissionais. Essa atividade financia "
+        "a P&D livre do R'ExoIA: nenhum subsídio a esperar, nenhum acionista a convencer.",
+        "RealiaStation 向专业人士出售主权 AI 智能体架构。这项业务为 R'ExoIA 的自由研发提供资金："
+        "不必等补贴，也不必说服股东。"),
+    "index.sch3_t": T("3. Essaimage social", "3. Social spread", "3. Disseminação social", "3. 社会扩散"),
+    "index.sch3_p": T(
+        "Ce qui fonctionne part à L'Îlot Intégré, à Madagascar : une ONG autonome qui réplique le modèle "
+        "dans un pays francophone sous-équipé.",
+        "What works travels to L'Îlot Intégré in Madagascar: an autonomous NGO replicating the model in an "
+        "under-equipped French-speaking country.",
+        "O que funciona vai para o Îlot Intégré, em Madagascar: uma ONG autônoma que replica o modelo num "
+        "país francófono desequipado.",
+        "行之有效的部分走向马达加斯加的 L'Îlot Intégré：一个独立运作的非政府组织，"
+        "在设备匮乏的法语国家复制这一模式。"),
+    "index.schema_note": T(
+        "Le même argent fait trois choses : il paie les gens qui construisent, il prouve que le modèle tient "
+        "debout, et il laisse derrière lui des plans libres.",
+        "The same money does three things: it pays the people who build, it proves the model stands, and it "
+        "leaves free plans behind.",
+        "O mesmo dinheiro faz três coisas: paga quem constrói, prova que o modelo se sustenta e deixa planos "
+        "livres atrás de si.",
+        "同一笔钱做三件事：支付建造者，证明模式站得住，并留下自由图纸。"),
+
+    "index.acte3_badge": T("Phase 1 — en cours", "Phase 1 — under way", "Fase 1 — em curso", "第一阶段——进行中"),
+
+    "plan.titre": T("Plan du site", "Site map", "Mapa do site", "网站地图"),
+    "plan.lead": T("Toutes les pages, rangées par usage. Aucune n'est un cul-de-sac.",
+                   "Every page, sorted by use. None is a dead end.",
+                   "Todas as páginas, organizadas por uso. Nenhuma é beco sem saída.",
+                   "所有页面，按用途排列。没有死胡同。"),
+    "plan.g1": T("Comprendre le projet", "Understand the project", "Entender o projeto", "了解项目"),
+    "plan.g2": T("La technique", "The engineering", "A técnica", "技术"),
+    "plan.g3": T("Passer à l'acte", "Take action", "Passar à ação", "采取行动"),
+    "plan.aide": T("Vous cherchez une page précise ? Ce plan donne aussi les titres réels de chaque page.",
+                   "Looking for a specific page? This map also gives each page's real title.",
+                   "Procura uma página específica? Este mapa traz também o título real de cada página.",
+                   "在找某一页？这张地图也列出每一页的真实标题。"),
+
+    "merci.titre": T("Remerciements", "Acknowledgements", "Agradecimentos", "致谢"),
+    "merci.lead": T("Un projet ouvert ne s'écrit jamais seul.",
+                    "An open project is never written alone.",
+                    "Um projeto aberto nunca se escreve sozinho.",
+                    "开放的项目从不是一个人写成的。"),
+    "merci.p1": T(
+        "Marie-Luce, qui a relu le site ligne à ligne, sans complaisance. C'est elle qui a demandé les trois "
+        "actes visibles, le plan du site et cette page — et qui a osé dire qu'un paragraphe tombait comme un "
+        "cheveu dans la soupe. Ses remarques ont rendu le manifeste lisible.",
+        "Marie-Luce, who read the site line by line, without flattery. She asked for the three visible acts, "
+        "the site map and this page — and dared to say when a paragraph landed out of nowhere. Her remarks "
+        "made the manifesto readable.",
+        "Marie-Luce, que releu o site linha por linha, sem condescendência. Foi ela que pediu os três atos "
+        "visíveis, o mapa do site e esta página — e que ousou dizer quando um parágrafo caía do nada. "
+        "As suas observações tornaram o manifesto legível.",
+        "Marie-Luce，她逐行审读了网站，毫无客套。正是她要求让三幕可见、制作网站地图和这一页，"
+        "也是她敢说某段话来得莫名其妙。她的意见让宣言变得可读。"),
+    "merci.p2": T(
+        "Miguel Nicolelis et Grégoire Courtine, dont les travaux sur l'interface cerveau-moelle et la "
+        "stimulation électrique ont montré que la marche assistée n'était pas une fiction.",
+        "Miguel Nicolelis and Grégoire Courtine, whose work on the brain-spine interface and electrical "
+        "stimulation showed that assisted walking was not fiction.",
+        "Miguel Nicolelis e Grégoire Courtine, cujos trabalhos sobre a interface cérebro-medula e a "
+        "estimulação elétrica mostraram que a marcha assistida não era ficção.",
+        "Miguel Nicolelis 与 Grégoire Courtine：他们在脑—脊髓接口与电刺激方面的研究证明，"
+        "辅助行走并非虚构。"),
+    "merci.p3": T(
+        "Les outils libres qui font tourner la station : llama.cpp, les modèles Qwen, three.js, et les "
+        "agents qui écrivent ce site avec moi.",
+        "The free tools that keep the station running: llama.cpp, the Qwen models, three.js, and the agents "
+        "that write this site with me.",
+        "As ferramentas livres que fazem a estação funcionar: llama.cpp, os modelos Qwen, three.js, e os "
+        "agentes que escrevem este site comigo.",
+        "让工作站运转的自由工具：llama.cpp、Qwen 模型、three.js，以及与我一同编写本网站的智能体。"),
+    "merci.fin": T(
+        "Cette page reste ouverte : les noms s'ajoutent au fur et à mesure, avec l'accord des personnes citées.",
+        "This page stays open: names are added as we go, with the agreement of the people named.",
+        "Esta página fica aberta: os nomes são acrescentados aos poucos, com o acordo das pessoas citadas.",
+        "这一页保持开放：名字会陆续加入，并经被提及者同意。"),
 })

@@ -128,6 +128,8 @@ ORDRE = [
     ("cabinet", "cabinet.html", "luna-12-cabinet"),
     ("wish", "setup-wishlist.html", "luna-09-wishlist"),
     ("boutique", "boutique.html", "luna-10-noel"),
+    ("plan", "plan-du-site.html", "luna-01-aventure"),
+    ("merci", "remerciements.html", "luna-08-architecte"),
 ]
 
 TOUS = {**NAV, **ACCUEIL}
@@ -281,6 +283,8 @@ def pied(extra: str = "") -> str:
       <a href="boutique.html" data-t="nav.boutique">{t('nav.boutique')}</a>
       <a href="https://github.com/Realiastation/RealiaDevKit">GitHub</a>
       <a href="affiliations.html" style="opacity:.55">Affiliations (Bêta)</a>
+      <a href="plan-du-site.html" data-t="plan.titre">{t('plan.titre')}</a>
+      <a href="remerciements.html" data-t="merci.titre">{t('merci.titre')}</a>
     </div>
   </div>
   {extra}
@@ -529,10 +533,14 @@ def page_index() -> str:
           <a class="etape-cta" href="{fichier}" data-t="index.etape_cta">{t('index.etape_cta')} →</a>
         </div>
       </details>""")
-        orient.append(f"""      <div class="acte-bloc">
+        _num = len(orient) + 1
+        _badge = (f'<span class="acte-phase" data-t="index.acte3_badge">'
+                  f'{t("index.acte3_badge")}</span>' if _num == 3 else "")
+        orient.append(f"""      <div class="acte-bloc" id="acte-{_num}">
       <div class="acte-tete">
+        <span class="acte-rang">Acte {_num}</span>
         <h2 data-t="{acte_t}">{t(acte_t)}</h2>
-        <p class="acte-sous" data-t="{acte_s}">{t(acte_s)}</p>
+        <p class="acte-sous" data-t="{acte_s}">{t(acte_s)}</p>{_badge}
       </div>
 {chr(10).join(elements)}
       <p class="acte-lien" data-t="{acte_l}">{t(acte_l)}</p>
@@ -565,6 +573,10 @@ def page_index() -> str:
           <p class="quoi-label" data-t="index.quoi_4_l">{t('index.quoi_4_l')}</p>
           <p class="quoi-texte" data-t="index.quoi_4_p">{t('index.quoi_4_p')}</p>
           <p class="quoi-lien"><a href="architecte.html" class="bouton-fantome" data-t="index.quoi_lien">{t('index.quoi_lien')} →</a></p>
+        </article>
+        <article class="quoi-carte quoi-qui">
+          <p class="quoi-label" data-t="index.qui_l">{t('index.qui_l')}</p>
+          <p class="quoi-texte" data-t="index.qui_p">{t('index.qui_p')}</p>
         </article>
       </div>
     </section>"""
@@ -625,10 +637,43 @@ def page_index() -> str:
       <h2 data-t="index.orient_titre">{t('index.orient_titre')}</h2>
       <p class="lead" style="margin-top:1rem" data-t="index.orient_lead">{t('index.orient_lead')}</p>
     </div>
+    <nav class="actes-apercu reveler" aria-label="Les trois actes">
+      <a href="#acte-1"><span>Acte 1</span><strong data-t="index.acte1_s">{t('index.acte1_s')}</strong></a>
+      <a href="#acte-2"><span>Acte 2</span><strong data-t="index.acte2_s">{t('index.acte2_s')}</strong></a>
+      <a href="#acte-3"><span>Acte 3</span><strong data-t="index.acte3_s">{t('index.acte3_s')}</strong><em data-t="index.acte3_badge">{t('index.acte3_badge')}</em></a>
+    </nav>
     <div class="orient reveler">
 {chr(10).join(orient)}
     </div>
   </section>
+
+    <section class="section schema-cercle" id="schema">
+      <div class="section-titre reveler">
+        <p class="etiq">Schéma</p>
+        <h2 data-t="index.schema_t">{t('index.schema_t')}</h2>
+        <p class="lead" data-t="index.schema_s">{t('index.schema_s')}</p>
+      </div>
+      <div class="schema reveler">
+        <article class="schema-noeud n1">
+          <span class="schema-num">01</span>
+          <h3 data-t="index.sch1_t">{t('index.sch1_t')}</h3>
+          <p data-t="index.sch1_p">{t('index.sch1_p')}</p>
+        </article>
+        <span class="schema-fleche" aria-hidden="true">→</span>
+        <article class="schema-noeud n2">
+          <span class="schema-num">02</span>
+          <h3 data-t="index.sch2_t">{t('index.sch2_t')}</h3>
+          <p data-t="index.sch2_p">{t('index.sch2_p')}</p>
+        </article>
+        <span class="schema-fleche" aria-hidden="true">→</span>
+        <article class="schema-noeud n3">
+          <span class="schema-num">03</span>
+          <h3 data-t="index.sch3_t">{t('index.sch3_t')}</h3>
+          <p data-t="index.sch3_p">{t('index.sch3_p')}</p>
+        </article>
+      </div>
+      <p class="schema-note reveler" data-t="index.schema_note">{t('index.schema_note')}</p>
+    </section>
 
   <section class="section" id="financer" style="text-align:center">
     <div class="verre-clair reveler" style="padding:2.8rem 1.6rem">
@@ -645,7 +690,7 @@ def page_index() -> str:
   </section>
 """
     html = enveloppe("index", corps, "Capter l'étincelle",
-                     "R'ExoIA : neuro-robotique open source, IA agentique et solidarité internationale.",
+                     "R'ExoIA : neuro-robotique libre, IA agentique et solidarité internationale.",
                      interne=False)
     return html.replace("</body>", """<script type="module">
   import { demarrerHero } from './hero3d.js?v={VERSION}';
@@ -1934,6 +1979,76 @@ def nettoyer_html(html: str) -> str:
     return html
 
 
+def _libelle(fichier: str) -> tuple:
+    """Libellé d'une page et sa clé de traduction, pour que le plan du site
+    change de langue comme le reste (sans data-t, il resterait en français)."""
+    for o in ORIENT:
+        if o[0] == fichier:
+            return o[2][FR], o[1]
+    page = next((x[0] for x in ORDRE if x[1] == fichier), "")
+    for cle in (f"{page}.titre", f"{page}.c_titre"):
+        if cle in TOUS:
+            return t(cle), cle
+    return fichier, ""
+
+
+def page_plan() -> str:
+    """Plan du site (7 décembre) : demandé en relecture, « un plan du site serait
+    très utile ». Trois colonnes par usage, chaque entrée porte le titre réel."""
+    groupes = [
+        ("plan.g1", ["index.html", "architecte.html", "meta-projet-social.html",
+                     "blueprint.html", "avancement.html"]),
+        ("plan.g2", ["virtuel.html", "rexoia.html", "devkit.html",
+                     "realiastation.html", "lunagalaxie.html", "app.html"]),
+        ("plan.g3", ["cabinet.html", "boutique.html", "setup-wishlist.html",
+                     "affiliations.html", "remerciements.html", "plan-du-site.html"]),
+    ]
+    blocs = []
+    for cle_titre, fichiers in groupes:
+        liens = "\n".join(
+            f'          <li><a href="{f}"{f" data-t=\'{cle}\'" if cle else ""}>{lib}</a></li>'
+            for f in fichiers for lib, cle in [_libelle(f)])
+        blocs.append(f"""      <article class="plan-groupe reveler">
+        <h2 data-t="{cle_titre}">{t(cle_titre)}</h2>
+        <ul>
+{liens}
+        </ul>
+      </article>""")
+    corps = f"""    <section class="section">
+      <div class="section-titre reveler">
+        <p class="etiq">Navigation</p>
+        <h1 data-t="plan.titre">{t('plan.titre')}</h1>
+        <p class="lead" data-t="plan.lead">{t('plan.lead')}</p>
+      </div>
+      <div class="plan-grille">
+{chr(10).join(blocs)}
+      </div>
+      <p class="plan-aide reveler" data-t="plan.aide">{t('plan.aide')}</p>
+    </section>
+"""
+    return enveloppe("plan", corps, t("plan.titre"), t("plan.lead"))
+
+
+def page_merci() -> str:
+    """Remerciements (7 décembre) : demandés en relecture, « j'attends encore
+    cette page de remerciements ». Aucun nom n'est ajouté sans accord."""
+    corps = f"""    <section class="section">
+      <div class="section-titre reveler">
+        <p class="etiq">Merci</p>
+        <h1 data-t="merci.titre">{t('merci.titre')}</h1>
+        <p class="lead" data-t="merci.lead">{t('merci.lead')}</p>
+      </div>
+      <div class="verre-clair reveler merci-corps">
+        <p data-t="merci.p1">{t('merci.p1')}</p>
+        <p data-t="merci.p2">{t('merci.p2')}</p>
+        <p data-t="merci.p3">{t('merci.p3')}</p>
+        <p class="merci-fin" data-t="merci.fin">{t('merci.fin')}</p>
+      </div>
+    </section>
+"""
+    return enveloppe("merci", corps, t("merci.titre"), t("merci.lead"))
+
+
 def main() -> None:
     pages = {
         "index": page_index(),
@@ -1979,6 +2094,8 @@ def main() -> None:
         "cabinet": page_cabinet(),
         "wish": page_wishlist(),
         "boutique": page_boutique(),
+        "plan": page_plan(),
+        "merci": page_merci(),
     }
 
     ecrits = []

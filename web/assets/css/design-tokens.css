@@ -1346,7 +1346,9 @@ html { overscroll-behavior-y: contain; }
     color: #ffe9a8;
     text-shadow: 0 2px 10px #000;
   }
-  .hero-titre h1 { font-size: clamp(2.2rem, 10.2vw, 3rem); }
+  /* deux lignes : « Un exosquelette » doit tenir entier, sinon le titre
+     se casse en quatre lignes et le mot du titre se perd. */
+  .hero-titre h1 { font-size: clamp(1.62rem, 8.2vw, 2.2rem); }
   .hero-soustitre { margin: 0; font-size: clamp(.9rem, 3.9vw, 1.05rem); }
 }
 
