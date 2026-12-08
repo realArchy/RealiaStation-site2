@@ -878,17 +878,17 @@ PAGES["wish"] = {
                  "Com o que construo hoje",
                  "今天用什么建造"),
     "setup_d": T(
-          "Tout ce qui suit tourne réellement : les modèles, les rendus, le site et les vidéos sortent "
-          "intégralement de cette machine locale (complétée ponctuellement par les notebooks gratuits "
-          "Kaggle), sans dépendance cloud payante.",
-          "Everything below actually runs: the models, renders, website, and videos come entirely from "
-          "this local machine (occasionally supplemented by free Kaggle notebooks), with zero paid cloud "
+          "Tout ce qui suit tourne réellement : les modèles, les rendus, le site et les vidéos "
+          "sortent intégralement de cette machine locale (complétée ponctuellement par les notebooks "
+          "gratuits Kaggle), sans dépendance cloud payante.",
+          "Everything below really works: the models, renders, website and videos run entirely on this "
+          "local machine (supplemented occasionally by free Kaggle notebooks), with zero paid cloud "
           "dependency.",
           "Tudo o que segue roda de verdade: os modelos, as renderizações, o site e os vídeos saem "
-          "integralmente desta máquina local (com apoio pontual dos notebooks gratuitos do Kaggle), sem "
-          "dependência de nuvem paga.",
-          "以下所有内容均真实运行：模型、渲染、网站和视频完全由这台本地主机生成（偶尔辅以免费的 "
-          "Kaggle 笔记本），零付费云端依赖。"),
+          "integralmente desta máquina local (complementada pontualmente pelos notebooks gratuitos do "
+          "Kaggle), sem dependência de nuvem paga.",
+          "以下全部真实运行：模型、渲染、网站和视频完全运行在这台本地机器上"
+          "（偶尔辅以免费的 Kaggle 笔记本），没有任何付费云端依赖。"),
 }
 PAGES["boutique"] = {
     "cle": "boutique",
