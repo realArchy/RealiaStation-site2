@@ -18,6 +18,7 @@
   if (burger && menu) {
     const ouvrir = () => {
       menu.hidden = false;
+      menu.setAttribute('aria-hidden', 'false');
       voile.hidden = false;
       requestAnimationFrame(() => menu.classList.add('ouvert'));
       burger.setAttribute('aria-expanded', 'true');
@@ -34,6 +35,7 @@
       burger.setAttribute('aria-label', document.documentElement.lang === 'fr'
         ? 'Ouvrir le menu' : 'Open menu');
       document.body.style.overflow = '';
+      menu.setAttribute('aria-hidden', 'true');
       setTimeout(() => { menu.hidden = true; voile.hidden = true; }, 250);
       if (rendreFocus) burger.focus({ preventScroll: true });
     };

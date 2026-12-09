@@ -16,12 +16,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Bricolage+Grotesque:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Caveat:wght@600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612082008">
+<link rel="stylesheet" href="style.css?v=202612091416">
   <!-- banque de couleurs et typographies : chargée après style.css pour
        que ses variables gagnent -->
   <script type="importmap">{"imports": {"three": "./vendor/three.module.js"}}</script>
-  <link rel="stylesheet" href="assets/css/design-tokens.css?v=202612082008">
-  <link rel="stylesheet" href="assets/css/theme-clair.css?v=202612082008">
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=202612091416">
+  <link rel="stylesheet" href="assets/css/theme-clair.css?v=202612091416">
 </head>
 <body data-page="index" data-suivant="virtuel.html" data-precedent="">
 
@@ -93,13 +93,14 @@
       <div class="rail-groupe">
       <p class="rail-titre">Services &amp; boutique</p>
       <a href="cabinet.html"><span>Cabinet &amp; Services</span></a>
+      <a href="boutique.html#reexpedition"><span>Réexpédition DOM-TOM</span></a>
       <a href="setup-wishlist.html"><span>Mon équipement</span></a>
       <a href="boutique.html"><span>Boutique du Collectif</span></a>
       </div>
 </nav>
 
 <div class="menu-voile" id="menu-voile" hidden></div>
-<div class="menu-mobile" id="menu-mobile" hidden>
+<div class="menu-mobile" id="menu-mobile" hidden aria-hidden="true">
       <div class="menu-groupe">
         <p class="menu-titre">L'écosystème R'ExoIA</p>
           <a href="index.html">Accueil</a>
@@ -224,7 +225,7 @@
         </article>
         <article class="quoi-carte">
           <p class="quoi-label" data-t="index.quoi_3_l">Pourquoi tout est lié</p>
-          <p class="quoi-texte" data-t="index.quoi_3_p">Le lien avec la Guyane n'est pas celui d'un élève : ma mère y était enseignante spécialisée. C'est elle qui m'a transmis une culture de l'autonomie pragmatique — faire par soi-même, avec ce qu'il y a, là où il n'y a rien.</p>
+          <p class="quoi-texte" data-t="index.quoi_3_p">La méthode vient du terrain, pas d'un laboratoire : faire par soi-même, avec ce qu'il y a, là où il n'y a rien. C'est ce qui rend l'exosquelette réplicable au lieu d'être un prototype de plus.</p>
         </article>
         <article class="quoi-carte quoi-objectif">
           <p class="quoi-label" data-t="index.quoi_4_l">Mon objectif premier</p>
@@ -376,7 +377,7 @@
         <article class="schema-noeud n1">
           <span class="schema-num">01</span>
           <h3 data-t="index.sch1_t">1. Origine</h3>
-          <p data-t="index.sch1_p">Une mère enseignante spécialisée en Guyane : l'accessibilité là où les grands centres n'arrivent pas. Puis le déclic du 12 juin 2014 — un patient paraplégique donne le coup d'envoi de la Coupe du monde.</p>
+          <p data-t="index.sch1_p">Le besoin naît là où les grands centres n'arrivent pas : chez soi, avec les moyens du bord. Le projet doit y retourner.</p>
         </article>
         <span class="schema-fleche" aria-hidden="true">→</span>
         <article class="schema-noeud n2">
@@ -397,7 +398,7 @@
   <section class="section" id="financer" style="text-align:center">
     <div class="verre-clair reveler" style="padding:2.8rem 1.6rem">
       <h2 data-t="commun.soutenir">Soutenir</h2>
-      <p class="lead" style="margin:1rem auto 0" data-t="index.fin_lead">Ko-fi est ouvert : vous pouvez soutenir R'ExoIA dès maintenant. Notre collectif Open Collective est ouvert aussi, pour les contributions régulières et les dépenses publiées.</p>
+      <p class="lead" style="margin:1rem auto 0" data-t="index.fin_lead">Un don paie des capteurs, des journées de travail, des impressions 3D. Choisissez la forme qui vous convient — et voyez ce qu'il reste à financer.</p>
       <div style="display:flex; flex-wrap:wrap; gap:.8rem; justify-content:center; margin-top:1.8rem">
         <a href="https://ko-fi.com/rexoia" target="_blank" rel="noopener"
            class="bouton" data-t="index.fin_cta">Soutenir sur Ko-fi</a>
@@ -420,7 +421,6 @@
       <a href="boutique.html" data-t="nav.boutique">Boutique du Collectif</a>
       <a href="https://github.com/Realiastation/RealiaDevKit">GitHub</a>
       <a href="affiliations.html" style="opacity:.55">Affiliations</a>
-      <a href="https://github.com/sponsors/realArchy">GitHub Sponsors</a>
       <a href="plan-du-site.html" data-t="plan.titre">Plan du site</a>
       <a href="remerciements.html" data-t="merci.titre">Remerciements</a>
     </div>
@@ -428,24 +428,24 @@
 
 </footer>
 
-<script src="theme.js?v=202612082008" defer></script>
-  <script src="traductions.js?v=202612082008" defer></script>
-<script src="i18n.js?v=202612082008" defer></script>
-<script src="revele.js?v=202612082008" defer></script>
-<script src="tiroir.js?v=202612082008" defer></script>
-<script src="menu-mobile.js?v=202612082008" defer></script>
-<script src="diag.js?v=202612082008" defer></script>
-<script src="audio.js?v=202612082008" defer></script>
-<script type="module" src="systeme.js?v=202612082008"></script>
-  <script src="vendor/gsap.min.js?v=202612082008"></script>
-  <script src="ambiance.js?v=202612082008" defer></script>
-  <script src="impulsion.js?v=202612082008" defer></script>
-  <script src="devise-neon.js?v=202612082008" defer></script>
-  <script src="lumiere-scroll.js?v=202612082008" defer></script>
-  <script src="vendor/lenis.min.js?v=202612082008" defer></script>
-  <script src="defilement-doux.js?v=202612082008" defer></script>
+<script src="theme.js?v=202612091416" defer></script>
+  <script src="traductions.js?v=202612091416" defer></script>
+<script src="i18n.js?v=202612091416" defer></script>
+<script src="revele.js?v=202612091416" defer></script>
+<script src="tiroir.js?v=202612091416" defer></script>
+<script src="menu-mobile.js?v=202612091416" defer></script>
+<script src="diag.js?v=202612091416" defer></script>
+<script src="audio.js?v=202612091416" defer></script>
+<script type="module" src="systeme.js?v=202612091416"></script>
+  <script src="vendor/gsap.min.js?v=202612091416"></script>
+  <script src="ambiance.js?v=202612091416" defer></script>
+  <script src="impulsion.js?v=202612091416" defer></script>
+  <script src="devise-neon.js?v=202612091416" defer></script>
+  <script src="lumiere-scroll.js?v=202612091416" defer></script>
+  <script src="vendor/lenis.min.js?v=202612091416" defer></script>
+  <script src="defilement-doux.js?v=202612091416" defer></script>
 <script type="module">
-  import { demarrerHero } from './hero3d.js?v=202612082008';
+  import { demarrerHero } from './hero3d.js?v=202612091416';
   demarrerHero(document.getElementById('hero3d'));
 </script>
 <script>

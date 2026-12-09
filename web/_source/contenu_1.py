@@ -45,14 +45,11 @@ NAV = {
     "menu.reexp":   T("Réexpédition DOM-TOM", "Overseas forwarding", "Reexpedição ultramarina", "海外属地转运"),
     "index.etape_cta": T("Explorer cette étape", "Explore this step", "Explorar esta etapa", "探索这一步"),
     "index.fin_lead": T(
-        "Ko-fi est ouvert : vous pouvez soutenir R'ExoIA dès maintenant. "
-        "Notre collectif Open Collective est ouvert aussi, pour les contributions régulières et les dépenses publiées.",
-        "Ko-fi is open: you can support R'ExoIA right now. "
-        "Our Open Collective is open too, for recurring contributions and published expenses.",
-        "O Ko-fi está aberto: pode apoiar o R'ExoIA desde já. "
-        "O nosso coletivo Open Collective também está aberto, para contribuições regulares e despesas publicadas.",
-        "Ko-fi 已开放：您现在就可以支持 R'ExoIA。"
-        "我们的 Open Collective 也已开放，适合定期捐助，账目公开。"),
+        "Un don paie des capteurs, des journées de travail, des impressions 3D. Choisissez la forme qui vous convient — et voyez ce qu'il reste à financer.",
+        'A donation pays for sensors, working days, 3D prints. Pick whichever form suits you — and see what is still to fund.',
+        'Um donativo paga sensores, dias de trabalho, impressões 3D. Escolha a forma que lhe convier — e veja o que falta financiar.',
+        '一笔捐赠可以换来传感器、工作时间和 3D 打印。请选择适合您的方式，也看看还差多少资金。'),
+    
     
     "index.fin_cta": T("Soutenir sur Ko-fi", "Support on Ko-fi", "Apoiar no Ko-fi", "在 Ko-fi 上支持"),
     
@@ -211,10 +208,11 @@ ACCUEIL.update({
         "面向希望测试并参与开放图纸的研究者与工程师；面向脊髓损伤者；面向所有愿意支持可负担技术的人。"),
     "index.quoi_3_l": T("Pourquoi tout est lié", "Why it all connects", "Por que tudo está ligado", "为何彼此相连"),
     "index.quoi_3_p": T(
-        "Le lien avec la Guyane n'est pas celui d'un élève : ma mère y était enseignante spécialisée. C'est elle qui m'a transmis une culture de l'autonomie pragmatique — faire par soi-même, avec ce qu'il y a, là où il n'y a rien.",
-        "The link with French Guiana is not that of a pupil: my mother was a special-education teacher there. She is the one who passed on a culture of pragmatic autonomy — doing it yourself, with what you have, where there is nothing.",
-        "O vínculo com a Guiana não é o de um aluno: minha mãe era professora de educação especial lá. Foi ela que me transmitiu uma cultura de autonomia pragmática — fazer por si mesmo, com o que existe, onde não há nada.",
-        "我与圭亚那的联系并非来自学生身份：我的母亲在那里是特殊教育教师。正是她传给我一种务实的自主文化——靠自己、用手边的东西，在什么都没有的地方做出来。"),
+        "La méthode vient du terrain, pas d'un laboratoire : faire par soi-même, avec ce qu'il y a, là où il n'y a rien. C'est ce qui rend l'exosquelette réplicable au lieu d'être un prototype de plus.",
+        'The method comes from the field, not from a lab: do it yourself, with what you have, where there is nothing. That is what makes the exoskeleton replicable instead of one more prototype.',
+        'O método vem do terreno, não de um laboratório: fazer por si, com o que há, onde não há nada. É isso que torna o exosqueleto replicável em vez de mais um protótipo.',
+        '方法来自实地，而不是实验室：在一个什么都没有的地方，用现有的东西自己动手。正因如此，这套外骨骼可以被复制，而不是又一个原型。'),
+    
     
     "index.quoi_lien": T("Lire le parcours complet", "Read the full story", "Ler o percurso completo", "阅读完整历程"),
     "index.acte1_t": T("Acte I — L'Architecte & la cause", "Act I — The Architect & the cause",
@@ -306,14 +304,11 @@ ACCUEIL.update({
                         "需求从哪里来，谁为研究付钱，有效的部分走向哪里。"),
     "index.sch1_t": T("1. Origine", "1. Origin", "1. Origem", "1. 起源"),
     "index.sch1_p": T(
-        "Une mère enseignante spécialisée en Guyane : l'accessibilité là où les grands centres n'arrivent pas. "
-        "Puis le déclic du 12 juin 2014 — un patient paraplégique donne le coup d'envoi de la Coupe du monde.",
-        "A mother who taught special education in Guiana: accessibility where the big centres never reach. "
-        "Then the spark of 12 June 2014 — a paraplegic patient kicks off the World Cup.",
-        "Uma mãe professora de educação especial na Guiana: acessibilidade onde os grandes centros não chegam. "
-        "Depois, o estalo de 12 de junho de 2014 — um paciente paraplégico dá o pontapé inicial da Copa.",
-        "母亲在圭亚那从事特殊教育：在大中心到不了的地方解决可及性问题。然后是 2014 年 6 月 12 日的火花"
-        "——一位截瘫患者为世界杯开球。"),
+        "Le besoin naît là où les grands centres n'arrivent pas : chez soi, avec les moyens du bord. Le projet doit y retourner.",
+        'The need is born where the big centres never reach: at home, with whatever is at hand. The project has to go back there.',
+        'A necessidade nasce onde os grandes centros não chegam: em casa, com o que houver à mão. O projeto tem de voltar para lá.',
+        '需求产生于大中心到不了的地方：在家里，用现有的条件。项目必须回到那里。'),
+    
     "index.sch2_t": T("2. Moteur économique", "2. Economic engine", "2. Motor econômico", "2. 经济引擎"),
     "index.sch2_p": T(
         "RealiaStation vend des architectures d'agents IA souverains à des professionnels. "

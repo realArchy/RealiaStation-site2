@@ -1074,3 +1074,23 @@ for _base in ("n1p", "n2p", "n3p"):
         PAGES["cabinet"]["%s%d" % (_base, _i + 1)] = {
             _lg: ((_v[_lg].split("|") + ["", "", ""])[_i]).strip() for _lg in _v
         }
+
+# ---------------------------------------------------------------------------
+# 9 décembre — anti-redites : les cartes de résumé de la page App répétaient mot
+# pour mot les descriptions détaillées plus bas (app.s1a, app.s2d, app.s3d).
+# Elles portent désormais leur propre formulation, courte et orientée mécanisme.
+# ---------------------------------------------------------------------------
+PAGES["app"].update({
+    "s1r": T("Un seul endroit pour vos assistants, quel que soit leur moteur.",
+             "One place for your assistants, whatever engine they run on.",
+             "Um só lugar para os seus assistentes, seja qual for o motor.",
+             "你的所有助手都在一个地方，不论背后是什么引擎。"),
+    "s2r": T("Écrire à vos proches, et joindre un humain quand ça bloque.",
+             "Write to the people you care about, and reach a human when it jams.",
+             "Escrever aos seus, e chamar uma pessoa quando algo encrava.",
+             "给亲友写信，卡住时能找到真人。"),
+    "s3r": T("Acheter au prix affiché, en laissant une commission au projet.",
+             "Buy at the displayed price, leaving a commission to the project.",
+             "Comprar pelo preço mostrado, deixando uma comissão ao projeto.",
+             "以标价购买，把一笔佣金留给项目。"),
+})

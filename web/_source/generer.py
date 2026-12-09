@@ -165,7 +165,7 @@ def nav(page: str) -> str:
     groupes_rail = (
         ("menu.eco", ("accueil", "virtuel", "neuroexo", "devkit", "realia", "blueprint")),
         ("menu.univers", ("luna", "app", "social", "archi", "avancement")),
-        ("menu.services", ("cabinet", "wishlist", "boutique")),
+        ("menu.services", ("cabinet", "menu.reexp", "wishlist", "boutique")),
     )
     par_cle = {cle: f for cle, (_pid, f, _a) in zip(cles, ORDRE)}
     rang_par_fichier = {p[1]: k for k, p in enumerate(ORDRE)}
@@ -173,6 +173,10 @@ def nav(page: str) -> str:
     for titre_cle, entrees in groupes_rail:
       items = []
       for cle in entrees:
+        if cle == "menu.reexp":
+          items.append('      <a href="boutique.html#reexpedition">'
+                       f'<span>{t("menu.reexp")}</span></a>')
+          continue
         f = par_cle[cle]
         courant = ' aria-current="page"' if rang_par_fichier[f] == idx else ""
         items.append(f'      <a href="{f}"{courant}><span>{t("nav." + cle)}</span></a>')
@@ -265,7 +269,7 @@ def nav(page: str) -> str:
 </nav>
 
 <div class="menu-voile" id="menu-voile" hidden></div>
-<div class="menu-mobile" id="menu-mobile" hidden>
+<div class="menu-mobile" id="menu-mobile" hidden aria-hidden="true">
 {menu_mobile}
   <div class="themes themes-menu" role="group" aria-label="Thème d'affichage">
     <button type="button" data-theme-choix="clair" aria-pressed="true" aria-label="Thème clair">☀ Clair</button>
@@ -284,7 +288,6 @@ def pied(extra: str = "") -> str:
       <a href="boutique.html" data-t="nav.boutique">{t('nav.boutique')}</a>
       <a href="https://github.com/Realiastation/RealiaDevKit">GitHub</a>
       <a href="affiliations.html" style="opacity:.55">Affiliations</a>
-      <a href="https://github.com/sponsors/realArchy">GitHub Sponsors</a>
       <a href="plan-du-site.html" data-t="plan.titre">{t('plan.titre')}</a>
       <a href="remerciements.html" data-t="merci.titre">{t('merci.titre')}</a>
     </div>
@@ -1250,24 +1253,24 @@ def page_app() -> str:
           <span class="ph-encoche"></span>
           <p class="ph-titre" data-t="app.s1t">{0}</p>
           <div class="ph-ligne"></div><div class="ph-ligne courte"></div>
-          <span class="ph-puce" data-t="app.s1a">{1}</span>
+          <span class="ph-puce" data-t="app.s1r">{1}</span>
         </div>
         <div class="phone">
           <span class="ph-encoche"></span>
           <p class="ph-titre" data-t="app.s2t">{2}</p>
           <div class="ph-ligne"></div><div class="ph-ligne"></div><div class="ph-ligne courte"></div>
-          <span class="ph-puce" data-t="app.s2d">{3}</span>
+          <span class="ph-puce" data-t="app.s2r">{3}</span>
         </div>
         <div class="phone">
           <span class="ph-encoche"></span>
           <p class="ph-titre" data-t="app.s3t">{4}</p>
           <div class="ph-ligne"></div><div class="ph-ligne courte"></div>
-          <span class="ph-puce" data-t="app.s3d">{5}</span>
+          <span class="ph-puce" data-t="app.s3r">{5}</span>
         </div>
       </div>""".format(
-        t('app.s1t'), t('app.s1a'),
-        t('app.s2t'), t('app.s2d'),
-        t('app.s3t'), t('app.s3d'))
+        t('app.s1t'), t('app.s1r'),
+        t('app.s2t'), t('app.s2r'),
+        t('app.s3t'), t('app.s3r'))
 
     corps = f"""
   <section class="section hero-app">

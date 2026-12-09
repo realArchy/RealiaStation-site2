@@ -1,0 +1,17 @@
+# En-têtes de réponse — Cloudflare Workers (assets statiques)
+#
+# posés le 9 décembre 2026 : HSTS et CSP manquaient en production, alors que
+# nosniff / referrer-policy / x-frame-options étaient déjà appliqués par la zone.
+#
+# CSP volontairement large au premier jet : les pages chargent Google Fonts,
+# utilisent des scripts inline (thème, révélation au défilement, 3D) et des
+# images en data:. Tout ce qui est un LIEN sortant (Amazon, Ko-fi, Open
+# Collective, GitHub, Stripe demain) n'est pas concerné par la CSP — un lien ne
+# charge rien. Le jour où un widget Stripe ou Amazon sera embarqué, il faudra
+# ajouter son domaine à script-src / frame-src, pas avant.
+
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: same-origin
