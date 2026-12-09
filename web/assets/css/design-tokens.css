@@ -1632,12 +1632,33 @@ html { overscroll-behavior-y: contain; }
 .marque-bloc { flex: 0 1 auto; min-width: 0; }
 .marque-sous { overflow: visible; }
 
-/* sous 560 px, les quatre drapeaux quittent l'en-tête : ils y prenaient la
-   place du nom, qui finissait tronqué (« R'ExoI… »). Ils vivent dans le menu. */
+/* sous 560 px, les quatre drapeaux RESTENT dans l'en-tête (demande du 9/12 :
+   « je ne vois pas les drapeaux »). Le drapeau fait 28 px, la zone tactile 40 :
+   c'est la cible qui compte, pas le dessin. Le choix du thème, lui, part dans
+   le tiroir, où il existe déjà depuis le 6 décembre. */
 @media (max-width: 560px) {
-  .nav-centre { display: none; }
+  .nav-centre {
+    display: flex; gap: .1rem; margin-left: auto; order: 2;
+    position: static; transform: none;
+  }
+  .nav-centre .langues { gap: .1rem; }
+  .nav-centre .langues button { width: 40px; height: 40px; padding: 0; font-size: 1.02rem; border-radius: 10px; }
+  .nav-haut > .themes { display: none; }
+  .nav-haut > .bouton { display: none !important; }  /* une règle plus haut le force
+                                                  en !important ; « Soutenir » vit dans le tiroir */
+  .nav-haut > .marque { flex: 0 0 auto; }
+  .nav-haut > .marque { order: 1; min-width: 0; max-width: 46%; }
+  .nav-haut > .nav-centre { order: 2; }
+  .nav-haut > .burger { order: 3; }
   .menu-langues .langues { display: flex; gap: .5rem; }
   .menu-langues .langues button { width: 44px; height: 44px; font-size: 1.1rem; }
+}
+@media (max-width: 420px) { .marque-sous { display: none; } }
+/* à 320 px, 4 drapeaux de 40 px ne tiennent plus : on descend à 34, la cible
+   reste au-dessus du minimum tactile de 24 px recommandé par le WCAG 2.2. */
+@media (max-width: 360px) {
+  .nav-centre .langues button { width: 34px; height: 34px; font-size: .95rem; }
+  .nav-haut > .marque { max-width: 40%; }
 }
 
 /* ---- Accueil : bloc « Quoi / Pour qui / Pourquoi » ------------------------ */

@@ -13,8 +13,52 @@
 (function () {
   const CLE = 'langue';
   const LANGUES = ['fr', 'en', 'pt', 'zh'];
-  let langue = localStorage.getItem(CLE) || 'fr';
-  if (!LANGUES.includes(langue)) langue = 'fr';
+
+  /* ---- quelle langue pour ce visiteur ? ---------------------------------
+     Trois sources, dans cet ordre, et aucune requête réseau :
+       1. son choix explicite (mémorisé, il gagne toujours) ;
+       2. la langue de son navigateur (navigator.languages) ;
+       3. son fuseau horaire, quand la langue ne dit rien — un Brésilien avec
+          un navigateur en anglais lit quand même en portugais.
+     Rien n'est envoyé nulle part : tout se décide dans la page. */
+
+  const FUSEAUX = [
+    ['pt', /^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Manaus|Belem|Cuiaba|Campo_Grande|Porto_Velho|Rio_Branco|Noronha|Araguaina|Maceio|Santarem|Boa_Vista|Eirunepe)$/],
+    ['fr', /^(Europe\/Paris|Europe\/Monaco|America\/Cayenne|America\/Guadeloupe|America\/Martinique|Indian\/Reunion|Indian\/Mayotte)$/],
+    ['zh', /^Asia\/(Shanghai|Chongqing|Urumqi|Harbin|Macau|Hong_Kong|Taipei)$/],
+    ['en', /^(Europe\/London|America\/New_York|America\/Chicago|America\/Denver|America\/Los_Angeles|America\/Toronto|Australia\/)/]
+  ];
+
+  function langueDuNavigateur() {
+    const prefs = (navigator.languages && navigator.languages.length)
+      ? navigator.languages : [navigator.language || ''];
+    for (const pref of prefs) {
+      const base = String(pref).toLowerCase().split('-')[0];
+      if (LANGUES.includes(base)) return base;
+    }
+    return null;
+  }
+
+  function langueDuFuseau() {
+    try {
+      const fuseau = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      for (const [lg, motif] of FUSEAUX) if (motif.test(fuseau)) return lg;
+    } catch (e) { /* navigateur sans Intl : on retombe sur le français */ }
+    return null;
+  }
+
+  function detecter() {
+    return langueDuNavigateur() || langueDuFuseau() || 'fr';
+  }
+
+  let langue;
+  try {
+    const memoire = localStorage.getItem(CLE);
+    // une langue déjà mémorisée = un choix : on ne l'écrase pas
+    langue = LANGUES.includes(memoire) ? memoire : detecter();
+  } catch (e) {
+    langue = detecter();
+  }
 
   function t(cle) {
     if (langue === 'fr') return null;
